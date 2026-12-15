@@ -888,3 +888,9 @@ html[data-theme="light"] .gradient-text { background-image: linear-gradient(104d
   .hero:hover .chip-ai { animation-delay: -.63s; }
   .hero:hover .chip-mcp { animation-delay: -2.37s; }
 }
+html[data-theme="light"] .hero .eyebrow, html[data-theme="light"] .hero h1 { color: #241b08 !important; }
+html[data-theme="light"] .hero-foot p { color: #43351a !important; }
+html[data-theme="light"] .hero-foot p strong { color: #241b08 !important; }
+html[data-theme="light"] .hero .button-quiet { color: #33270a !important; border-color: #7a5f1c !important; background: #ffffff55; }
+html[data-theme="light"] .hero-bottom-bar, html[data-theme="light"] .hero-scroll { color: #5c4710 !important; }
+html[data-theme="light"] .hero-bg { opacity: .42; }
