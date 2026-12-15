@@ -930,3 +930,11 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
   .project-card:nth-child(2) .project-art { height: 280px !important; }
 }
 @media (max-width: 620px) { .project-grid { grid-template-columns: 1fr; } .project-card { grid-column: span 1 !important; } }
+.hero-robot { z-index: 30 !important; pointer-events: auto !important; }
+.hero-inner { position: relative; z-index: 2; pointer-events: none; }
+.hero-inner a, .hero-inner button { pointer-events: auto; }
+.depth-chip, .parallax-orb { pointer-events: none; }
+.hero-robot { isolation: isolate; }
+.robot-ring { position: absolute; z-index: 0 !important; pointer-events: none; }
+.robot-button { position: relative; z-index: 2 !important; }
+.robot-sprite { position: relative; z-index: 2; }
