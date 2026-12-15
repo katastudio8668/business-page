@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
@@ -201,62 +201,26 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
   );
 }
 
-const robotMessages = [
-  { vi: "Từ logo KATA, mình biến thành robo suy tưởng…", en: "From the KATA logo, I become a contemplative robot…" },
-  { vi: "Ý tưởng lóe sáng rồi! ✨", en: "An idea just sparked! ✨" },
-  { vi: "Mình gấp lại thành logo nhé — bấm để biến hình", en: "Folding back into the logo — click to transform" },
-];
-const thoughtIdeas = ["SaaS", "AI", "MCP", "KATA", "✦"];
-type RobotPhase = "transform" | "contemplate" | "celebrate" | "fold" | "logo";
-
 export function RobotMascot() {
   const lang = useLang();
-  const [frame, setFrame] = useState(0);
-  const [phase, setPhase] = useState<RobotPhase>("transform");
-  const [idea, setIdea] = useState(0);
-
+  const videoRef = useRef<HTMLVideoElement>(null);
   useEffect(() => {
-    const timer = window.setInterval(() => setIdea(current => (current + 1) % thoughtIdeas.length), 2400);
-    return () => window.clearInterval(timer);
+    let url = "";
+    fetch("/kata-robot-loop.mp4.b64").then(r => r.text()).then(b64 => {
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      url = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+      const v = videoRef.current;
+      if (v) { v.src = url; void v.play().catch(() => undefined); }
+    }).catch(() => undefined);
+    return () => { if (url) URL.revokeObjectURL(url); };
   }, []);
-
-  useEffect(() => {
-    const sequences: Record<RobotPhase, { frames: number[]; interval: number; next?: RobotPhase }> = {
-      transform: { frames: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], interval: 240, next: "contemplate" },
-      contemplate: { frames: [12, 13, 14, 15, 16, 17, 16, 15, 14, 13], interval: 900 },
-      celebrate: { frames: [18, 19, 20, 21, 22, 23], interval: 420, next: "contemplate" },
-      fold: { frames: [24, 25, 26, 27, 28, 29], interval: 360, next: "logo" },
-      logo: { frames: [29], interval: 1000 },
-    };
-    const sequence = sequences[phase];
-    let index = 0;
-    const timer = window.setInterval(() => {
-      index += 1;
-      if (index >= sequence.frames.length) {
-        if (sequence.next) { window.clearInterval(timer); setPhase(sequence.next); }
-        else { index = 0; setFrame(sequence.frames[0]); }
-      } else setFrame(sequence.frames[index]);
-    }, sequence.interval);
-    return () => window.clearInterval(timer);
-  }, [phase]);
-
-  const interact = () => {
-    if (phase === "contemplate") setPhase("celebrate");
-    else if (phase === "logo") setPhase("transform");
-    else if (phase === "celebrate") setPhase("fold");
-  };
-  const messageIndex = phase === "logo" || phase === "fold" ? 2 : phase === "celebrate" ? 1 : 0;
-  const col = frame % 6;
-  const row = Math.floor(frame / 6);
-
+  const restart = () => { const v = videoRef.current; if (v) { v.currentTime = 0; void v.play(); } };
   return (
-    <span className="hero-robot" data-phase={phase} data-depth="0.03">
-      {phase === "contemplate" && <span className="robot-thought" aria-hidden="true"><span key={idea}>{thoughtIdeas[idea]}</span></span>}
-      <span className="robot-bubble" role="status">{robotMessages[messageIndex][lang]}</span>
-      <button type="button" className="robot-button" onClick={interact}
-        aria-label={lang === "en" ? "Interact with KATA Robo" : "Tương tác với KATA Robo"}>
-        <span className="robot-sprite" role="img" aria-label="KATA Robo"
-          style={{ backgroundPosition: `${col * 20}% ${row * 25}%` }} />
+    <span className="hero-robot" data-depth="0.03">
+      <button type="button" className="robot-button" onClick={restart}
+        aria-label={lang === "en" ? "Replay KATA Robo transformation" : "Phát lại màn biến hình KATA Robo"}>
+        <video ref={videoRef} className="robot-video" poster="/images/logo-mark.svg"
+          autoPlay muted loop playsInline preload="metadata" aria-label="KATA Robo" />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>

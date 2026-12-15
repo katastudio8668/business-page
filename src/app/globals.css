@@ -794,3 +794,9 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
 @keyframes kata-gear-spin { to { transform: rotate(360deg); } }
 .robot-sprite, .theme-robo-sprite { background-size: 600% 500%; }
 .robot-sprite { transition: opacity .45s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orbit { animation: kata-orbit-spin 90s linear infinite; transform-origin: 50% 50%; }
+  .hero-orbit-two { animation: kata-orbit-spin 130s linear infinite reverse; }
+}
+@keyframes kata-orbit-spin { to { transform: rotate(360deg); } }
+.robot-video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; mix-blend-mode: screen; }
