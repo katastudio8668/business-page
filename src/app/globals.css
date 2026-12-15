@@ -855,3 +855,4 @@ html, body { overflow-x: clip; max-width: 100%; }
   .hero-robot { max-width: 72vw; }
   .depth-chip { display: none; }
 }
+.shell-fragment { position: fixed; z-index: 9999; width: 26px; height: 18px; pointer-events: none; background: linear-gradient(135deg,#f6e3bb,#c9964a 55%,#8a6420); clip-path: polygon(50% 0,100% 78%,72% 100%,18% 92%,0 45%); filter: drop-shadow(0 0 10px #e3c078cc); }

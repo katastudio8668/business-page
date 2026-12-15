@@ -60,42 +60,42 @@ export function ThemeToggle() {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    // Mini robo pops at the button, curls into a ball, gold ring expands.
-    const robo = document.createElement("div");
-    robo.className = "theme-robo theme-robo-sprite";
-    robo.style.left = `${x}px`;
-    robo.style.top = `${y}px`;
-    const ring = document.createElement("div");
-    ring.className = `theme-ring theme-ring-${next}`;
-    ring.style.left = `${x}px`;
-    ring.style.top = `${y}px`;
-    document.body.append(ring, robo);
-    const curlFrames = [24, 25, 26, 27, 28, 29];
-    let curlIndex = 0;
-    const curlTimer = window.setInterval(() => {
-      curlIndex = Math.min(curlIndex + 1, curlFrames.length - 1);
-      const f = curlFrames[curlIndex];
-      robo.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 25}%`;
-    }, 130);
-    robo.animate([
-      { transform: "translate(-50%,-50%) scale(.2) rotate(-14deg)", opacity: 0 },
-      { transform: "translate(-50%,-62%) scale(1.12) rotate(4deg)", opacity: 1, offset: .38 },
-      { transform: "translate(-50%,-50%) scale(.32) rotate(160deg)", opacity: .95, offset: .78 },
-      { transform: "translate(-50%,-50%) scale(.12) rotate(320deg)", opacity: 0 },
-    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => { window.clearInterval(curlTimer); robo.remove(); };
-    ring.animate([
-      { width: "24px", height: "24px", opacity: 0 },
-      { opacity: 1, offset: .25 },
-      { width: `${radius * 2}px`, height: `${radius * 2}px`, opacity: 0 },
-    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)", delay: 240 }).onfinish = () => ring.remove();
-    const transition = doc.startViewTransition(apply);
-    void transition.ready.then(() => {
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 760, easing: "cubic-bezier(.22,1,.36,1)", delay: 240, pseudoElement: "::view-transition-new(root)" },
-      );
+    // Shell fragments fly far across the whole page; theme infects outward from each fragment.
+    const points = Array.from({ length: 14 }, (_, i) => ({
+      px: (0.06 + 0.88 * ((i * 0.618) % 1)) * innerWidth,
+      py: (0.08 + 0.84 * ((i * 0.381 + 0.17) % 1)) * innerHeight,
+    }));
+    points.forEach((pt, i) => {
+      const frag = document.createElement("div");
+      frag.className = "shell-fragment";
+      frag.style.left = `${x}px`; frag.style.top = `${y}px`;
+      document.body.append(frag);
+      frag.animate([
+        { transform: "translate(-50%,-50%) scale(.3) rotate(0deg)", opacity: 0 },
+        { opacity: 1, offset: .15 },
+        { transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(1) rotate(${240 + i * 47}deg)`, opacity: 1, offset: .72 },
+        { transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(.6) rotate(${300 + i * 47}deg)`, opacity: 0 },
+      ], { duration: 1750, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
+      const ring = document.createElement("div");
+      ring.className = `theme-ring theme-ring-${next}`;
+      ring.style.left = `${pt.px}px`; ring.style.top = `${pt.py}px`;
+      document.body.append(ring);
+      ring.animate([
+        { width: "10px", height: "10px", opacity: 0 },
+        { opacity: .9, offset: .2 },
+        { width: "62vmax", height: "62vmax", opacity: 0 },
+      ], { duration: 1150, delay: 520 + i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => ring.remove();
     });
+    window.setTimeout(() => {
+      const transition = doc.startViewTransition(apply);
+      void transition.ready.then(() => {
+        const mask = (r: number) => points.map(pt => `radial-gradient(circle ${r}px at ${pt.px}px ${pt.py}px, #000 98%, transparent 100%)`).join(",");
+        document.documentElement.animate(
+          { maskImage: [mask(0), mask(Math.max(innerWidth, innerHeight) * 0.42)], WebkitMaskImage: [mask(0), mask(Math.max(innerWidth, innerHeight) * 0.42)] } as unknown as Keyframe[],
+          { duration: 1150, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
+        );
+      });
+    }, 520);
   };
   return (
     <button type="button" className="pref-toggle" onClick={toggle}
