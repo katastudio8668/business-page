@@ -965,3 +965,5 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .hero-atmosphere { inset: -10% 0; }
 .hero-three { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; animation: kata-three-in 1.6s ease .4s forwards; pointer-events: none; }
 @keyframes kata-three-in { to { opacity: 1; } }
+.hero h1 { line-height: 1.08; padding-bottom: .08em; overflow: visible; }
+.gradient-text { padding-bottom: .1em; margin-bottom: -.1em; }
