@@ -7,7 +7,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="art-grid" />
         <div className="art-orbit art-orbit-one" />
         <div className="art-orbit art-orbit-two" />
-        <div className="art-label"><span>{project.number} / 04</span><span>KATA / PRODUCT LAB</span></div>
+        <div className="art-label"><span>{project.number} / 03</span><span>KATA / PRODUCT LAB</span></div>
         <div className="art-monogram">{project.name.split(" ").map(word => word[0]).join("").slice(0,3)}</div>
         <div className="art-bottom"><span>THIẾT KẾ ĐỂ GIẢI QUYẾT VẤN ĐỀ</span><span>↗</span></div>
       </div>
