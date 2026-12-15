@@ -1,10 +1,11 @@
 # KATA Studio — Giải pháp công nghệ số cho doanh nghiệp
 
 KATA Studio phát triển phần mềm theo yêu cầu, sản phẩm SaaS và công cụ AI ứng dụng.
-Website chính: https://katastudio.vercel.app/
+Website chính: [KATA Studio](https://katastudio.vercel.app/)
 Ngôn ngữ mặc định: Tiếng Việt
-Liên hệ: thanhtai.itwork@gmail.com
-GitHub: https://github.com/katastudio8668
+Liên hệ: thanhtai.itwork@gmail.com · +84 97 282 8264
+GitHub: [katastudio8668](https://github.com/katastudio8668)
+LinkedIn người sáng lập: [Trần Thành Tài](https://www.linkedin.com/in/tran-thanh-tai-539250129/)
 
 ## Giải pháp
 - Phát triển website, web app và phần mềm theo quy trình doanh nghiệp.
@@ -13,12 +14,12 @@ GitHub: https://github.com/katastudio8668
 - Tư vấn kiến trúc, chất lượng code, hiệu năng.
 
 ## Hệ sinh thái sản phẩm
-- KATA Rental — https://tiem-thue-do-vn.vercel.app/
-- NovelOS — https://novelos-studio-beta.vercel.app/ (đang phát triển)
-- KATA TTS — https://kata-tts.vercel.app/
-- KATA MCP — https://kata-mcp.vercel.app/
+- [KATA Rental](https://tiem-thue-do-vn.vercel.app/) — SaaS quản lý tiệm cho thuê trang phục
+- [NovelOS](https://novelos-studio-beta.vercel.app/) — nền tảng sáng tác với AI (đang phát triển)
+- [KATA TTS](https://kata-tts.vercel.app/) — chuyển văn bản thành giọng nói
+- [KATA MCP](https://kata-mcp.vercel.app/) — cổng MCP cho trợ lý AI
 
 ## Người sáng lập
-Trần Thành Tài, kỹ sư phần mềm với hơn 10 năm kinh nghiệm. Hồ sơ cá nhân: https://thanhtai-tran.vercel.app/
+Trần Thành Tài, kỹ sư chuyển đổi số với hơn 10 năm kinh nghiệm; từng là Team Lead / Platform Engineer tại Titan Technology (2019–2024, đội 7 kỹ sư) và Frontend Developer tại ISOFH (2021–2022, trung tâm điều hành bệnh viện). Hồ sơ cá nhân: [Tài Trần](https://thanhtai-tran.vercel.app/)
 
 Lưu ý: các nội dung giới thiệu thể hiện hoạt động và định hướng sản phẩm của KATA Studio; không hàm ý xác nhận tư cách pháp nhân hoặc số liệu khách hàng chưa được công bố.
