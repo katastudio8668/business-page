@@ -204,18 +204,40 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 export function RobotMascot() {
   const lang = useLang();
   const [frame, setFrame] = useState(0);
+  const [phase, setPhase] = useState<"intro" | "open" | "holdRobot" | "close" | "holdEgg">("intro");
+
   useEffect(() => {
-    const timer = window.setInterval(() => setFrame(current => (current + 1) % 36), 333);
+    if (phase === "intro") {
+      const timer = window.setTimeout(() => setPhase("open"), 1600);
+      return () => window.clearTimeout(timer);
+    }
+    if (phase === "holdRobot" || phase === "holdEgg") {
+      const wait = 3000 + Math.random() * 7000;
+      const timer = window.setTimeout(() => setPhase(phase === "holdRobot" ? "close" : "open"), wait);
+      return () => window.clearTimeout(timer);
+    }
+    const from = phase === "open" ? 0 : 48;
+    const to = phase === "open" ? 47 : 71;
+    let current = from;
+    const timer = window.setInterval(() => {
+      current += 1;
+      if (current > to) {
+        window.clearInterval(timer);
+        setPhase(phase === "open" ? "holdRobot" : "holdEgg");
+      } else setFrame(current);
+    }, 167);
     return () => window.clearInterval(timer);
-  }, []);
-  const col = frame % 6;
-  const row = Math.floor(frame / 6);
+  }, [phase]);
+
+  const shown = phase === "holdRobot" ? 47 : phase === "holdEgg" || phase === "intro" ? 0 : frame;
+  const col = shown % 8;
+  const row = Math.floor(shown / 8);
   return (
-    <span className="hero-robot" data-depth="0.03">
-      <button type="button" className="robot-button" onClick={() => setFrame(0)}
+    <span className={"hero-robot hero-robot-" + phase} data-depth="0.03">
+      <button type="button" className="robot-button" onClick={() => setPhase("open")}
         aria-label={lang === "en" ? "Replay KATA Robo transformation" : "Phát lại màn biến hình KATA Robo"}>
         <span className="robot-sprite" role="img" aria-label="KATA Robo"
-          style={{ backgroundPosition: `${col * 20}% ${row * 20}%` }} />
+          style={{ backgroundPosition: `${col * 14.2857}% ${row * 12.5}%` }} />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>
