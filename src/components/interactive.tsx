@@ -208,8 +208,13 @@ export function RobotMascot() {
 
   useEffect(() => {
     if (phase === "intro") {
-      const timer = window.setTimeout(() => setPhase("open"), 1600);
-      return () => window.clearTimeout(timer);
+      let current = 0;
+      const timer = window.setInterval(() => {
+        current += 3;
+        if (current >= 47) { window.clearInterval(timer); setFrame(47); setPhase("holdRobot"); }
+        else setFrame(current);
+      }, 100);
+      return () => window.clearInterval(timer);
     }
     if (phase === "holdRobot" || phase === "holdEgg") {
       const wait = 3000 + Math.random() * 7000;
@@ -229,7 +234,7 @@ export function RobotMascot() {
     return () => window.clearInterval(timer);
   }, [phase]);
 
-  const shown = phase === "holdRobot" ? 47 : phase === "holdEgg" || phase === "intro" ? 0 : frame;
+  const shown = phase === "holdRobot" ? 47 : phase === "holdEgg" ? 0 : frame;
   const col = shown % 8;
   const row = Math.floor(shown / 8);
   return (

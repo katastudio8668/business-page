@@ -26,7 +26,7 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
   }, [state]);
 
   useEffect(() => {
-    if (state !== "curl" && state !== "unroll") return;
+    if (state !== "curl" && state !== "unroll" && state !== "fromLogo") return;
     let index = 0;
     const total = mode === "transform72" ? 47 : 15;
     const timer = window.setInterval(() => {
@@ -38,7 +38,7 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
     return () => window.clearInterval(timer);
   }, [state, mode]);
 
-  const shownFrame = mode === "transform72" ? (state === "egg" ? 0 : state === "curl" || state === "unroll" ? frame : 47) : (state === "egg" ? 15 : state === "curl" || state === "unroll" ? frame : 0);
+  const shownFrame = mode === "transform72" ? (state === "egg" || state === "hidden" ? 0 : state === "curl" || state === "unroll" || state === "fromLogo" ? frame : 47) : (state === "egg" || state === "hidden" ? 15 : state === "curl" || state === "unroll" || state === "fromLogo" ? frame : 0);
   const cols = mode === "transform72" ? 8 : 4;
   const col = shownFrame % cols;
   const row = Math.floor(shownFrame / cols);
