@@ -222,10 +222,10 @@ export function RobotMascot() {
 
   useEffect(() => {
     const sequences: Record<RobotPhase, { frames: number[]; interval: number; next?: RobotPhase }> = {
-      transform: { frames: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], interval: 190, next: "contemplate" },
-      contemplate: { frames: [13, 14, 15, 14], interval: 1600 },
-      celebrate: { frames: [16, 17, 12, 18], interval: 300, next: "contemplate" },
-      fold: { frames: [19, 20, 21, 22, 23], interval: 260, next: "logo" },
+      transform: { frames: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], interval: 170, next: "contemplate" },
+      contemplate: { frames: [16, 17, 16, 15], interval: 1800 },
+      celebrate: { frames: [13, 14, 18, 19], interval: 320, next: "contemplate" },
+      fold: { frames: [20, 21, 22, 23], interval: 300, next: "logo" },
       logo: { frames: [23], interval: 1000 },
     };
     const sequence = sequences[phase];

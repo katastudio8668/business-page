@@ -774,3 +774,13 @@ html[data-theme="light"] .to-top { background: #fffdf7; color: #7a5a12; border-c
   .project-card:hover .project-art-icon { transform: scale(1.06) rotate(-2deg); }
   .project-art-icon { transition: transform .7s cubic-bezier(.22,1,.36,1); }
 }
+
+/* Light review fixes */
+html[data-theme="light"] .site-header { background: #f6f2e9f5; backdrop-filter: blur(18px); }
+html[data-theme="light"] .contact-label { color: #6b5a33; }
+html[data-theme="light"] .contact-section .gradient-text { background: linear-gradient(104deg, #8a6414, #6e4f0e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="light"] .founder-proof p { color: #4a4433; }
+html[data-theme="light"] .to-top { color: #7a5a12; }
+.capability, .project-card { overflow: hidden; }
+.capability::after, .project-card::after { border-radius: inherit; }
+html[data-theme="light"] .capability { border-color: #d8c9a3; }
