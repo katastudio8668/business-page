@@ -21,9 +21,9 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
     const timer = window.setTimeout(() => {
       const options = nextStates[state];
       setState(options[Math.floor(Math.random() * options.length)]);
-    }, state === "idle" || state === "egg" || state === "hidden" ? wait : 1300);
+    }, state === "idle" || state === "egg" || state === "hidden" ? wait : mode === "transform72" ? 47 * 220 : 15 * 110);
     return () => window.clearTimeout(timer);
-  }, [state]);
+  }, [state, mode]);
 
   useEffect(() => {
     if (state !== "curl" && state !== "unroll" && state !== "fromLogo" && state !== "toLogo") return;

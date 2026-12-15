@@ -82,7 +82,7 @@ export function ThemeToggle() {
       spiral.push({ transform: "translate(-50%,-50%) scale(.12) rotate(1080deg)", opacity: 0, offset: 1 });
       frag.animate(spiral, { duration: 2300, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
       const ring = document.createElement("div");
-      ring.className = `theme-infect theme-infect-${next}`;
+      ring.className = "theme-wave";
       ring.style.left = `${pt.px}px`; ring.style.top = `${pt.py}px`;
       document.body.append(ring);
       ring.animate([
@@ -91,12 +91,20 @@ export function ThemeToggle() {
         { width: "78vmax", height: "78vmax", opacity: 1 },
       ], { duration: 1250, delay: 520 + i * 45, fill: "forwards", easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => ring.remove();
     });
+    points.forEach((pt, i) => {
+      document.documentElement.style.setProperty(`--frag-${i}-x`, `${pt.px}px`);
+      document.documentElement.style.setProperty(`--frag-${i}-y`, `${pt.py}px`);
+    });
     window.setTimeout(() => {
-      apply();
-      document.querySelectorAll(".theme-infect").forEach(el => {
-        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 120, fill: "forwards" }).onfinish = () => el.remove();
+      const transition = doc.startViewTransition(apply);
+      void transition.ready.then(() => {
+        document.documentElement.animate(
+          { maskSize: ["0px 0px", "170vmax 170vmax"], WebkitMaskSize: ["0px 0px", "170vmax 170vmax"] } as unknown as Keyframe[],
+          { duration: 1250, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
+        );
       });
-    }, 1750);
+      document.querySelectorAll(".theme-wave").forEach(el => window.setTimeout(() => el.remove(), 1400));
+    }, 520);
   };
   return (
     <button type="button" className="pref-toggle" onClick={toggle}
