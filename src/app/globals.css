@@ -784,3 +784,11 @@ html[data-theme="light"] .to-top { color: #7a5a12; }
 .capability, .project-card { overflow: hidden; }
 .capability::after, .project-card::after { border-radius: inherit; }
 html[data-theme="light"] .capability { border-color: #d8c9a3; }
+
+/* Transformers-style mechanical rings during transformation */
+.hero-robot::before, .hero-robot::after { content: ""; position: absolute; inset: 6% 2%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.hero-robot::before { border: 2px dashed #e3c07888; }
+.hero-robot::after { inset: 14% 10%; border: 1px solid #f6e3bb55; border-top-color: #e3c078; border-bottom-color: #e3c078; }
+.hero-robot[data-phase="transform"]::before, .hero-robot[data-phase="fold"]::before { opacity: 1; animation: kata-gear-spin 2.6s linear infinite; }
+.hero-robot[data-phase="transform"]::after, .hero-robot[data-phase="fold"]::after { opacity: 1; animation: kata-gear-spin 1.7s linear infinite reverse; }
+@keyframes kata-gear-spin { to { transform: rotate(360deg); } }

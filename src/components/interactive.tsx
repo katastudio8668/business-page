@@ -250,7 +250,7 @@ export function RobotMascot() {
   const row = Math.floor(frame / 6);
 
   return (
-    <span className="hero-robot" data-depth="0.03">
+    <span className="hero-robot" data-phase={phase} data-depth="0.03">
       {phase === "contemplate" && <span className="robot-thought" aria-hidden="true"><span key={idea}>{thoughtIdeas[idea]}</span></span>}
       <span className="robot-bubble" role="status">{robotMessages[messageIndex][lang]}</span>
       <button type="button" className="robot-button" onClick={interact}
