@@ -1,5 +1,0 @@
-import { site } from "@/config/site";
-const links = [{ href:"#about",label:"About" },{href:"#work",label:"Selected work"},{href:"#expertise",label:"Expertise"},{href:"#journey",label:"Journey"}];
-export function SiteHeader() {
-  return <header className="site-header"><div className="shell header-inner"><a className="brand" href="#top" aria-label="Tài Trần, back to top"><span className="brand-mark">T<span className="mark-flash">.</span></span><span className="brand-word">TAI TRAN<span className="brand-sub"> / DIGITAL ENGINEER</span></span></a><nav className="desktop-nav" aria-label="Main navigation">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav><a href={"mailto:"+site.email} className="header-cta">Let&apos;s talk <span aria-hidden="true">↗</span></a><details className="mobile-menu"><summary aria-label="Open navigation">Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}<a href={"mailto:"+site.email}>Contact ↗</a></nav></details></div></header>;
-}

@@ -1,0 +1,14 @@
+# Tài Trần — Digital Transformation Engineer & Product Builder
+> Independent digital product builder in Vietnam, 10+ years of software experience.
+Email: thanhtai.itwork@gmail.com
+GitHub: https://github.com/katastudio8668
+LinkedIn: https://www.linkedin.com/in/tran-thanh-tai-539250129/
+
+## Work
+NovelOS: https://novelos-studio-beta.vercel.app
+KATA Rental: https://tiem-thue-do-vn.vercel.app
+KATA TTS: https://kata-tts.vercel.app
+KATA MCP: https://kata-mcp.vercel.app
+
+## Experience
+Independent product engineer (2024-present), Titan Technology (2019-2024), ISOFH (2021-2022).
