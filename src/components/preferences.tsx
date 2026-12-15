@@ -61,7 +61,7 @@ export function ThemeToggle() {
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     // Shell fragments fly far across the whole page; theme infects outward from each fragment.
-    const points = Array.from({ length: 14 }, (_, i) => ({
+    const points = Array.from({ length: 8 }, (_, i) => ({
       px: (0.06 + 0.88 * ((i * 0.618) % 1)) * innerWidth,
       py: (0.08 + 0.84 * ((i * 0.381 + 0.17) % 1)) * innerHeight,
     }));
@@ -76,9 +76,9 @@ export function ThemeToggle() {
         const rad = Math.sin(t * Math.PI) * 90;
         const cx = x + (pt.px - x) * t + Math.cos(ang) * rad;
         const cy = y + (pt.py - y) * t + Math.sin(ang) * rad * 0.62;
-        return { transform: `translate(${cx - x}px, ${cy - y}px) translate(-50%,-50%) scale(${0.25 + t * 1.9}) rotate(${t * 720 + i * 47}deg)`, opacity: t === 0 ? 0 : 1, offset: t * 0.78 };
+        return { transform: `translate(${cx - x}px, ${cy - y}px) translate(-50%,-50%) scale(${0.3 + t * 3.4}) rotate(${t * 720 + i * 47}deg)`, opacity: t === 0 ? 0 : 1, offset: t * 0.78 };
       });
-      spiral.push({ transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(2.15) rotate(${720 + i * 47}deg)`, opacity: 1, offset: 0.86 });
+      spiral.push({ transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(3.7) rotate(${720 + i * 47}deg)`, opacity: 1, offset: 0.86 });
       spiral.push({ transform: "translate(-50%,-50%) scale(.12) rotate(1080deg)", opacity: 0, offset: 1 });
       frag.animate(spiral, { duration: 2300, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
       const ring = document.createElement("div");

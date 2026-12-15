@@ -897,3 +897,4 @@ html[data-theme="light"] .hero-bg { opacity: .42; }
 .theme-infect { position: fixed; z-index: 9998; border-radius: 50%; transform: translate(-50%,-50%); pointer-events: none; }
 .theme-infect-light { background: radial-gradient(circle, #f6f2e9 62%, #e9dcbc 82%, transparent 100%); }
 .theme-infect-dark { background: radial-gradient(circle, #0a0c11 62%, #1a1e28 82%, transparent 100%); }
+.shell-fragment { width: 34px; height: 42px; background: radial-gradient(ellipse at 35% 30%, #f9ecc8, #d9b26a 45%, #9a741f 80%, #6e5212); clip-path: polygon(50% 0%, 82% 12%, 100% 45%, 88% 82%, 62% 100%, 38% 92%, 12% 100%, 0% 55%, 18% 15%); border-radius: 50% 50% 46% 54% / 62% 62% 38% 38%; filter: drop-shadow(0 0 14px #e3c078dd); }
