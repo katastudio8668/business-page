@@ -1,6 +1,7 @@
 import { ArrowUpRight, AudioLines, BookOpenText, PlugZap, Shirt } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { T } from "@/components/preferences";
+import { CardRobot } from "@/components/card-robot";
 
 const productIcons = { rental: Shirt, novel: BookOpenText, tts: AudioLines, mcp: PlugZap } as const;
 
@@ -13,7 +14,13 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="art-orbit art-orbit-one" />
         <div className="art-orbit art-orbit-two" />
         <div className="art-label"><span>{project.number} / 04</span><span>KATA / PRODUCT LAB</span></div>
-        <div className="art-monogram"><ProductIcon size={128} strokeWidth={1.05} aria-hidden="true" /></div>
+        {project.visual === "rental" || project.visual === "novel" ? (
+          <div className="art-monogram art-logo"><img src={project.visual === "rental" ? "/images/rental-logo.svg" : "/images/novelos-logo.svg"} alt="" width={224} height={200} /></div>
+        ) : (
+          <div className="art-monogram"><ProductIcon size={128} strokeWidth={1.05} aria-hidden="true" /></div>
+        )}
+        {project.visual === "rental" && <CardRobot sprite="/images/rental-robo-sprite.svg" label="KATA Rental Robo" />}
+        {project.visual === "novel" && <CardRobot sprite="/images/novelos-robo-sprite.svg" label="NovelOS Robo" />}
         <div className="art-bottom"><span>THIẾT KẾ ĐỂ GIẢI QUYẾT VẤN ĐỀ</span><ArrowUpRight size={18} aria-hidden="true" /></div>
       </div>
       <div className="project-info">
