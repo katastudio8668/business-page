@@ -912,3 +912,21 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .hero:hover .depth-chip { animation: none !important; }
 ::view-transition-new(root) { -webkit-mask-image: none; mask-image: none; }
 .shell-fragment { display: none !important; }
+
+/* Bento project grid: Rental/NovelOS large, TTS/MCP small */
+.project-grid { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 22px; }
+.project-card:nth-child(1) { grid-column: span 4; }
+.project-card:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+.project-card:nth-child(3) { grid-column: span 2; }
+.project-card:nth-child(4) { grid-column: span 2; }
+.project-art { height: 240px !important; }
+.project-card:nth-child(1) .project-art { height: 300px !important; }
+.project-card:nth-child(2) .project-art { height: 380px !important; }
+.project-info { padding: 24px 26px 26px; }
+@media (max-width: 900px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .project-card:nth-child(1) { grid-column: span 2; }
+  .project-card:nth-child(2) { grid-column: span 2; grid-row: auto; }
+  .project-card:nth-child(2) .project-art { height: 280px !important; }
+}
+@media (max-width: 620px) { .project-grid { grid-template-columns: 1fr; } .project-card { grid-column: span 1 !important; } }
