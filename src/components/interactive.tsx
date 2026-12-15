@@ -216,11 +216,7 @@ export function RobotMascot() {
       }, 100);
       return () => window.clearInterval(timer);
     }
-    if (phase === "holdRobot" || phase === "holdEgg") {
-      const wait = 3000 + Math.random() * 7000;
-      const timer = window.setTimeout(() => setPhase(phase === "holdRobot" ? "close" : "open"), wait);
-      return () => window.clearTimeout(timer);
-    }
+    if (phase === "holdRobot" || phase === "holdEgg") return;
     const from = phase === "open" ? 0 : 48;
     const to = phase === "open" ? 47 : 71;
     let current = from;
@@ -239,7 +235,7 @@ export function RobotMascot() {
   const row = Math.floor(shown / 8);
   return (
     <span className={"hero-robot hero-robot-" + phase} data-depth="0.03">
-      <button type="button" className="robot-button" onClick={() => setPhase("open")}
+      <button type="button" className="robot-button" onMouseEnter={() => setPhase("close")} onMouseLeave={() => setPhase("open")} onFocus={() => setPhase("close")} onBlur={() => setPhase("open")}
         aria-label={lang === "en" ? "Replay KATA Robo transformation" : "Phát lại màn biến hình KATA Robo"}>
         <span className="robot-sprite" role="img" aria-label="KATA Robo"
           style={{ backgroundPosition: `${col * 14.2857}% ${row * 12.5}%` }} />
