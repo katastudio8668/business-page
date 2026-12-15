@@ -34,7 +34,7 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
       if (mode === "transform72") setFrame(state === "curl" || state === "toLogo" ? 47 - Math.min(index, 47) : Math.min(index, 47));
       else setFrame(state === "curl" || state === "toLogo" ? Math.min(index, 15) : Math.max(15 - index, 0));
       if (index >= total) window.clearInterval(timer);
-    }, mode === "transform72" ? 167 : 83);
+    }, mode === "transform72" ? 220 : 110);
     return () => window.clearInterval(timer);
   }, [state, mode]);
 

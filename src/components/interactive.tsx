@@ -230,7 +230,7 @@ export function RobotMascot() {
         window.clearInterval(timer);
         setPhase(phase === "open" ? "holdRobot" : "holdEgg");
       } else setFrame(current);
-    }, 167);
+    }, 220);
     return () => window.clearInterval(timer);
   }, [phase]);
 
