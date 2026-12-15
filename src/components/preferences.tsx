@@ -62,9 +62,8 @@ export function ThemeToggle() {
     const y = rect.top + rect.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     // Mini robo pops at the button, curls into a ball, gold ring expands.
-    const robo = document.createElement("img");
-    robo.src = "/images/kata-robot.svg";
-    robo.className = "theme-robo";
+    const robo = document.createElement("div");
+    robo.className = "theme-robo theme-robo-sprite";
     robo.style.left = `${x}px`;
     robo.style.top = `${y}px`;
     const ring = document.createElement("div");
@@ -72,12 +71,19 @@ export function ThemeToggle() {
     ring.style.left = `${x}px`;
     ring.style.top = `${y}px`;
     document.body.append(ring, robo);
+    const curlFrames = [4, 5, 8, 9, 10, 0];
+    let curlIndex = 0;
+    const curlTimer = window.setInterval(() => {
+      curlIndex = Math.min(curlIndex + 1, curlFrames.length - 1);
+      const f = curlFrames[curlIndex];
+      robo.style.backgroundPosition = `${(f % 4) * 33.333}% ${Math.floor(f / 4) * 50}%`;
+    }, 130);
     robo.animate([
       { transform: "translate(-50%,-50%) scale(.2) rotate(-14deg)", opacity: 0 },
       { transform: "translate(-50%,-62%) scale(1.12) rotate(4deg)", opacity: 1, offset: .38 },
       { transform: "translate(-50%,-50%) scale(.32) rotate(160deg)", opacity: .95, offset: .78 },
       { transform: "translate(-50%,-50%) scale(.12) rotate(320deg)", opacity: 0 },
-    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => robo.remove();
+    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => { window.clearInterval(curlTimer); robo.remove(); };
     ring.animate([
       { width: "24px", height: "24px", opacity: 0 },
       { opacity: 1, offset: .25 },

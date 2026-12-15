@@ -39,14 +39,14 @@ export default async function Home() {
       <SiteHeader />
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-atmosphere" aria-hidden="true">
+          <div className="hero-atmosphere">
             <div className="hero-bg" />
             <div className="glow-one" /><div className="glow-two" /><div className="hero-lines" />
             <div className="hero-orbit" aria-hidden="true" />
             <RobotMascot />
-            <span className="depth-chip chip-saas" data-depth="0.045">SaaS</span>
-            <span className="depth-chip chip-ai" data-depth="0.07">AI workflow</span>
-            <span className="depth-chip chip-mcp" data-depth="0.03">MCP</span>
+            <span className="depth-chip chip-saas" data-depth="0.045"><span className="chip-label">SaaS</span></span>
+            <span className="depth-chip chip-ai" data-depth="0.07"><span className="chip-label">AI<br />workflow</span></span>
+            <span className="depth-chip chip-mcp" data-depth="0.03"><span className="chip-label">MCP</span></span>
             <span className="parallax-orb orb-a" data-depth="0.025" />
             <span className="parallax-orb orb-b" data-depth="0.055" />
             <span className="hero-sphere" />

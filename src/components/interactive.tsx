@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
@@ -202,28 +202,61 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 }
 
 const robotMessages = [
-  { vi: "Xin chào! Mình là KATA Robo 👋", en: "Hi! I'm KATA Robo 👋" },
-  { vi: "Bấm vào mình nữa đi, mình bay vòng vòng nè!", en: "Click me again, watch me fly!" },
-  { vi: "Cần web, SaaS hay AI? Kéo xuống ước lượng thử nhé!", en: "Need web, SaaS or AI? Try the estimator below!" },
-  { vi: "FORGED SYSTEMS · LIVING WORLDS ✨", en: "FORGED SYSTEMS · LIVING WORLDS ✨" },
+  { vi: "Từ logo KATA, mình biến thành robo suy tưởng…", en: "From the KATA logo, I become a contemplative robot…" },
+  { vi: "Ý tưởng lóe sáng rồi! ✨", en: "An idea just sparked! ✨" },
+  { vi: "Mình gấp lại thành logo nhé — bấm để biến hình", en: "Folding back into the logo — click to transform" },
 ];
+const thoughtIdeas = ["SaaS", "AI", "MCP", "KATA", "✦"];
+type RobotPhase = "transform" | "contemplate" | "celebrate" | "fold" | "logo";
 
 export function RobotMascot() {
   const lang = useLang();
-  const [step, setStep] = useState(0);
-  const [flying, setFlying] = useState(false);
+  const [frame, setFrame] = useState(0);
+  const [phase, setPhase] = useState<RobotPhase>("transform");
+  const [idea, setIdea] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setIdea(current => (current + 1) % thoughtIdeas.length), 2400);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const sequences: Record<RobotPhase, { frames: number[]; interval: number; next?: RobotPhase }> = {
+      transform: { frames: [0, 1, 2, 4], interval: 300, next: "contemplate" },
+      contemplate: { frames: [5, 8, 9, 8], interval: 1500 },
+      celebrate: { frames: [6, 7, 3, 7], interval: 240, next: "contemplate" },
+      fold: { frames: [4, 2, 1, 0], interval: 260, next: "logo" },
+      logo: { frames: [0], interval: 1000 },
+    };
+    const sequence = sequences[phase];
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      if (index >= sequence.frames.length) {
+        if (sequence.next) { window.clearInterval(timer); setPhase(sequence.next); }
+        else { index = 0; setFrame(sequence.frames[0]); }
+      } else setFrame(sequence.frames[index]);
+    }, sequence.interval);
+    return () => window.clearInterval(timer);
+  }, [phase]);
+
   const interact = () => {
-    setStep(current => (current + 1) % robotMessages.length);
-    setFlying(true);
-    window.setTimeout(() => setFlying(false), 1600);
+    if (phase === "contemplate") setPhase("celebrate");
+    else if (phase === "logo") setPhase("transform");
+    else if (phase === "celebrate") setPhase("fold");
   };
+  const messageIndex = phase === "logo" || phase === "fold" ? 2 : phase === "celebrate" ? 1 : 0;
+  const col = frame % 4;
+  const row = Math.floor(frame / 4);
+
   return (
-    <span className={`hero-robot${flying ? " is-flying" : ""}`} data-depth="0.03">
-      <span className="robot-bubble" role="status">{robotMessages[step][lang]}</span>
+    <span className="hero-robot" data-depth="0.03">
+      {phase === "contemplate" && <span className="robot-thought" aria-hidden="true"><span key={idea}>{thoughtIdeas[idea]}</span></span>}
+      <span className="robot-bubble" role="status">{robotMessages[messageIndex][lang]}</span>
       <button type="button" className="robot-button" onClick={interact}
         aria-label={lang === "en" ? "Interact with KATA Robo" : "Tương tác với KATA Robo"}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/kata-robot.svg" alt="" width={480} height={516} fetchPriority="low" />
+        <span className="robot-sprite" role="img" aria-label="KATA Robo"
+          style={{ backgroundPosition: `${col * 33.333}% ${row * 50}%` }} />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>
