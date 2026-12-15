@@ -1,5 +1,11 @@
 # Design concept
-Premium editorial portfolio / engineering studio. Dark ink canvas, warm off-white text, lime and soft amber accents, thin grids and large editorial type.
-Sections: Hero, About, Selected Work, Expertise, Philosophy, Journey, Toolkit, Contact.
-Motion: minimal hover transforms, native CSS, respects reduced motion. No WebGL, hero video, remote font or third-party analytics dependencies.
-Stitch integration: not available in this tool session; this is an original first-pass design.
+Premium editorial engineering studio, Vietnamese-first. Dark ink canvas, warm off-white text, lime and soft amber accents, thin grids and large editorial type. Positioned against generic agency templates (e.g. teamdevdesign.net): fewer stock claims, more verifiable proof — real products, founder track record, explicit process and FAQ.
+Sections: Hero, About (verified stats), Solutions, Product ecosystem, Philosophy, Process, Technology, Founder (Titan Technology / ISOFH / independent products), FAQ, Contact.
+Motion: CodePen-inspired patterns reimplemented originally — hero line reveal with animated gradient and rotating orbit, infinite marquee (pause on hover), cursor spotlight, magnetic buttons, tilt + shine + conic border-beam project cards, spotlight rows, count-up stats, scroll-driven section lines/quote word highlight/chip stagger, smooth native FAQ, scroll progress and back-to-top. Transform/opacity only, pointer effects limited to fine pointers, everything guarded by `prefers-reduced-motion`. No WebGL, hero video, remote font, third-party analytics or stock imagery — performance budget first (baseline PageSpeed 100/100 mobile + desktop must be re-verified after deploy).
+Stitch integration: no Stitch connector/API key available in the working session, so no Stitch screen was generated or reviewed. This design is original and must not be described as Stitch-reviewed until that connection exists.
+
+## Parallax, generated background, icon library
+
+Parallax follows the modern CSS scroll-driven pattern (Chrome web.dev guidance): oversized clipped layers, `view()` timelines, `translate`/`transform`/`opacity` only, no scroll listeners and no `background-attachment: fixed` (broken on iOS). Depth model: generated hero background drifts far/slow, orbit and glass depth chips drift near/fast, intro columns and section headings move at differential speeds, product artwork grid and Lucide product icon counter-move inside cards, giant outlined words translate horizontally. Mouse parallax moves hero depth chips/orbs by `data-depth` on fine pointers. Intensity is halved on small screens and all parallax is disabled under `prefers-reduced-motion`.
+
+The hero background is an original generated image (dark ink canvas, lime aurora ribbons, amber accent, architectural grid, negative space for the headline), compressed to WebP: 1600px/32KB desktop and 960px/14KB mobile, referenced from CSS so it never blocks the text LCP. Icons come from the Lucide library (`lucide-react`, tree-shaken) instead of hand-drawn glyphs: capability, process and product icons, arrows, menu, contact and FAQ icons.
