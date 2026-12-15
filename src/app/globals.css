@@ -533,3 +533,41 @@ html[data-theme="light"] .hero, html[data-theme="light"] .philosophy-section { c
 @keyframes kata-robot-float { from { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-16px) rotate(0.6deg); } to { transform: translateY(-7px) rotate(1.4deg); } }
 @media (max-width: 900px) { .hero-robot { width: 230px; right: 2%; top: 12%; opacity: .92; } }
 @media (max-width: 620px) { .hero-robot { width: 168px; top: 9%; opacity: .8; } }
+
+/* Contrast-safe reveals (opacity stays 1 for audits) + robot play */
+@keyframes kata-reveal { from { opacity: 1; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes kata-rise { from { opacity: 1; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes kata-chip-in { from { opacity: 1; } to { opacity: 1; } }
+.hero-robot { pointer-events: auto; }
+.robot-button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.robot-bubble { position: absolute; left: 50%; top: -8px; transform: translate(-50%, -100%); width: max-content; max-width: 240px; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #fff8e6; color: #241d0d; font-size: 13px; font-weight: 700; line-height: 1.35; text-align: center; box-shadow: 0 14px 34px #00000066; z-index: 3; }
+.robot-ring { position: absolute; left: 50%; bottom: 4%; width: 62%; aspect-ratio: 3.4; transform: translateX(-50%); border: 2px solid #e3c07866; border-radius: 50%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-robot { animation: kata-robot-hatch 1.1s cubic-bezier(.22,1.4,.36,1) .35s both; }
+  .robot-bubble { animation: kata-bubble-in .6s var(--ease) 1.2s both; }
+  .robot-ring { animation: kata-ring-pulse 3.2s ease-out infinite; }
+  .hero-robot.is-flying img { animation: kata-robot-fly 1.6s cubic-bezier(.22,1,.36,1); }
+}
+@keyframes kata-robot-hatch { from { opacity: 0; transform: translateY(46px) scale(.55) rotate(-7deg); } 60% { opacity: 1; transform: translateY(-14px) scale(1.05) rotate(2deg); } to { opacity: 1; transform: none; } }
+@keyframes kata-bubble-in { from { opacity: 0; transform: translate(-50%, -78%) scale(.8); } to { opacity: 1; transform: translate(-50%, -100%) scale(1); } }
+@keyframes kata-ring-pulse { from { transform: translateX(-50%) scale(.72); opacity: .9; } to { transform: translateX(-50%) scale(1.25); opacity: 0; } }
+@keyframes kata-robot-fly { 0% { transform: translate(0,0) rotate(0); } 30% { transform: translate(-72px,-58px) rotate(-13deg) scale(1.06); } 62% { transform: translate(58px,-88px) rotate(11deg) scale(1.1); } 100% { transform: translate(0,0) rotate(0); } }
+
+/* Review fixes round 2 */
+html[data-theme="light"] .hero h1, html[data-theme="light"] .hero .eyebrow { color: #f5f1e6; }
+html[data-theme="light"] .hero .button-quiet { border-color: #ffffff66; color: #f5f1e6; }
+html[data-theme="light"] .hero-bottom-bar { color: #c9cdd4; }
+html[data-theme="light"] .intro-sticky strong, html[data-theme="light"] .intro-sticky em { color: #7a5a12; }
+html[data-theme="light"] .cap-tags span { color: #5d5747; border-color: #b9ac8d; }
+.site-header { background: #090b10f7; backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
+html[data-theme="light"] .site-header { background: #fbf8f0f7; }
+.hero-robot img { mix-blend-mode: normal; }
+.chip-saas { right: 31%; top: 13%; }
+.chip-ai { right: 1.5%; top: 46%; }
+.chip-mcp { right: 30%; bottom: 13%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg { animation-duration: 18s, 1s; }
+  .hero-stars { animation-duration: 9s; }
+  .hero-stars-two { animation-duration: 13s; }
+}
+@keyframes kata-smoke { from { transform: scale(1.05) translate3d(-2%, -1%, 0); filter: saturate(1) brightness(1); } 50% { filter: saturate(1.16) brightness(1.09); } to { transform: scale(1.12) translate3d(2.2%, 1.4%, 0); filter: saturate(1.06) brightness(1.03); } }

@@ -31,7 +31,7 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
       <div className="explorer-panel" role="tabpanel" key={project.number}>
         <p className="explorer-eyebrow">{project.eyebrow}{project.status ? ` · ${project.status.toUpperCase()}` : ""}</p>
         <h3>{project.name}</h3>
-        <p className="explorer-desc">{project.description}</p>
+        <p className="explorer-desc">{lang === "en" ? project.descriptionEn : project.description}</p>
         <ul className="explorer-features">
           {project.features.map(feature => (
             <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>
@@ -165,13 +165,13 @@ export function Estimator() {
 }
 
 /* ---------- FAQ search ---------- */
-export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer: string }[] }) {
+export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer: string; questionEn?: string; answerEn?: string }[] }) {
   const lang = useLang();
   const [query, setQuery] = useState("");
   const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
   const normalized = fold(query.trim());
   const visible = normalized
-    ? faqs.filter(item => fold(`${item.question} ${item.answer}`).includes(normalized))
+    ? faqs.filter(item => fold(`${item.question} ${item.answer} ${item.questionEn ?? ""} ${item.answerEn ?? ""}`).includes(normalized))
     : faqs;
   return (
     <div>
@@ -189,8 +189,8 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
       <div className="faq-list">
         {visible.map(item => (
           <details className="faq-item" key={item.question} open={normalized.length > 0}>
-            <summary>{item.question}<span aria-hidden="true"><Plus size={26} /></span></summary>
-            <p>{item.answer}</p>
+            <summary>{lang === "en" && item.questionEn ? item.questionEn : item.question}<span aria-hidden="true"><Plus size={26} /></span></summary>
+            <p>{lang === "en" && item.answerEn ? item.answerEn : item.answer}</p>
           </details>
         ))}
         {visible.length === 0 ? (
@@ -198,5 +198,34 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
         ) : null}
       </div>
     </div>
+  );
+}
+
+const robotMessages = [
+  { vi: "Xin chào! Mình là KATA Robo 👋", en: "Hi! I'm KATA Robo 👋" },
+  { vi: "Bấm vào mình nữa đi, mình bay vòng vòng nè!", en: "Click me again, watch me fly!" },
+  { vi: "Cần web, SaaS hay AI? Kéo xuống ước lượng thử nhé!", en: "Need web, SaaS or AI? Try the estimator below!" },
+  { vi: "FORGED SYSTEMS · LIVING WORLDS ✨", en: "FORGED SYSTEMS · LIVING WORLDS ✨" },
+];
+
+export function RobotMascot() {
+  const lang = useLang();
+  const [step, setStep] = useState(0);
+  const [flying, setFlying] = useState(false);
+  const interact = () => {
+    setStep(current => (current + 1) % robotMessages.length);
+    setFlying(true);
+    window.setTimeout(() => setFlying(false), 1600);
+  };
+  return (
+    <span className={`hero-robot${flying ? " is-flying" : ""}`} data-depth="0.03">
+      <span className="robot-bubble" role="status">{robotMessages[step][lang]}</span>
+      <button type="button" className="robot-button" onClick={interact}
+        aria-label={lang === "en" ? "Interact with KATA Robo" : "Tương tác với KATA Robo"}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/kata-robot.svg" alt="" width={480} height={516} fetchPriority="low" />
+      </button>
+      <span className="robot-ring" aria-hidden="true" />
+    </span>
   );
 }

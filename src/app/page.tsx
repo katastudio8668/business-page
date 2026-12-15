@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, Bot, CodeXml, HeartHandshake, Mail, Network, PenTool, Phone, Search, Sparkles, Workflow } from "lucide-react";
 import { Interactions } from "@/components/interactions";
-import { Estimator, FaqSearch, ProductExplorer } from "@/components/interactive";
+import { Estimator, FaqSearch, ProductExplorer, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectCard } from "@/components/project-card";
@@ -43,8 +43,7 @@ export default async function Home() {
             <div className="hero-bg" />
             <div className="glow-one" /><div className="glow-two" /><div className="hero-lines" />
             <div className="hero-orbit" aria-hidden="true" />
-            <span className="hero-robot" data-depth="0.03">{/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/kata-robot.svg" alt="" width={620} height={666} /></span>
+            <RobotMascot />
             <span className="depth-chip chip-saas" data-depth="0.045">SaaS</span>
             <span className="depth-chip chip-ai" data-depth="0.07">AI workflow</span>
             <span className="depth-chip chip-mcp" data-depth="0.03">MCP</span>
@@ -100,7 +99,7 @@ export default async function Home() {
             <div className="capabilities-list">
               {capabilities.map((item, index) => { const Icon = capabilityIcons[index]; return <article className="capability" key={item.id}>
                 <span className="cap-number">{item.id} /</span>
-                <div><span className="cap-ico" aria-hidden="true"><Icon size={30} strokeWidth={1.5} /></span><h3>{item.title}</h3><p>{item.description}</p><div className="cap-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+                <div><span className="cap-ico" aria-hidden="true"><Icon size={30} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p><div className="cap-tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
               </article>; })}
             </div>
           </div>
@@ -135,7 +134,7 @@ export default async function Home() {
             <SectionHeading index="06" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} descriptionEn="Transparent communication, clear scope, and validation at every stage." label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} description="Chúng tôi ưu tiên trao đổi minh bạch, làm rõ phạm vi và kiểm chứng giải pháp theo từng giai đoạn." />
             <div className="process-grid">
               {process.map((item, index) => { const Icon = processIcons[index]; return <article className="process-card" key={item.id}>
-                <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3>{item.title}</h3><p>{item.description}</p>
+                <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p>
               </article>; })}
             </div>
           </div>
@@ -160,7 +159,7 @@ export default async function Home() {
           </div>
           <div className="shell founder-proof">
             {founderProof.map(item => <article key={item.title}>
-              <span>{item.period}</span><h3>{item.title}</h3><p>{item.description}</p>
+              <span>{item.period}</span><h3>{item.title}</h3><p><T vi={item.description} en={item.descriptionEn} /></p>
             </article>)}
           </div>
         </section>
