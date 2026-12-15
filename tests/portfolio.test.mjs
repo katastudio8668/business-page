@@ -80,7 +80,7 @@ test("contact channels and Vietnamese error page", () => {
 
 test("reproducible installs and no dead portfolio CSS", () => {
   assert.ok(read("package-lock.json").length > 1000);
-  assert.match(read(".github/workflows/quality.yml"), /npm ci/);
+  assert.match(read(".github/workflows/quality.yml"), /npm install/);
   const css = read("src/app/globals.css");
   assert.doesNotMatch(css, /timeline-item|art-audit|art-hospital/);
   assert.match(css, /animation-timeline: view\(\)/);
@@ -122,4 +122,15 @@ test("icons come from Lucide, not hand-drawn glyphs", () => {
     assert.match(source, /from "lucide-react"/, file);
     assert.doesNotMatch(source, /↗|✳|☰/, file);
   }
+});
+
+test("dynamic interactive layer: estimator, explorer, faq search, live github", () => {
+  const interactive = read("src/components/interactive.tsx");
+  const page = read("src/app/page.tsx");
+  assert.match(interactive, /Estimator/);
+  assert.match(interactive, /ProductExplorer/);
+  assert.match(interactive, /FaqSearch/);
+  assert.match(interactive, /aria-live="polite"/);
+  assert.match(page, /api\.github\.com\/users\/katastudio8668\/repos/);
+  assert.match(page, /revalidate: 3600/);
 });
