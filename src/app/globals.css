@@ -754,3 +754,4 @@ html[data-theme="light"] .intro-statement p span { color: #7a5a12; }
 html[data-theme="light"] .marquee { color: #3d382b; }
 html[data-theme="light"] .brand-logo, html[data-theme="light"] .footer-logo img { filter: brightness(.42) saturate(1.5) sepia(.45); }
 html[data-theme="light"] .contact-section h2 em { background: linear-gradient(104deg, #8a6414, #7a5a12); -webkit-background-clip: text; background-clip: text; }
+.robot-sprite { transition: none; }
