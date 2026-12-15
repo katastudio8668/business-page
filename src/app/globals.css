@@ -952,3 +952,11 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 }
 @keyframes kata-tts-bars { from { transform: scaleY(.72); } to { transform: scaleY(1.18); } }
 @keyframes kata-speaker-pulse { 0%,100% { scale: 1; opacity: .75; } 50% { scale: 1.09; opacity: 1; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .art-tts .art-monogram svg path { animation: kata-tts-bar .55s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+  .project-card:hover .art-tts .art-monogram svg path:nth-child(2) { animation-delay: .12s; }
+  .project-card:hover .art-tts .art-monogram svg path:nth-child(3) { animation-delay: .24s; }
+  .project-card:hover .art-tts .art-monogram svg path:nth-child(4) { animation-delay: .36s; }
+  .project-card:hover .art-tts .art-monogram svg path:nth-child(5) { animation-delay: .48s; }
+}
+@keyframes kata-tts-bar { from { transform: scaleY(.55); } to { transform: scaleY(1.25); } }
