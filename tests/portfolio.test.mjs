@@ -30,10 +30,10 @@ test("accessible navigation and reduced motion", () => {
   assert.match(read("src/app/page.tsx"), /skip-link/);
 });
 
-test("product listing excludes KATA TTS", () => {
+test("KATA TTS is listed as a product", () => {
   const products = read("src/data/portfolio.ts");
   const llms = read("public/llms.txt");
-  assert.doesNotMatch(products, /KATA TTS|kata-tts\.vercel\.app/);
-  assert.doesNotMatch(llms, /KATA TTS|kata-tts\.vercel\.app/);
-  assert.match(products, /number: "03", name: "KATA MCP"/);
+  assert.match(products, /name: "KATA TTS"/);
+  assert.match(products, /https:\/\/kata-tts\.vercel\.app\//);
+  assert.match(llms, /KATA TTS/);
 });

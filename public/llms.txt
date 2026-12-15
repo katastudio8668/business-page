@@ -15,6 +15,7 @@ GitHub: https://github.com/katastudio8668
 ## Hệ sinh thái sản phẩm
 - KATA Rental — https://tiem-thue-do-vn.vercel.app/
 - NovelOS — https://novelos-studio-beta.vercel.app/ (đang phát triển)
+- KATA TTS — https://kata-tts.vercel.app/
 - KATA MCP — https://kata-mcp.vercel.app/
 
 ## Người sáng lập
