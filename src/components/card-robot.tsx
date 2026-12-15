@@ -43,7 +43,7 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
   const col = shownFrame % cols;
   const row = Math.floor(shownFrame / cols);
   return (
-    <span className={"card-robot card-robot-" + state} aria-hidden="true" title={label}>
+    <span className={"card-robot card-robot-" + state} aria-hidden="true" title={label} onMouseEnter={() => setState("curl")} onMouseLeave={() => setState("unroll")}>
       <span className="card-robot-sprite" style={{ backgroundImage: `url("${sprite}")`, backgroundPosition: mode === "transform72" ? `${col * 14.2857}% ${row * 12.5}%` : `${col * 33.333}% ${row * 33.333}%`, backgroundSize: mode === "transform72" ? "800% 900%" : "400% 400%" }} />
     </span>
   );
