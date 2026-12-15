@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  alternates: { canonical: "/" },
+  publisher: site.name,
+  category: "technology",
+  keywords: ["KATA Studio", "thiết kế phần mềm", "chuyển đổi số", "số hóa quy trình", "phần mềm doanh nghiệp", "SaaS", "AI ứng dụng", "Trần Thành Tài"],
+  formatDetection: { telephone: false },
+  alternates: { canonical: "/", languages: { "vi-VN": "/" } },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {
     type: "website", locale: "vi_VN", siteName: site.name, title: site.title,
@@ -24,9 +28,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const schema = {
     "@context": "https://schema.org", "@type": "Organization",
     name: site.name, url: site.url, description: site.description,
-    email: site.email, sameAs: [site.github],
-    founder: { "@type": "Person", name: site.founder, url: site.founderPortfolio },
-    contactPoint: { "@type": "ContactPoint", contactType: "business inquiries", email: site.email, availableLanguage: ["vi", "en"] },
+    email: site.email, telephone: site.phone,
+    logo: site.url + "/icon.svg",
+    sameAs: [site.github, site.founderLinkedin, site.founderPortfolio],
+    areaServed: { "@type": "Country", name: "Vietnam" },
+    knowsAbout: ["Phần mềm doanh nghiệp", "Số hóa quy trình", "SaaS", "AI ứng dụng", "Kiến trúc hệ thống"],
+    founder: { "@type": "Person", name: site.founder, url: site.founderPortfolio, sameAs: [site.founderLinkedin, site.github] },
+    contactPoint: { "@type": "ContactPoint", contactType: "business inquiries", email: site.email, telephone: site.phone, availableLanguage: ["vi", "en"] },
   };
   return (
     <html lang="vi">
