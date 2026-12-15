@@ -830,3 +830,21 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
 @media (max-width: 760px) {
   .card-robot-toLogo, .card-robot-hidden { transform: translate(-38vw, -52vh) scale(.12); }
 }
+
+/* Visible parallax: differential speeds */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-bg { animation: kata-px-bg linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hero-inner { animation: kata-px-hero linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .hero-robot { animation: kata-px-robot linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .parallax-word { animation: kata-px-word linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .art-logo img, .art-monogram svg { animation: kata-px-art linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .intro-stats, .capabilities-list, .project-grid, .faq-list { animation: kata-px-section linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes kata-px-bg { from { transform: translateY(0) scale(1.12); } to { transform: translateY(18%) scale(1.12); } }
+@keyframes kata-px-hero { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-90px); opacity: .25; } }
+@keyframes kata-px-robot { from { margin-top: 0; } to { margin-top: -140px; } }
+@keyframes kata-px-word { from { transform: translateX(6%) translateY(40px); } to { transform: translateX(-6%) translateY(-40px); } }
+@keyframes kata-px-art { from { transform: translateY(26px); } to { transform: translateY(-26px); } }
+@keyframes kata-px-section { from { transform: translateY(34px); } to { transform: translateY(-20px); } }
