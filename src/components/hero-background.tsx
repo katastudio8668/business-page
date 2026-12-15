@@ -6,7 +6,7 @@ export function HeroBackground() {
   useEffect(() => {
     let disposed = false;
     let cleanup = () => {};
-    const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 1200 }) : window.setTimeout(start, 600);
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(start, { timeout: 3500 }) : window.setTimeout(start, 2500);
     async function start() {
       const THREE = await import("three");
       if (disposed || !ref.current) return;
