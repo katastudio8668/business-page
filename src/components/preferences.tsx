@@ -82,25 +82,21 @@ export function ThemeToggle() {
       spiral.push({ transform: "translate(-50%,-50%) scale(.12) rotate(1080deg)", opacity: 0, offset: 1 });
       frag.animate(spiral, { duration: 2300, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
       const ring = document.createElement("div");
-      ring.className = `theme-ring theme-ring-${next}`;
+      ring.className = `theme-infect theme-infect-${next}`;
       ring.style.left = `${pt.px}px`; ring.style.top = `${pt.py}px`;
       document.body.append(ring);
       ring.animate([
         { width: "10px", height: "10px", opacity: 0 },
         { opacity: .9, offset: .2 },
-        { width: "62vmax", height: "62vmax", opacity: 0 },
-      ], { duration: 1150, delay: 520 + i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => ring.remove();
+        { width: "78vmax", height: "78vmax", opacity: 1 },
+      ], { duration: 1250, delay: 520 + i * 45, fill: "forwards", easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => ring.remove();
     });
     window.setTimeout(() => {
-      const transition = doc.startViewTransition(apply);
-      void transition.ready.then(() => {
-        const mask = (r: number) => points.map(pt => `radial-gradient(circle ${r}px at ${pt.px}px ${pt.py}px, #000 98%, transparent 100%)`).join(",");
-        document.documentElement.animate(
-          { maskImage: [mask(0), mask(Math.max(innerWidth, innerHeight) * 0.42)], WebkitMaskImage: [mask(0), mask(Math.max(innerWidth, innerHeight) * 0.42)] } as unknown as Keyframe[],
-          { duration: 1150, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
-        );
+      apply();
+      document.querySelectorAll(".theme-infect").forEach(el => {
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 120, fill: "forwards" }).onfinish = () => el.remove();
       });
-    }, 520);
+    }, 1750);
   };
   return (
     <button type="button" className="pref-toggle" onClick={toggle}
