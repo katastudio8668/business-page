@@ -822,3 +822,5 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
   55% { opacity: 1; }
   to { transform: none; opacity: 1; }
 }
+.project-card { position: relative; }
+.card-robot { bottom: 14px; right: 14px; z-index: 5; }
