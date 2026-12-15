@@ -80,14 +80,14 @@ export default async function Home() {
             <SectionHeading index="02" labelEn="ABOUT US" titleEn={"Not just code.\nWe solve the problem."} descriptionEn="We focus on understanding the business need, designing the user experience, and choosing technology that fits each stage of growth." label="VỀ CHÚNG TÔI" title={"Không chỉ viết code.\nChúng tôi giải quyết bài toán."} description="Chúng tôi tập trung vào việc hiểu đúng nhu cầu kinh doanh, tổ chức trải nghiệm người dùng và lựa chọn giải pháp công nghệ phù hợp với từng giai đoạn phát triển." />
             <div className="intro-layout">
               <div className="intro-statement">
-                <p>Biến những quy trình <span>phức tạp</span> thành hệ thống <span>rõ ràng, dễ sử dụng</span> và có thể <span>phát triển lâu dài.</span></p>
+                <p><T vi="Biến những quy trình" en="Turning" /> <span><T vi="phức tạp" en="complex workflows" /></span> <T vi="thành hệ thống" en="into systems that are" /> <span><T vi="rõ ràng, dễ sử dụng" en="clear, easy to use" /></span> <T vi="và có thể" en="and built to" /> <span><T vi="phát triển lâu dài." en="grow for the long run." /></span></p>
                 <a className="text-link" href="#quy-trinh">Cách chúng tôi làm việc <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
               </div>
               <div className="intro-stats">
-                <div><strong><span className="count" data-count="10">10</span><span>+</span></strong><span>NĂM KINH NGHIỆM CỦA NGƯỜI SÁNG LẬP</span></div>
-                <div><strong><span className="count" data-count="7">7</span></strong><span>KỸ SƯ TỪNG DẪN DẮT TRONG ĐỘI PHÁT TRIỂN</span></div>
-                <div><strong><span className="count" data-count="4">4</span></strong><span>SẢN PHẨM TRONG HỆ SINH THÁI KATA</span></div>
-                <div><strong>0<span>→</span>1</strong><span>TỪ Ý TƯỞNG ĐẾN SẢN PHẨM VẬN HÀNH</span></div>
+                <div><strong><span className="count" data-count="10">10</span><span>+</span></strong><span><T vi="NĂM KINH NGHIỆM CỦA NGƯỜI SÁNG LẬP" en="YEARS OF FOUNDER EXPERIENCE" /></span></div>
+                <div><strong><span className="count" data-count="7">7</span></strong><span><T vi="KỸ SƯ TỪNG DẪN DẮT TRONG ĐỘI PHÁT TRIỂN" en="ENGINEERS LED IN PRODUCT TEAMS" /></span></div>
+                <div><strong><span className="count" data-count="4">4</span></strong><span><T vi="SẢN PHẨM TRONG HỆ SINH THÁI KATA" en="PRODUCTS IN THE KATA ECOSYSTEM" /></span></div>
+                <div><strong>0<span>→</span>1</strong><span><T vi="TỪ Ý TƯỞNG ĐẾN SẢN PHẨM VẬN HÀNH" en="FROM IDEA TO RUNNING PRODUCT" /></span></div>
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default async function Home() {
 
         <section className="philosophy-section section-pad" aria-label="Triết lý phát triển">
           <div className="shell philosophy-inner">
-            <div><span className="section-index"><span className="index-dot" /> 05 / TRIẾT LÝ</span><h2 className="quote"><span>“Đơn giản</span> <span>với người dùng.</span> <span><em>Vững chắc</em></span> <span>từ bên trong.”</span></h2></div>
+            <div><span className="section-index"><span className="index-dot" /> 05 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote"><span><T vi="“Đơn giản" en="“Simple" /></span> <span><T vi="với người dùng." en="for users." /></span> <span><em><T vi="Vững chắc" en="Solid" /></em></span> <span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
             <div className="philosophy-aside"><span className="sparkle" aria-hidden="true"><Sparkles size={76} strokeWidth={1.1} /></span><p>Giải pháp hiệu quả không cần phức tạp hơn mức cần thiết. Kiến trúc tốt giúp doanh nghiệp tự tin khi mở rộng.</p></div>
           </div>
         </section>
@@ -142,14 +142,14 @@ export default async function Home() {
 
         <section className="stack-section section-pad" aria-label="Nền tảng công nghệ">
           <div className="shell">
-            <div className="stack-top"><span className="section-index"><span className="index-dot" /> 07 / CÔNG NGHỆ</span><h2 className="stack-title">Công cụ là phương tiện. Hiệu quả là mục tiêu.</h2></div>
+            <div className="stack-top"><span className="section-index"><span className="index-dot" /> 07 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span><h2 className="stack-title"><T vi="Công cụ là phương tiện. Hiệu quả là mục tiêu." en="Tools are the means. Impact is the goal." /></h2></div>
             <div className="stack-tags">{tech.map(item => <span key={item}>{item}<Asterisk className="chip-icon" size={14} aria-hidden="true" /></span>)}</div>
           </div>
         </section>
 
         <section className="founder-section section-pad" id="doi-ngu">
           <div className="shell founder-layout">
-            <div><span className="section-index"><span className="index-dot" /> 08 / NGƯỜI SÁNG LẬP</span><h2>Được xây dựng trên nền tảng <span>kinh nghiệm thực chiến.</span></h2></div>
+            <div><span className="section-index"><span className="index-dot" /> 08 / <T vi="NGƯỜI SÁNG LẬP" en="FOUNDER" /></span><h2><T vi="Được xây dựng trên nền tảng" en="Built on" /> <span><T vi="kinh nghiệm thực chiến." en="battle-tested experience." /></span></h2></div>
             <div className="founder-copy"><p>KATA Studio được định hướng phát triển bởi <strong>Trần Thành Tài</strong> — kỹ sư chuyển đổi số với hơn 10 năm kinh nghiệm biến quy trình thủ công thành nền tảng SaaS, dashboard vận hành và ứng dụng dữ liệu cho doanh nghiệp.</p><p>Định hướng của studio là tạo ra những sản phẩm có giá trị sử dụng, kiến trúc dễ bảo trì và trải nghiệm đủ đơn giản để công nghệ thực sự hỗ trợ con người.</p>
               <div className="founder-links">
                 <a href={site.founderPortfolio} className="text-link" target="_blank" rel="noopener noreferrer">Xem hồ sơ người sáng lập <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
@@ -192,7 +192,7 @@ export default async function Home() {
           <div className="parallax-word parallax-word-contact" aria-hidden="true">BUILD</div>
           <div className="shell contact-inner">
             <div className="contact-eyebrow"><span className="live-dot" /> <T vi="KẾT NỐI VỚI KATA STUDIO" en="CONNECT WITH KATA STUDIO" /></div>
-            <h2>Bạn có một<br /><span className="gradient-text">bài toán khó?</span><br /><em>Cùng giải nhé.</em></h2>
+            <h2><T vi="Bạn có một" en="Have a" /><br /><span className="gradient-text"><T vi="bài toán khó?" en="hard problem?" /></span><br /><em><T vi="Cùng giải nhé." en="Let’s solve it." /></em></h2>
             <div className="contact-actions">
               <a className="button button-primary" href={"mailto:"+site.email+"?subject="+encodeURIComponent("Trao đổi dự án cùng KATA Studio")}><T vi="Gửi yêu cầu hợp tác" en="Send a project brief" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
               <a className="button button-quiet" href="#san-pham"><T vi="Xem sản phẩm" en="View products" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>

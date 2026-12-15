@@ -746,3 +746,11 @@ html[data-theme="light"] .lang-toggle span { color: #5d5747; }
 html[data-theme="light"] .lang-toggle span.is-on { color: #241d0d; }
 .pref-toggle:not(.lang-toggle) { background: #ffffff14; border-color: #e3c07844; backdrop-filter: blur(12px); color: #f6e3bb; }
 html[data-theme="light"] .pref-toggle:not(.lang-toggle) { background: #1c1a1412; color: #7a5a12; }
+.robot-sprite { aspect-ratio: 2 / 3; background-size: 600% 400%; }
+.theme-robo-sprite { aspect-ratio: 2 / 3; background-size: 600% 400%; background-position: 20% 100%; }
+.robot-sprite, .theme-robo-sprite { aspect-ratio: 1; }
+html[data-theme="light"] .intro-statement p { color: #3d382b; }
+html[data-theme="light"] .intro-statement p span { color: #7a5a12; }
+html[data-theme="light"] .marquee { color: #3d382b; }
+html[data-theme="light"] .brand-logo, html[data-theme="light"] .footer-logo img { filter: brightness(.42) saturate(1.5) sepia(.45); }
+html[data-theme="light"] .contact-section h2 em { background: linear-gradient(104deg, #8a6414, #7a5a12); -webkit-background-clip: text; background-clip: text; }

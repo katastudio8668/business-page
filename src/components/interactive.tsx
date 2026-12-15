@@ -222,11 +222,11 @@ export function RobotMascot() {
 
   useEffect(() => {
     const sequences: Record<RobotPhase, { frames: number[]; interval: number; next?: RobotPhase }> = {
-      transform: { frames: [0, 1, 2, 4], interval: 300, next: "contemplate" },
-      contemplate: { frames: [5, 8, 9, 8], interval: 1500 },
-      celebrate: { frames: [6, 7, 3, 7], interval: 240, next: "contemplate" },
-      fold: { frames: [4, 2, 1, 0], interval: 260, next: "logo" },
-      logo: { frames: [0], interval: 1000 },
+      transform: { frames: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10], interval: 190, next: "contemplate" },
+      contemplate: { frames: [13, 14, 15, 14], interval: 1600 },
+      celebrate: { frames: [16, 17, 12, 18], interval: 300, next: "contemplate" },
+      fold: { frames: [19, 20, 21, 22, 23], interval: 260, next: "logo" },
+      logo: { frames: [23], interval: 1000 },
     };
     const sequence = sequences[phase];
     let index = 0;
@@ -246,8 +246,8 @@ export function RobotMascot() {
     else if (phase === "celebrate") setPhase("fold");
   };
   const messageIndex = phase === "logo" || phase === "fold" ? 2 : phase === "celebrate" ? 1 : 0;
-  const col = frame % 4;
-  const row = Math.floor(frame / 4);
+  const col = frame % 6;
+  const row = Math.floor(frame / 6);
 
   return (
     <span className="hero-robot" data-depth="0.03">
@@ -256,7 +256,7 @@ export function RobotMascot() {
       <button type="button" className="robot-button" onClick={interact}
         aria-label={lang === "en" ? "Interact with KATA Robo" : "Tương tác với KATA Robo"}>
         <span className="robot-sprite" role="img" aria-label="KATA Robo"
-          style={{ backgroundPosition: `${col * 33.333}% ${row * 50}%` }} />
+          style={{ backgroundPosition: `${col * 20}% ${row * 33.333}%` }} />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>
