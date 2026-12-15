@@ -866,3 +866,17 @@ html[data-theme="light"] .eyebrow { color: #6b5518; }
 html[data-theme="light"] .button-quiet { border-color: #9a741f; color: #4a3808; }
 html[data-theme="light"] .hero-bottom-bar { border-bottom-color: #9a741f44; color: #6b5518; }
 html[data-theme="light"] .gradient-text { background-image: linear-gradient(104deg,#7a5a10,#b8860b 45%,#8a6420); }
+
+/* Hover hero: 3 orbs orbit robot at chest height */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero:hover .depth-chip { animation: kata-orb-orbit 5.2s linear infinite; }
+  .hero:hover .chip-ai { animation-delay: -1.73s; }
+  .hero:hover .chip-mcp { animation-delay: -3.47s; }
+}
+@keyframes kata-orb-orbit {
+  0% { translate: 0 0; scale: 1; z-index: 6; }
+  25% { translate: 150px 26px; scale: .78; }
+  50% { translate: 0 44px; scale: .62; z-index: 1; }
+  75% { translate: -150px 26px; scale: .82; }
+  100% { translate: 0 0; scale: 1; z-index: 6; }
+}
