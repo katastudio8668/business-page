@@ -52,3 +52,74 @@ test("tablet header has an accessible compact navigation", () => {
   assert.match(css, /\.mobile-menu/);
   assert.match(read("src/components/site-header.tsx"), /aria-label="Điều hướng trên di động"/);
 });
+
+test("founder proof and FAQ come from verified profile data", () => {
+  const page = read("src/app/page.tsx");
+  const data = read("src/data/portfolio.ts");
+  assert.match(page, /id="hoi-dap"/);
+  assert.match(page, /FAQPage/);
+  assert.match(data, /Titan Technology/);
+  assert.match(data, /ISOFH/);
+  assert.doesNotMatch(data, /khách hàng hài lòng|testimonial/i);
+});
+
+test("mobile menu closes on navigation and Escape", () => {
+  const header = read("src/components/site-header.tsx");
+  assert.match(header, /aria-expanded=\{open\}/);
+  assert.match(header, /event\.key === "Escape"/);
+  assert.match(header, /onClick=\{\(\) => setOpen\(false\)\}/);
+  assert.doesNotMatch(header, /<details/);
+});
+
+test("contact channels and Vietnamese error page", () => {
+  assert.match(read("src/config/site.ts"), /tel:\+84972828264/);
+  assert.match(read("src/app/page.tsx"), /site\.phoneHref/);
+  assert.match(read("src/app/not-found.tsx"), /Không tìm thấy trang/);
+  assert.match(read("src/app/opengraph-image.tsx"), /Công nghệ tốt\./);
+});
+
+test("reproducible installs and no dead portfolio CSS", () => {
+  assert.ok(read("package-lock.json").length > 1000);
+  assert.match(read(".github/workflows/quality.yml"), /npm ci/);
+  const css = read("src/app/globals.css");
+  assert.doesNotMatch(css, /timeline-item|art-audit|art-hospital/);
+  assert.match(css, /animation-timeline: view\(\)/);
+});
+
+test("animation system is rich but motion-safe", () => {
+  const css = read("src/app/globals.css");
+  const page = read("src/app/page.tsx");
+  const interactions = read("src/components/interactions.tsx");
+  for (const token of ["kata-marquee", "kata-beam", "kata-word-light", "scroll-progress", "cursor-glow", "interpolate-size"]) {
+    assert.match(css, new RegExp(token), "Missing animation: " + token);
+  }
+  assert.match(css, /prefers-reduced-motion: no-preference/);
+  assert.match(page, /marquee-track/);
+  assert.match(page, /data-count="10"/);
+  assert.match(interactions, /prefers-reduced-motion: reduce/);
+  assert.match(interactions, /pointer: fine/);
+  assert.match(interactions, /IntersectionObserver/);
+});
+
+test("parallax layers and generated hero background", () => {
+  const css = read("src/app/globals.css");
+  const page = read("src/app/page.tsx");
+  assert.match(css, /kata-parallax-far/);
+  assert.match(css, /kata-parallax-near/);
+  assert.match(css, /kata-parallax-x/);
+  assert.match(css, /hero-bg.svg/);
+  assert.match(css, /hero-bg-sm.svg/);
+  assert.match(page, /data-depth=/);
+  assert.match(page, /parallax-word/);
+  assert.doesNotMatch(css, /background-attachment:\s*fixed/);
+});
+
+test("icons come from Lucide, not hand-drawn glyphs", () => {
+  const pkg = read("package.json");
+  assert.match(pkg, /"lucide-react"/);
+  for (const file of ["src/app/page.tsx", "src/components/site-header.tsx", "src/components/project-card.tsx"]) {
+    const source = read(file);
+    assert.match(source, /from "lucide-react"/, file);
+    assert.doesNotMatch(source, /↗|✳|☰/, file);
+  }
+});
