@@ -856,3 +856,13 @@ html, body { overflow-x: clip; max-width: 100%; }
   .depth-chip { display: none; }
 }
 .shell-fragment { position: fixed; z-index: 9999; width: 26px; height: 18px; pointer-events: none; background: linear-gradient(135deg,#f6e3bb,#c9964a 55%,#8a6420); clip-path: polygon(50% 0,100% 78%,72% 100%,18% 92%,0 45%); filter: drop-shadow(0 0 10px #e3c078cc); }
+
+/* Hero banner: distinct light mode */
+html[data-theme="light"] .hero { background: radial-gradient(ellipse at 72% 30%, #f3e2b8 0%, transparent 55%), #f6f2e9; color: #241b08; }
+html[data-theme="light"] .hero-bg { filter: invert(.88) hue-rotate(18deg) saturate(.75) brightness(1.06); opacity: .55; }
+html[data-theme="light"] .hero h1, html[data-theme="light"] .hero-foot p strong { color: #241b08; }
+html[data-theme="light"] .hero-foot p { color: #5c4d2e; }
+html[data-theme="light"] .eyebrow { color: #6b5518; }
+html[data-theme="light"] .button-quiet { border-color: #9a741f; color: #4a3808; }
+html[data-theme="light"] .hero-bottom-bar { border-bottom-color: #9a741f44; color: #6b5518; }
+html[data-theme="light"] .gradient-text { background-image: linear-gradient(104deg,#7a5a10,#b8860b 45%,#8a6420); }
