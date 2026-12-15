@@ -960,3 +960,6 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
   .project-card:hover .art-tts .art-monogram svg path:nth-child(5) { animation-delay: .48s; }
 }
 @keyframes kata-tts-bar { from { transform: scaleY(.55); } to { transform: scaleY(1.25); } }
+.hero { overflow: hidden; }
+.hero-bg { inset: -22% 0 !important; }
+.hero-atmosphere { inset: -10% 0; }
