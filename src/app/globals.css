@@ -765,3 +765,12 @@ html[data-theme="light"] .choice { color: #1c1a14; }
 html[data-theme="light"] .faq-search input::placeholder { color: #6b6450; }
 html[data-theme="light"] .estimator-brief { color: #241d0d; }
 html[data-theme="light"] .to-top { background: #fffdf7; color: #7a5a12; border-color: #c9b98f; }
+
+/* Card hover smoothness, no corner flicker */
+.project-card, .capability, .process-card, .repo-card { transition: transform .55s cubic-bezier(.22,1,.36,1), border-color .4s, box-shadow .55s; will-change: transform; }
+.project-card:hover { transform: translateY(-4px); }
+.project-art, .project-art * { pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-art-icon { transform: scale(1.06) rotate(-2deg); }
+  .project-art-icon { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+}
