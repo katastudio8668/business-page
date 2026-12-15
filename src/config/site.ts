@@ -1,11 +1,11 @@
 export const site = {
-  name: "Tài Trần",
-  fullName: "Trần Thành Tài",
-  title: "Digital Transformation Engineer & Product Builder",
-  description: "I design and build reliable digital products—AI-assisted workflows, enterprise platforms, and thoughtfully engineered web experiences.",
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://thanhtai-tran.vercel.app",
+  name: "KATA Studio",
+  title: "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số",
+  description: "KATA Studio phát triển phần mềm theo yêu cầu, nền tảng SaaS và giải pháp AI hỗ trợ doanh nghiệp số hóa quy trình, tối ưu vận hành và tạo sản phẩm số bền vững.",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://katastudio.vercel.app",
   email: "thanhtai.itwork@gmail.com",
   github: "https://github.com/katastudio8668",
-  linkedin: "https://www.linkedin.com/in/tran-thanh-tai-539250129/",
-  oldPortfolio: "https://thanhtai-tran.vercel.app/",
+  founder: "Trần Thành Tài",
+  founderPortfolio: "https://thanhtai-tran.vercel.app/",
+  founderLinkedin: "https://www.linkedin.com/in/tran-thanh-tai-539250129/",
 } as const;
