@@ -945,3 +945,10 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .project-card:nth-child(4) { grid-column: span 3; }
 .project-card:nth-child(2) .project-art { height: 300px !important; }
 .project-card:nth-child(3) .project-art, .project-card:nth-child(4) .project-art { height: 190px !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .art-tts .art-monogram svg { animation: kata-tts-bars .7s ease-in-out infinite alternate; transform-origin: center; }
+  .project-card:hover .art-orbit { animation: kata-speaker-pulse 1.6s ease-in-out infinite; }
+  .project-card:hover .art-orbit-two { animation: kata-speaker-pulse 1.6s ease-in-out .35s infinite; }
+}
+@keyframes kata-tts-bars { from { transform: scaleY(.72); } to { transform: scaleY(1.18); } }
+@keyframes kata-speaker-pulse { 0%,100% { scale: 1; opacity: .75; } 50% { scale: 1.09; opacity: 1; } }
