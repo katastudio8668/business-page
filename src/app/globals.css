@@ -938,3 +938,10 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .robot-ring { position: absolute; z-index: 0 !important; pointer-events: none; }
 .robot-button { position: relative; z-index: 2 !important; }
 .robot-sprite { position: relative; z-index: 2; }
+.project-grid { align-items: start; }
+.project-card:nth-child(1) { grid-column: span 4; }
+.project-card:nth-child(2) { grid-column: span 2; grid-row: auto; }
+.project-card:nth-child(3) { grid-column: span 3; }
+.project-card:nth-child(4) { grid-column: span 3; }
+.project-card:nth-child(2) .project-art { height: 300px !important; }
+.project-card:nth-child(3) .project-art, .project-card:nth-child(4) .project-art { height: 190px !important; }
