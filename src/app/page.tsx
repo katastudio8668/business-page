@@ -48,6 +48,7 @@ export default async function Home() {
             <span className="depth-chip chip-mcp" data-depth="0.03">MCP</span>
             <span className="parallax-orb orb-a" data-depth="0.025" />
             <span className="parallax-orb orb-b" data-depth="0.055" />
+            <span className="hero-sphere" />
           </div>
           <div className="shell hero-inner">
             <div className="eyebrow"><span className="live-dot" /> KATA STUDIO <span className="eyebrow-divider">/</span> GIẢI PHÁP CÔNG NGHỆ SỐ</div>
