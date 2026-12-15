@@ -848,3 +848,10 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
 @keyframes kata-px-word { from { transform: translateX(6%) translateY(40px); } to { transform: translateX(-6%) translateY(-40px); } }
 @keyframes kata-px-art { from { transform: translateY(26px); } to { transform: translateY(-26px); } }
 @keyframes kata-px-section { from { transform: translateY(34px); } to { transform: translateY(-20px); } }
+html, body { overflow-x: clip; max-width: 100%; }
+.hero, .contact-section, section { overflow-x: clip; }
+.parallax-word { max-width: 100vw; }
+@media (max-width: 760px) {
+  .hero-robot { max-width: 72vw; }
+  .depth-chip { display: none; }
+}
