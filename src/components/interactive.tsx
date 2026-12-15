@@ -11,7 +11,8 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
   const project = projects[active];
   return (
     <div className="explorer">
-      <div className="explorer-tabs" role="tablist" aria-label="Khám phá sản phẩm">
+      <div className="explorer-tabs" role="tablist" aria-label="Khám phá sản phẩm" style={{ "--active": active } as React.CSSProperties}>
+        <span className="explorer-indicator" aria-hidden="true" />
         {projects.map((item, index) => (
           <button
             key={item.number}
