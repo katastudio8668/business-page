@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
@@ -203,24 +203,19 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 
 export function RobotMascot() {
   const lang = useLang();
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [frame, setFrame] = useState(0);
   useEffect(() => {
-    let url = "";
-    fetch("/kata-robot-loop.mp4.b64").then(r => r.text()).then(b64 => {
-      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-      url = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
-      const v = videoRef.current;
-      if (v) { v.src = url; void v.play().catch(() => undefined); }
-    }).catch(() => undefined);
-    return () => { if (url) URL.revokeObjectURL(url); };
+    const timer = window.setInterval(() => setFrame(current => (current + 1) % 36), 333);
+    return () => window.clearInterval(timer);
   }, []);
-  const restart = () => { const v = videoRef.current; if (v) { v.currentTime = 0; void v.play(); } };
+  const col = frame % 6;
+  const row = Math.floor(frame / 6);
   return (
     <span className="hero-robot" data-depth="0.03">
-      <button type="button" className="robot-button" onClick={restart}
+      <button type="button" className="robot-button" onClick={() => setFrame(0)}
         aria-label={lang === "en" ? "Replay KATA Robo transformation" : "Phát lại màn biến hình KATA Robo"}>
-        <video ref={videoRef} className="robot-video" poster="/images/logo-mark.svg"
-          autoPlay muted loop playsInline preload="metadata" aria-label="KATA Robo" />
+        <span className="robot-sprite" role="img" aria-label="KATA Robo"
+          style={{ backgroundPosition: `${col * 20}% ${row * 20}%` }} />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>

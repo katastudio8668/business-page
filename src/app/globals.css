@@ -800,3 +800,4 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
 }
 @keyframes kata-orbit-spin { to { transform: rotate(360deg); } }
 .robot-video { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; mix-blend-mode: screen; }
+.robot-sprite { background-size: 600% 600%; transition: none; }
