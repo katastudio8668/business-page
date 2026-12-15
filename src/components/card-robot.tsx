@@ -26,19 +26,19 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
   }, [state]);
 
   useEffect(() => {
-    if (state !== "curl" && state !== "unroll" && state !== "fromLogo") return;
+    if (state !== "curl" && state !== "unroll" && state !== "fromLogo" && state !== "toLogo") return;
     let index = 0;
     const total = mode === "transform72" ? 47 : 15;
     const timer = window.setInterval(() => {
       index += 1;
-      if (mode === "transform72") setFrame(state === "curl" ? 47 - Math.min(index, 47) : Math.min(index, 47));
-      else setFrame(state === "curl" ? Math.min(index, 15) : Math.max(15 - index, 0));
+      if (mode === "transform72") setFrame(state === "curl" || state === "toLogo" ? 47 - Math.min(index, 47) : Math.min(index, 47));
+      else setFrame(state === "curl" || state === "toLogo" ? Math.min(index, 15) : Math.max(15 - index, 0));
       if (index >= total) window.clearInterval(timer);
     }, mode === "transform72" ? 167 : 83);
     return () => window.clearInterval(timer);
   }, [state, mode]);
 
-  const shownFrame = mode === "transform72" ? (state === "egg" || state === "hidden" ? 0 : state === "curl" || state === "unroll" || state === "fromLogo" ? frame : 47) : (state === "egg" || state === "hidden" ? 15 : state === "curl" || state === "unroll" || state === "fromLogo" ? frame : 0);
+  const shownFrame = mode === "transform72" ? (state === "egg" || state === "hidden" ? 0 : state === "curl" || state === "unroll" || state === "fromLogo" || state === "toLogo" ? frame : 47) : (state === "egg" || state === "hidden" ? 15 : state === "curl" || state === "unroll" || state === "fromLogo" || state === "toLogo" ? frame : 0);
   const cols = mode === "transform72" ? 8 : 4;
   const col = shownFrame % cols;
   const row = Math.floor(shownFrame / cols);

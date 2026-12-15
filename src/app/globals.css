@@ -824,3 +824,9 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
 }
 .project-card { position: relative; }
 .card-robot { bottom: 14px; right: 14px; z-index: 5; }
+.card-robot-toLogo { transform: translate(-240px, -440px) scale(.14) rotate(-20deg); opacity: 0; }
+.card-robot-hidden { transform: translate(-240px, -440px) scale(.06); opacity: 0; }
+@keyframes kata-card-robot-out { from { transform: translate(-240px, -440px) scale(.12) rotate(18deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (max-width: 760px) {
+  .card-robot-toLogo, .card-robot-hidden { transform: translate(-38vw, -52vh) scale(.12); }
+}
