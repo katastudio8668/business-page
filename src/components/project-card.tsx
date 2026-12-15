@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <div className="art-monogram"><ProductIcon size={128} strokeWidth={1.05} aria-hidden="true" /></div>
         )}
         {project.visual === "rental" && <CardRobot sprite="/images/rental-robo-sprite.svg" label="KATA Rental Robo" />}
-        {project.visual === "novel" && <CardRobot sprite="/images/novelos-robo-sprite.svg" label="NovelOS Robo" />}
+        {project.visual === "novel" && <CardRobot sprite="/images/novelos-robo-sprite.svg" label="NovelOS Robo" mode="transform72" />}
         <div className="art-bottom"><span>THIẾT KẾ ĐỂ GIẢI QUYẾT VẤN ĐỀ</span><ArrowUpRight size={18} aria-hidden="true" /></div>
       </div>
       <div className="project-info">

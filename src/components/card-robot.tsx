@@ -12,7 +12,7 @@ const nextStates: Record<State, State[]> = {
   fromLogo: ["idle"],
 };
 
-export function CardRobot({ sprite, label }: { sprite: string; label: string }) {
+export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; label: string; mode?: "roll16" | "transform72" }) {
   const [state, setState] = useState<State>("idle");
   const [frame, setFrame] = useState(0);
 
@@ -28,20 +28,23 @@ export function CardRobot({ sprite, label }: { sprite: string; label: string }) 
   useEffect(() => {
     if (state !== "curl" && state !== "unroll") return;
     let index = 0;
+    const total = mode === "transform72" ? 47 : 15;
     const timer = window.setInterval(() => {
       index += 1;
-      setFrame(state === "curl" ? Math.min(index, 15) : Math.max(15 - index, 0));
-      if (index >= 15) window.clearInterval(timer);
-    }, 83);
+      if (mode === "transform72") setFrame(state === "curl" ? 47 - Math.min(index, 47) : Math.min(index, 47));
+      else setFrame(state === "curl" ? Math.min(index, 15) : Math.max(15 - index, 0));
+      if (index >= total) window.clearInterval(timer);
+    }, mode === "transform72" ? 167 : 83);
     return () => window.clearInterval(timer);
-  }, [state]);
+  }, [state, mode]);
 
-  const shownFrame = state === "egg" ? 15 : state === "curl" || state === "unroll" ? frame : 0;
-  const col = shownFrame % 4;
-  const row = Math.floor(shownFrame / 4);
+  const shownFrame = mode === "transform72" ? (state === "egg" ? 0 : state === "curl" || state === "unroll" ? frame : 47) : (state === "egg" ? 15 : state === "curl" || state === "unroll" ? frame : 0);
+  const cols = mode === "transform72" ? 8 : 4;
+  const col = shownFrame % cols;
+  const row = Math.floor(shownFrame / cols);
   return (
     <span className={"card-robot card-robot-" + state} aria-hidden="true" title={label}>
-      <span className="card-robot-sprite" style={{ backgroundImage: `url("${sprite}")`, backgroundPosition: `${col * 33.333}% ${row * 33.333}%` }} />
+      <span className="card-robot-sprite" style={{ backgroundImage: `url("${sprite}")`, backgroundPosition: mode === "transform72" ? `${col * 14.2857}% ${row * 12.5}%` : `${col * 33.333}% ${row * 33.333}%`, backgroundSize: mode === "transform72" ? "800% 900%" : "400% 400%" }} />
     </span>
   );
 }
