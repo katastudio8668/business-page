@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, Bot, CodeXml, HeartHandshake, Mail, Network, PenTool, Phone, Search, Sparkles, Workflow } from "lucide-react";
 import { Interactions } from "@/components/interactions";
 import { Estimator, FaqSearch, ProductExplorer } from "@/components/interactive";
+import { T } from "@/components/preferences";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
@@ -51,16 +52,16 @@ export default async function Home() {
             <span className="hero-sphere" />
           </div>
           <div className="shell hero-inner">
-            <div className="eyebrow"><span className="live-dot" /> KATA STUDIO <span className="eyebrow-divider">/</span> GIẢI PHÁP CÔNG NGHỆ SỐ</div>
-            <h1 id="hero-title"><span className="hero-line">Công nghệ tốt.</span><span className="hero-line gradient-text">Giải pháp đúng.</span><span className="hero-line"><em>Giá trị thật.</em></span></h1>
+            <div className="eyebrow"><span className="live-dot" /> KATA STUDIO <span className="eyebrow-divider">/</span> <T vi="GIẢI PHÁP CÔNG NGHỆ SỐ" en="DIGITAL SOLUTIONS" /></div>
+            <h1 id="hero-title"><span className="hero-line"><T vi="Công nghệ tốt." en="Good technology." /></span><span className="hero-line gradient-text"><T vi="Giải pháp đúng." en="Right solutions." /></span><span className="hero-line"><em><T vi="Giá trị thật." en="Real value." /></em></span></h1>
             <div className="hero-foot">
-              <p><strong>KATA Studio</strong> đồng hành cùng doanh nghiệp xây dựng phần mềm, số hóa quy trình và ứng dụng AI — từ ý tưởng đầu tiên đến sản phẩm có thể vận hành thực tế.</p>
+              <p><strong>KATA Studio</strong> <T vi="đồng hành cùng doanh nghiệp xây dựng phần mềm, số hóa quy trình và ứng dụng AI — từ ý tưởng đầu tiên đến sản phẩm có thể vận hành thực tế." en="partners with businesses to build software, digitize operations and apply AI — from the first idea to a product running in production." /></p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#dich-vu">Khám phá giải pháp <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
-                <a className="button button-quiet" href="#lien-he">Trao đổi dự án <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+                <a className="button button-primary" href="#dich-vu"><T vi="Khám phá giải pháp" en="Explore solutions" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+                <a className="button button-quiet" href="#lien-he"><T vi="Trao đổi dự án" en="Discuss your project" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
               </div>
             </div>
-            <div className="hero-bottom-bar"><span>01 / KATA STUDIO</span><span className="hero-scroll">CUỘN ĐỂ KHÁM PHÁ <ArrowDown className="scroll-icon" size={15} aria-hidden="true" /></span><span>FORGED SYSTEMS · LIVING WORLDS</span></div>
+            <div className="hero-bottom-bar"><span>01 / KATA STUDIO</span><span className="hero-scroll"><T vi="CUỘN ĐỂ KHÁM PHÁ" en="SCROLL TO EXPLORE" /> <ArrowDown className="scroll-icon" size={15} aria-hidden="true" /></span><span>FORGED SYSTEMS · LIVING WORLDS</span></div>
           </div>
         </section>
 
@@ -74,7 +75,7 @@ export default async function Home() {
 
         <section className="intro-section section-pad" id="gioi-thieu" aria-label="Giới thiệu KATA Studio">
           <div className="shell">
-            <SectionHeading index="02" label="VỀ CHÚNG TÔI" title={"Không chỉ viết code.\nChúng tôi giải quyết bài toán."} description="Chúng tôi tập trung vào việc hiểu đúng nhu cầu kinh doanh, tổ chức trải nghiệm người dùng và lựa chọn giải pháp công nghệ phù hợp với từng giai đoạn phát triển." />
+            <SectionHeading index="02" labelEn="ABOUT US" titleEn={"Not just code.\nWe solve the problem."} descriptionEn="We focus on understanding the business need, designing the user experience, and choosing technology that fits each stage of growth." label="VỀ CHÚNG TÔI" title={"Không chỉ viết code.\nChúng tôi giải quyết bài toán."} description="Chúng tôi tập trung vào việc hiểu đúng nhu cầu kinh doanh, tổ chức trải nghiệm người dùng và lựa chọn giải pháp công nghệ phù hợp với từng giai đoạn phát triển." />
             <div className="intro-layout">
               <div className="intro-statement">
                 <p>Biến những quy trình <span>phức tạp</span> thành hệ thống <span>rõ ràng, dễ sử dụng</span> và có thể <span>phát triển lâu dài.</span></p>
@@ -92,7 +93,7 @@ export default async function Home() {
 
         <section className="capabilities-section section-pad" id="dich-vu">
           <div className="shell">
-            <SectionHeading index="03" label="GIẢI PHÁP" title={"Đồng hành từ\nbài toán đến sản phẩm."} description="Chúng tôi kết hợp tư duy sản phẩm với năng lực triển khai kỹ thuật để tạo ra các hệ thống phục vụ hoạt động kinh doanh thực tế." />
+            <SectionHeading index="03" labelEn="SOLUTIONS" titleEn={"From problem\nto product, together."} descriptionEn="Product thinking combined with engineering execution to build systems that serve real business operations." label="GIẢI PHÁP" title={"Đồng hành từ\nbài toán đến sản phẩm."} description="Chúng tôi kết hợp tư duy sản phẩm với năng lực triển khai kỹ thuật để tạo ra các hệ thống phục vụ hoạt động kinh doanh thực tế." />
             <div className="capabilities-list">
               {capabilities.map((item, index) => { const Icon = capabilityIcons[index]; return <article className="capability" key={item.id}>
                 <span className="cap-number">{item.id} /</span>
@@ -104,7 +105,7 @@ export default async function Home() {
 
         <section className="estimator-section section-pad" id="uoc-luong">
           <div className="shell">
-            <SectionHeading index="03B" label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} description="Chọn loại dự án, tính năng và quy mô — hệ thống ước lượng thời gian, độ phức tạp và tạo sẵn brief để gửi cho KATA Studio." />
+            <SectionHeading index="03B" labelEn="PROJECT ESTIMATOR" titleEn={"How long will\nyour project take?"} descriptionEn="Pick a project type, features and scale — get a time estimate, complexity score and a ready-to-send brief for KATA Studio." label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} description="Chọn loại dự án, tính năng và quy mô — hệ thống ước lượng thời gian, độ phức tạp và tạo sẵn brief để gửi cho KATA Studio." />
             <Estimator />
           </div>
         </section>
@@ -112,7 +113,7 @@ export default async function Home() {
         <section className="work-section section-pad" id="san-pham">
           <div className="parallax-word" aria-hidden="true">KATA</div>
           <div className="shell">
-            <SectionHeading index="04" label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} description="Các sản phẩm và thử nghiệm công nghệ trong hệ sinh thái KATA, tập trung vào SaaS, AI và công cụ phục vụ công việc hằng ngày." />
+            <SectionHeading index="04" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} descriptionEn="Products and technology experiments in the KATA ecosystem, focused on SaaS, AI and everyday work tools." label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} description="Các sản phẩm và thử nghiệm công nghệ trong hệ sinh thái KATA, tập trung vào SaaS, AI và công cụ phục vụ công việc hằng ngày." />
             <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
             <ProductExplorer projects={projects} />
             <p className="section-note">Một số sản phẩm đang tiếp tục hoàn thiện. Mỗi liên kết sẽ mở trang dự án trong tab mới.</p>
@@ -128,7 +129,7 @@ export default async function Home() {
 
         <section className="journey-section section-pad" id="quy-trinh">
           <div className="shell">
-            <SectionHeading index="06" label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} description="Chúng tôi ưu tiên trao đổi minh bạch, làm rõ phạm vi và kiểm chứng giải pháp theo từng giai đoạn." />
+            <SectionHeading index="06" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} descriptionEn="Transparent communication, clear scope, and validation at every stage." label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} description="Chúng tôi ưu tiên trao đổi minh bạch, làm rõ phạm vi và kiểm chứng giải pháp theo từng giai đoạn." />
             <div className="process-grid">
               {process.map((item, index) => { const Icon = processIcons[index]; return <article className="process-card" key={item.id}>
                 <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3>{item.title}</h3><p>{item.description}</p>
@@ -164,12 +165,12 @@ export default async function Home() {
         {repos.length > 0 ? (
         <section className="github-section section-pad" aria-label="Hoạt động GitHub gần đây">
           <div className="shell">
-            <SectionHeading index="08B" label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} description="Dữ liệu trực tiếp từ GitHub của KATA Studio, cập nhật mỗi giờ — bằng chứng sản phẩm đang được phát triển liên tục." />
+            <SectionHeading index="08B" labelEn="NOW BUILDING" titleEn={"Recent activity\non GitHub."} descriptionEn="Live data from KATA Studio on GitHub, refreshed hourly — proof the products keep evolving." label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} description="Dữ liệu trực tiếp từ GitHub của KATA Studio, cập nhật mỗi giờ — bằng chứng sản phẩm đang được phát triển liên tục." />
             <div className="repo-grid">
               {repos.map(repo => (
                 <a className="repo-card" key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer">
                   <span className="repo-name">{repo.name} <ArrowUpRight size={15} aria-hidden="true" /></span>
-                  <span className="repo-desc">{repo.description ?? "Dự án trong hệ sinh thái KATA Studio."}</span>
+                  <span className="repo-desc">{repo.description ?? ({ "business-page": "Website chính thức của KATA Studio — Next.js, parallax, PageSpeed 100.", portfolio: "Portfolio cá nhân của người sáng lập KATA Studio.", "tts-web": "Công cụ chuyển văn bản thành giọng nói KATA TTS." } as Record<string, string>)[repo.name] ?? "Dự án trong hệ sinh thái KATA Studio."}</span>
                   <span className="repo-meta">{repo.language ?? "Code"} · ★ {repo.stargazers_count} · Cập nhật {new Date(repo.updated_at).toLocaleDateString("vi-VN")}</span>
                 </a>
               ))}
@@ -180,7 +181,7 @@ export default async function Home() {
 
         <section className="faq-section section-pad" id="hoi-dap">
           <div className="shell">
-            <SectionHeading index="09" label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} description="Những câu hỏi doanh nghiệp thường đặt ra trước khi số hóa quy trình hoặc xây dựng sản phẩm mới cùng KATA Studio." />
+            <SectionHeading index="09" labelEn="FAQ" titleEn={"Clear answers\nbefore we start."} descriptionEn="Questions businesses usually ask before digitizing operations or building a new product with KATA Studio." label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} description="Những câu hỏi doanh nghiệp thường đặt ra trước khi số hóa quy trình hoặc xây dựng sản phẩm mới cùng KATA Studio." />
             <FaqSearch faqs={faqs} />
           </div>
         </section>
@@ -188,11 +189,11 @@ export default async function Home() {
         <section className="contact-section section-pad" id="lien-he">
           <div className="parallax-word parallax-word-contact" aria-hidden="true">BUILD</div>
           <div className="shell contact-inner">
-            <div className="contact-eyebrow"><span className="live-dot" /> KẾT NỐI VỚI KATA STUDIO</div>
+            <div className="contact-eyebrow"><span className="live-dot" /> <T vi="KẾT NỐI VỚI KATA STUDIO" en="CONNECT WITH KATA STUDIO" /></div>
             <h2>Bạn có một<br /><span className="gradient-text">bài toán khó?</span><br /><em>Cùng giải nhé.</em></h2>
             <div className="contact-actions">
-              <a className="button button-primary" href={"mailto:"+site.email+"?subject="+encodeURIComponent("Trao đổi dự án cùng KATA Studio")}>Gửi yêu cầu hợp tác <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
-              <a className="button button-quiet" href="#san-pham">Xem sản phẩm <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+              <a className="button button-primary" href={"mailto:"+site.email+"?subject="+encodeURIComponent("Trao đổi dự án cùng KATA Studio")}><T vi="Gửi yêu cầu hợp tác" en="Send a project brief" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+              <a className="button button-quiet" href="#san-pham"><T vi="Xem sản phẩm" en="View products" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
             </div>
             <div className="contact-direct">
               <a className="contact-email" href={"mailto:"+site.email}><Mail className="contact-icon" size={22} aria-hidden="true" />{site.email} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
@@ -205,7 +206,7 @@ export default async function Home() {
         <a href="#top" className="footer-logo" aria-label="KATA Studio - lên đầu trang">{/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-horizontal.svg" alt="KATA Studio" width={540} height={151} loading="lazy" /></a>
         <span>© KATA STUDIO · FORGED SYSTEMS · LIVING WORLDS.</span>
-        <div><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={13} aria-hidden="true" /></a><a href={site.founderLinkedin} target="_blank" rel="noopener noreferrer">LINKEDIN <ArrowUpRight size={13} aria-hidden="true" /></a><a href="#hoi-dap">HỎI ĐÁP <ArrowUp size={13} aria-hidden="true" /></a><a href={"mailto:"+site.email}>EMAIL <ArrowUpRight size={13} aria-hidden="true" /></a></div>
+        <div><a href={site.github} target="_blank" rel="noopener noreferrer">GITHUB <ArrowUpRight size={13} aria-hidden="true" /></a><a href={site.founderLinkedin} target="_blank" rel="noopener noreferrer">LINKEDIN <ArrowUpRight size={13} aria-hidden="true" /></a><a href="#hoi-dap"><T vi="HỎI ĐÁP" en="FAQ" /> <ArrowUp size={13} aria-hidden="true" /></a><a href={"mailto:"+site.email}>EMAIL <ArrowUpRight size={13} aria-hidden="true" /></a></div>
       </div></footer>
       <a className="to-top" href="#top" aria-label="Lên đầu trang"><ArrowUp size={20} aria-hidden="true" /></a>
     </>

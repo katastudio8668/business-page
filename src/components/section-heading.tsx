@@ -1,4 +1,14 @@
-type Props = { index: string; label: string; title: string; description?: string };
-export function SectionHeading({ index, label, title, description }: Props) {
-  return <div className="section-heading"><div className="section-index"><span className="index-dot" aria-hidden="true" /> {index} / {label}</div><div className="section-heading-main"><h2>{title}</h2>{description && <p>{description}</p>}</div></div>;
+import { T } from "@/components/preferences";
+
+type Props = { index: string; label: string; labelEn?: string; title: string; titleEn?: string; description?: string; descriptionEn?: string };
+export function SectionHeading({ index, label, labelEn, title, titleEn, description, descriptionEn }: Props) {
+  return (
+    <div className="section-heading">
+      <div className="section-index"><span className="index-dot" aria-hidden="true" /> {index} / {labelEn ? <T vi={label} en={labelEn} /> : label}</div>
+      <div className="section-heading-main">
+        <h2>{titleEn ? <T vi={title} en={titleEn} /> : title}</h2>
+        {description && <p>{descriptionEn ? <T vi={description} en={descriptionEn} /> : description}</p>}
+      </div>
+    </div>
+  );
 }

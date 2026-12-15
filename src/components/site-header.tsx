@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { LangToggle, T, ThemeToggle } from "@/components/preferences";
 
 const links = [
-  { href: "#gioi-thieu", label: "Về chúng tôi" },
-  { href: "#dich-vu", label: "Giải pháp" },
-  { href: "#san-pham", label: "Sản phẩm" },
-  { href: "#quy-trinh", label: "Quy trình" },
-  { href: "#hoi-dap", label: "Hỏi đáp" },
+  { href: "#gioi-thieu", label: "Về chúng tôi", labelEn: "About" },
+  { href: "#dich-vu", label: "Giải pháp", labelEn: "Solutions" },
+  { href: "#san-pham", label: "Sản phẩm", labelEn: "Products" },
+  { href: "#quy-trinh", label: "Quy trình", labelEn: "Process" },
+  { href: "#hoi-dap", label: "Hỏi đáp", labelEn: "FAQ" },
 ];
 
 export function SiteHeader() {
@@ -31,9 +32,10 @@ export function SiteHeader() {
           <img className="brand-logo" src="/images/logo-horizontal.svg" alt="KATA Studio" width={540} height={151} />
         </a>
         <nav className="desktop-nav" aria-label="Điều hướng chính">
-          {links.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}
+          {links.map(link => <a href={link.href} key={link.href}><T vi={link.label} en={link.labelEn} /></a>)}
         </nav>
-        <a className="header-cta" href="#lien-he">Liên hệ tư vấn <ArrowUpRight className="btn-icon" size={15} aria-hidden="true" /></a>
+        <a className="header-cta" href="#lien-he"><T vi="Liên hệ tư vấn" en="Book a consultation" /> <ArrowUpRight className="btn-icon" size={15} aria-hidden="true" /></a>
+        <LangToggle /><ThemeToggle />
         <div className="mobile-menu">
           <button
             type="button"
@@ -47,7 +49,7 @@ export function SiteHeader() {
           </button>
           <nav id="mobile-nav" aria-label="Điều hướng trên di động" hidden={!open}>
             {links.map(link => (
-              <a href={link.href} key={link.href} onClick={() => setOpen(false)}>{link.label}</a>
+              <a href={link.href} key={link.href} onClick={() => setOpen(false)}><T vi={link.label} en={link.labelEn} /></a>
             ))}
             <a href="#lien-he" onClick={() => setOpen(false)}>Liên hệ <ArrowUpRight size={15} aria-hidden="true" /></a>
           </nav>

@@ -4,9 +4,11 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
+import { useLang } from "@/components/preferences";
 
 /* ---------- Product explorer (tabs) ---------- */
 export function ProductExplorer({ projects }: { projects: readonly Project[] }) {
+  const lang = useLang();
   const [active, setActive] = useState(0);
   const project = projects[active];
   return (
@@ -39,7 +41,7 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
           <div className="cap-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
           {project.href ? (
             <a className="button button-primary" href={project.href} target="_blank" rel="noopener noreferrer">
-              Mở sản phẩm <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
+              {lang === "en" ? "Open product" : "Mở sản phẩm"} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
             </a>
           ) : null}
         </div>
@@ -50,28 +52,30 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
 
 /* ---------- Project estimator + brief builder ---------- */
 const projectTypes = [
-  { id: "saas", label: "Web app / SaaS", weeks: 6, stack: "Next.js · NestJS · PostgreSQL" },
-  { id: "digitize", label: "Số hóa quy trình", weeks: 5, stack: "Dashboard · RBAC · Báo cáo" },
-  { id: "ai", label: "Sản phẩm AI", weeks: 6, stack: "AI workflow · MCP · Human review" },
-  { id: "upgrade", label: "Nâng cấp hệ thống", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng" },
+  { id: "saas", label: "Web app / SaaS", labelEn: "Web app / SaaS", weeks: 6, stack: "Next.js · NestJS · PostgreSQL" },
+  { id: "digitize", label: "Số hóa quy trình", labelEn: "Digitize operations", weeks: 5, stack: "Dashboard · RBAC · Báo cáo" },
+  { id: "ai", label: "Sản phẩm AI", labelEn: "AI product", weeks: 6, stack: "AI workflow · MCP · Human review" },
+  { id: "upgrade", label: "Nâng cấp hệ thống", labelEn: "Upgrade existing system", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng" },
 ] as const;
 const featureOptions = [
-  { id: "auth", label: "Đăng nhập & phân quyền", weeks: 1 },
-  { id: "dashboard", label: "Dashboard & báo cáo", weeks: 2 },
-  { id: "payment", label: "Thanh toán trực tuyến", weeks: 2 },
-  { id: "integration", label: "Tích hợp API / ERP", weeks: 2 },
-  { id: "ai", label: "AI workflow", weeks: 3 },
-  { id: "mobile", label: "Ứng dụng mobile", weeks: 4 },
-  { id: "branch", label: "Đa chi nhánh", weeks: 2 },
-  { id: "i18n", label: "Đa ngôn ngữ", weeks: 1 },
+  { id: "auth", label: "Đăng nhập & phân quyền", labelEn: "Auth & roles", weeks: 1 },
+  { id: "dashboard", label: "Dashboard & báo cáo", labelEn: "Dashboard & reports", weeks: 2 },
+  { id: "payment", label: "Thanh toán trực tuyến", labelEn: "Online payments", weeks: 2 },
+  { id: "integration", label: "Tích hợp API / ERP", labelEn: "API / ERP integration", weeks: 2 },
+  { id: "ai", label: "AI workflow", labelEn: "AI workflow", weeks: 3 },
+  { id: "mobile", label: "Ứng dụng mobile", labelEn: "Mobile app", weeks: 4 },
+  { id: "branch", label: "Đa chi nhánh", labelEn: "Multi-branch", weeks: 2 },
+  { id: "i18n", label: "Đa ngôn ngữ", labelEn: "Multi-language", weeks: 1 },
 ] as const;
 const scales = [
-  { id: "mvp", label: "MVP kiểm chứng", factor: 0.7 },
-  { id: "standard", label: "Bản chuẩn vận hành", factor: 1 },
-  { id: "scale", label: "Quy mô mở rộng", factor: 1.5 },
+  { id: "mvp", label: "MVP kiểm chứng", labelEn: "MVP validation", factor: 0.7 },
+  { id: "standard", label: "Bản chuẩn vận hành", labelEn: "Production-ready", factor: 1 },
+  { id: "scale", label: "Quy mô mở rộng", labelEn: "At scale", factor: 1.5 },
 ] as const;
 
 export function Estimator() {
+  const lang = useLang();
+  const L = (vi: string, en: string) => (lang === "en" ? en : vi);
   const [typeId, setTypeId] = useState<string>("saas");
   const [scaleId, setScaleId] = useState<string>("standard");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(["auth", "dashboard"]));
@@ -103,58 +107,58 @@ export function Estimator() {
     <div className="estimator">
       <div className="estimator-controls">
         <fieldset>
-          <legend>Loại dự án</legend>
+          <legend>{L("Loại dự án", "Project type")}</legend>
           <div className="choice-row">
             {projectTypes.map(item => (
               <button key={item.id} type="button" aria-pressed={typeId === item.id}
                 className={typeId === item.id ? "choice is-active" : "choice"}
-                onClick={() => setTypeId(item.id)}>{item.label}</button>
+                onClick={() => setTypeId(item.id)}>{L(item.label, item.labelEn)}</button>
             ))}
           </div>
         </fieldset>
         <fieldset>
-          <legend>Tính năng cần có</legend>
+          <legend>{L("Tính năng cần có", "Features")}</legend>
           <div className="choice-row">
             {featureOptions.map(item => (
               <button key={item.id} type="button" aria-pressed={selected.has(item.id)}
                 className={selected.has(item.id) ? "choice is-active" : "choice"}
                 onClick={() => toggle(item.id)}>
-                {selected.has(item.id) ? <Check size={14} aria-hidden="true" /> : null}{item.label}
+                {selected.has(item.id) ? <Check size={14} aria-hidden="true" /> : null}{L(item.label, item.labelEn)}
               </button>
             ))}
           </div>
         </fieldset>
         <fieldset>
-          <legend>Quy mô</legend>
+          <legend>{L("Quy mô", "Scale")}</legend>
           <div className="choice-row">
             {scales.map(item => (
               <button key={item.id} type="button" aria-pressed={scaleId === item.id}
                 className={scaleId === item.id ? "choice is-active" : "choice"}
-                onClick={() => setScaleId(item.id)}>{item.label}</button>
+                onClick={() => setScaleId(item.id)}>{L(item.label, item.labelEn)}</button>
             ))}
           </div>
         </fieldset>
       </div>
       <div className="estimator-result" aria-live="polite">
-        <p className="estimator-label">ƯỚC LƯỢNG SƠ BỘ</p>
-        <p className="estimator-weeks">{low}–{high}<span> tuần</span></p>
+        <p className="estimator-label">{L("ƯỚC LƯỢNG SƠ BỘ", "ROUGH ESTIMATE")}</p>
+        <p className="estimator-weeks" key={`${low}-${high}`}>{low}–{high}<span> {L("tuần", "weeks")}</span></p>
         <div className="complexity">
-          <div className="complexity-head"><span>Độ phức tạp</span><span>{complexity}/100</span></div>
+          <div className="complexity-head"><span>{L("Độ phức tạp", "Complexity")}</span><span>{complexity}/100</span></div>
           <div className="complexity-bar"><span style={{ width: `${complexity}%` }} /></div>
         </div>
-        <p className="estimator-stack">Stack đề xuất: <strong>{type.stack}</strong></p>
+        <p className="estimator-stack">{L("Stack đề xuất", "Suggested stack")}: <strong>{type.stack}</strong></p>
         <pre className="estimator-brief">{brief}</pre>
         <div className="estimator-actions">
           <a className="button button-primary"
             href={`mailto:${site.email}?subject=${encodeURIComponent("Brief dự án — " + type.label)}&body=${encodeURIComponent(brief + "\n\nMô tả thêm về bài toán của chúng tôi:\n")}`}>
-            Gửi brief này <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
+            {L("Gửi brief này", "Send this brief")} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
           </a>
           <button className="button button-quiet" type="button"
             onClick={() => { void navigator.clipboard?.writeText(brief); setCopied(true); }}>
-            <Copy size={15} aria-hidden="true" /> {copied ? "Đã sao chép" : "Sao chép brief"}
+            <Copy size={15} aria-hidden="true" /> {copied ? L("Đã sao chép", "Copied") : L("Sao chép brief", "Copy brief")}
           </button>
         </div>
-        <p className="estimator-note">Ước lượng tham khảo để bắt đầu trao đổi — phạm vi và chi phí chính xác được chốt sau bước tìm hiểu bài toán.</p>
+        <p className="estimator-note">{L("Ước lượng tham khảo để bắt đầu trao đổi — phạm vi và chi phí chính xác được chốt sau bước tìm hiểu bài toán.", "A rough estimate to start the conversation — exact scope and cost are confirmed after discovery.")}</p>
       </div>
     </div>
   );
@@ -162,10 +166,12 @@ export function Estimator() {
 
 /* ---------- FAQ search ---------- */
 export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer: string }[] }) {
+  const lang = useLang();
   const [query, setQuery] = useState("");
-  const normalized = query.trim().toLowerCase();
+  const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  const normalized = fold(query.trim());
   const visible = normalized
-    ? faqs.filter(item => `${item.question} ${item.answer}`.toLowerCase().includes(normalized))
+    ? faqs.filter(item => fold(`${item.question} ${item.answer}`).includes(normalized))
     : faqs;
   return (
     <div>
@@ -175,7 +181,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
           type="search"
           value={query}
           onChange={event => setQuery(event.target.value)}
-          placeholder="Tìm câu hỏi: chi phí, AI, bàn giao…"
+          placeholder={lang === "en" ? "Search: cost, AI, handover…" : "Tìm câu hỏi: chi phí, AI, bàn giao…"}
           aria-label="Tìm trong câu hỏi thường gặp"
         />
         <span aria-live="polite">{visible.length}/{faqs.length}</span>

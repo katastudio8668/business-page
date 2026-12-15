@@ -1,4 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
+
+const sans = Be_Vietnam_Pro({ subsets: ["vietnamese", "latin"], weight: ["400", "500", "600", "700", "800", "900"], variable: "--font-sans", display: "swap" });
+const serif = Playfair_Display({ subsets: ["vietnamese", "latin"], style: ["italic"], weight: ["500", "600"], variable: "--font-serif", display: "swap" });
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -37,7 +41,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     contactPoint: { "@type": "ContactPoint", contactType: "business inquiries", email: site.email, telephone: site.phone, availableLanguage: ["vi", "en"] },
   };
   return (
-    <html lang="vi">
+    <html lang="vi" data-theme="dark" data-lang="vi" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('kata-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('kata-lang');if(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}" }} />
+      </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
         {children}
