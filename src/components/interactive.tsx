@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState} from "react";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
@@ -203,42 +203,33 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 
 export function RobotMascot() {
   const lang = useLang();
-  const [frame, setFrame] = useState(0);
-  const [phase, setPhase] = useState<"intro" | "open" | "holdRobot" | "close" | "holdEgg">("intro");
-
-  useEffect(() => {
-    if (phase === "intro") {
-      let current = 0;
-      const timer = window.setInterval(() => {
-        current += 3;
-        if (current >= 47) { window.clearInterval(timer); setFrame(47); setPhase("holdRobot"); }
-        else setFrame(current);
-      }, 100);
-      return () => window.clearInterval(timer);
-    }
-    if (phase === "holdRobot" || phase === "holdEgg") return;
-    const from = phase === "open" ? 0 : 48;
-    const to = phase === "open" ? 47 : 71;
-    let current = from;
-    const timer = window.setInterval(() => {
-      current += 1;
-      if (current > to) {
-        window.clearInterval(timer);
-        setPhase(phase === "open" ? "holdRobot" : "holdEgg");
-      } else setFrame(current);
-    }, 90);
-    return () => window.clearInterval(timer);
-  }, [phase]);
-
-  const shown = phase === "holdRobot" ? 47 : phase === "holdEgg" ? 0 : frame;
-  const col = shown % 8;
-  const row = Math.floor(shown / 8);
+  const spriteRef = useRef<HTMLSpanElement>(null);
+  const rafRef = useRef(0);
+  const frameRef = useRef(47);
+  const setFrameDom = (f: number) => {
+    frameRef.current = f;
+    const el = spriteRef.current;
+    if (el) el.style.backgroundPosition = `${(f % 8) * 14.2857}% ${Math.floor(f / 8) * 12.5}%`;
+  };
+  const animateTo = (target: number) => {
+    cancelAnimationFrame(rafRef.current);
+    const from = frameRef.current;
+    const frames = target === 0 ? Array.from({length: 24}, (_, i) => 48 + i) : Array.from({length: 48}, (_, i) => i);
+    let idx = target === 0 ? Math.max(0, from - 48) : Math.min(from, 47);
+    let last = 0;
+    const step = (now: number) => {
+      if (now - last >= 42) { last = now; setFrameDom(frames[Math.min(idx, frames.length - 1)]); idx += 1; }
+      if (idx < frames.length) rafRef.current = requestAnimationFrame(step);
+      else setFrameDom(target === 0 ? 0 : 47);
+    };
+    rafRef.current = requestAnimationFrame(step);
+  };
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
   return (
-    <span className={"hero-robot hero-robot-" + phase} data-depth="0.03">
-      <button type="button" className="robot-button" onMouseEnter={() => setPhase("close")} onMouseLeave={() => setPhase("open")} onFocus={() => setPhase("close")} onBlur={() => setPhase("open")}
-        aria-label={lang === "en" ? "Replay KATA Robo transformation" : "Phát lại màn biến hình KATA Robo"}>
-        <span className="robot-sprite" role="img" aria-label="KATA Robo"
-          style={{ backgroundPosition: `${col * 14.2857}% ${row * 12.5}%` }} />
+    <span className="hero-robot" data-depth="0.03">
+      <button type="button" className="robot-button" onMouseEnter={() => animateTo(0)} onMouseLeave={() => animateTo(47)} onFocus={() => animateTo(0)} onBlur={() => animateTo(47)}
+        aria-label={lang === "en" ? "KATA Robo hover transformation" : "KATA Robo biến hình khi hover"}>
+        <span ref={spriteRef} className="robot-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "100% 62.5%" }} />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>

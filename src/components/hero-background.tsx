@@ -11,7 +11,7 @@ export function HeroBackground() {
       const THREE = await import("three");
       if (disposed || !ref.current) return;
       const renderer = new THREE.WebGLRenderer({ canvas: ref.current, alpha: true, antialias: false });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+      renderer.setPixelRatio(1);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
       const uniforms = { uTime: { value: 0 }, uLight: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } };
@@ -44,14 +44,16 @@ export function HeroBackground() {
         uniforms.uRes.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
       };
       resize(); addEventListener("resize", resize);
-      let raf = 0; const t0 = performance.now();
-      const loop = () => {
+      let raf = 0; const t0 = performance.now(); let last = 0;
+      const loop = (now: number) => {
+        raf = requestAnimationFrame(loop);
+        if (now - last < 33 || document.hidden) return;
+        last = now;
         uniforms.uTime.value = (performance.now() - t0) / 1000;
         uniforms.uLight.value += ((document.documentElement.dataset.theme === "light" ? 1 : 0) - uniforms.uLight.value) * 0.04;
         renderer.render(scene, camera);
-        raf = requestAnimationFrame(loop);
       };
-      loop();
+      raf = requestAnimationFrame(loop);
       cleanup = () => { cancelAnimationFrame(raf); removeEventListener("resize", resize); renderer.dispose(); material.dispose(); };
     }
     return () => { disposed = true; cancelIdleCallback(idle as number); cleanup(); };
