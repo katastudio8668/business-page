@@ -222,11 +222,11 @@ export function RobotMascot() {
 
   useEffect(() => {
     const sequences: Record<RobotPhase, { frames: number[]; interval: number; next?: RobotPhase }> = {
-      transform: { frames: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], interval: 170, next: "contemplate" },
-      contemplate: { frames: [16, 17, 16, 15], interval: 1800 },
-      celebrate: { frames: [13, 14, 18, 19], interval: 320, next: "contemplate" },
-      fold: { frames: [20, 21, 22, 23], interval: 300, next: "logo" },
-      logo: { frames: [23], interval: 1000 },
+      transform: { frames: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], interval: 240, next: "contemplate" },
+      contemplate: { frames: [12, 13, 14, 15, 16, 17, 16, 15, 14, 13], interval: 900 },
+      celebrate: { frames: [18, 19, 20, 21, 22, 23], interval: 420, next: "contemplate" },
+      fold: { frames: [24, 25, 26, 27, 28, 29], interval: 360, next: "logo" },
+      logo: { frames: [29], interval: 1000 },
     };
     const sequence = sequences[phase];
     let index = 0;
@@ -256,7 +256,7 @@ export function RobotMascot() {
       <button type="button" className="robot-button" onClick={interact}
         aria-label={lang === "en" ? "Interact with KATA Robo" : "Tương tác với KATA Robo"}>
         <span className="robot-sprite" role="img" aria-label="KATA Robo"
-          style={{ backgroundPosition: `${col * 20}% ${row * 33.333}%` }} />
+          style={{ backgroundPosition: `${col * 20}% ${row * 25}%` }} />
       </button>
       <span className="robot-ring" aria-hidden="true" />
     </span>

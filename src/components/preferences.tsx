@@ -71,12 +71,12 @@ export function ThemeToggle() {
     ring.style.left = `${x}px`;
     ring.style.top = `${y}px`;
     document.body.append(ring, robo);
-    const curlFrames = [20, 21, 22, 23];
+    const curlFrames = [24, 25, 26, 27, 28, 29];
     let curlIndex = 0;
     const curlTimer = window.setInterval(() => {
       curlIndex = Math.min(curlIndex + 1, curlFrames.length - 1);
       const f = curlFrames[curlIndex];
-      robo.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 33.333}%`;
+      robo.style.backgroundPosition = `${(f % 6) * 20}% ${Math.floor(f / 6) * 25}%`;
     }, 130);
     robo.animate([
       { transform: "translate(-50%,-50%) scale(.2) rotate(-14deg)", opacity: 0 },

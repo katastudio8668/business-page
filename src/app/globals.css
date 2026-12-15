@@ -792,3 +792,5 @@ html[data-theme="light"] .capability { border-color: #d8c9a3; }
 .hero-robot[data-phase="transform"]::before, .hero-robot[data-phase="fold"]::before { opacity: 1; animation: kata-gear-spin 2.6s linear infinite; }
 .hero-robot[data-phase="transform"]::after, .hero-robot[data-phase="fold"]::after { opacity: 1; animation: kata-gear-spin 1.7s linear infinite reverse; }
 @keyframes kata-gear-spin { to { transform: rotate(360deg); } }
+.robot-sprite, .theme-robo-sprite { background-size: 600% 500%; }
+.robot-sprite { transition: opacity .45s ease; }
