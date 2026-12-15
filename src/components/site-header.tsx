@@ -27,8 +27,8 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="shell header-inner">
         <a className="brand" href="#top" aria-label="KATA Studio - về đầu trang">
-          <span className="brand-mark kata-mark">K<span className="mark-flash">.</span></span>
-          <span className="brand-word">KATA STUDIO<span className="brand-sub"> / DIGITAL SOLUTIONS</span></span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="brand-logo" src="/images/logo-horizontal.svg" alt="KATA Studio" width={540} height={151} />
         </a>
         <nav className="desktop-nav" aria-label="Điều hướng chính">
           {links.map(link => <a href={link.href} key={link.href}>{link.label}</a>)}
