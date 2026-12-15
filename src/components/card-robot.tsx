@@ -21,7 +21,7 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
     const timer = window.setTimeout(() => {
       const options = nextStates[state];
       setState(options[Math.floor(Math.random() * options.length)]);
-    }, state === "idle" || state === "egg" || state === "hidden" ? wait : mode === "transform72" ? 47 * 220 : 15 * 110);
+    }, state === "idle" || state === "egg" || state === "hidden" ? wait : mode === "transform72" ? 47 * 90 : 15 * 55);
     return () => window.clearTimeout(timer);
   }, [state, mode]);
 
@@ -34,7 +34,7 @@ export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; 
       if (mode === "transform72") setFrame(state === "curl" || state === "toLogo" ? 47 - Math.min(index, 47) : Math.min(index, 47));
       else setFrame(state === "curl" || state === "toLogo" ? Math.min(index, 15) : Math.max(15 - index, 0));
       if (index >= total) window.clearInterval(timer);
-    }, mode === "transform72" ? 220 : 110);
+    }, mode === "transform72" ? 90 : 55);
     return () => window.clearInterval(timer);
   }, [state, mode]);
 

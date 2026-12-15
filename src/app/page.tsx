@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, ArrowUpRight, Asterisk, Bot, CodeXml, HeartHandshake, Mail, Network, PenTool, Phone, Search, Sparkles, Workflow } from "lucide-react";
 import { Interactions } from "@/components/interactions";
+import { HeroBackground } from "@/components/hero-background";
 import { Estimator, FaqSearch, ProductExplorer, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
 import { SiteHeader } from "@/components/site-header";
@@ -40,7 +41,7 @@ export default async function Home() {
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
           <div className="hero-atmosphere">
-            <div className="hero-bg" />
+            <div className="hero-bg" /><HeroBackground />
             <div className="glow-one" /><div className="glow-two" /><div className="hero-lines" />
             <div className="hero-orbit" aria-hidden="true" />
             <RobotMascot />
