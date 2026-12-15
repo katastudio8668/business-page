@@ -910,3 +910,5 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
   -webkit-mask-position: center; mask-position: center;
 }
 .hero:hover .depth-chip { animation: none !important; }
+::view-transition-new(root) { -webkit-mask-image: none; mask-image: none; }
+.shell-fragment { display: none !important; }

@@ -60,51 +60,23 @@ export function ThemeToggle() {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    // Shell fragments fly far across the whole page; theme infects outward from each fragment.
-    const points = Array.from({ length: 8 }, (_, i) => ({
-      px: (0.06 + 0.88 * ((i * 0.618) % 1)) * innerWidth,
-      py: (0.08 + 0.84 * ((i * 0.381 + 0.17) % 1)) * innerHeight,
-    }));
-    points.forEach((pt, i) => {
-      const frag = document.createElement("div");
-      frag.className = "shell-fragment";
-      frag.style.left = `${x}px`; frag.style.top = `${y}px`;
-      document.body.append(frag);
-      const spiral = Array.from({ length: 9 }, (_, k) => {
-        const t = k / 8;
-        const ang = t * Math.PI * 3.2 + i * 1.7;
-        const rad = Math.sin(t * Math.PI) * 90;
-        const cx = x + (pt.px - x) * t + Math.cos(ang) * rad;
-        const cy = y + (pt.py - y) * t + Math.sin(ang) * rad * 0.62;
-        return { transform: `translate(${cx - x}px, ${cy - y}px) translate(-50%,-50%) scale(${0.3 + t * 3.4}) rotate(${t * 720 + i * 47}deg)`, opacity: t === 0 ? 0 : 1, offset: t * 0.78 };
-      });
-      spiral.push({ transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(3.7) rotate(${720 + i * 47}deg)`, opacity: 1, offset: 0.86 });
-      spiral.push({ transform: "translate(-50%,-50%) scale(.12) rotate(1080deg)", opacity: 0, offset: 1 });
-      frag.animate(spiral, { duration: 2300, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
-      const ring = document.createElement("div");
-      ring.className = "theme-wave";
-      ring.style.left = `${pt.px}px`; ring.style.top = `${pt.py}px`;
-      document.body.append(ring);
-      ring.animate([
-        { width: "10px", height: "10px", opacity: 0 },
-        { opacity: .9, offset: .2 },
-        { width: "78vmax", height: "78vmax", opacity: 1 },
-      ], { duration: 1250, delay: 520 + i * 45, fill: "forwards", easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => ring.remove();
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const ring = document.createElement("div");
+    ring.className = "theme-wave";
+    ring.style.left = `${x}px`; ring.style.top = `${y}px`;
+    document.body.append(ring);
+    ring.animate([
+      { width: "24px", height: "24px", opacity: 0 },
+      { opacity: 1, offset: .2 },
+      { width: `${radius * 2}px`, height: `${radius * 2}px`, opacity: 0 },
+    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => ring.remove();
+    const transition = doc.startViewTransition(apply);
+    void transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 900, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
+      );
     });
-    points.forEach((pt, i) => {
-      document.documentElement.style.setProperty(`--frag-${i}-x`, `${pt.px}px`);
-      document.documentElement.style.setProperty(`--frag-${i}-y`, `${pt.py}px`);
-    });
-    window.setTimeout(() => {
-      const transition = doc.startViewTransition(apply);
-      void transition.ready.then(() => {
-        document.documentElement.animate(
-          { maskSize: ["0px 0px", "170vmax 170vmax"], WebkitMaskSize: ["0px 0px", "170vmax 170vmax"] } as unknown as Keyframe[],
-          { duration: 1250, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
-        );
-      });
-      document.querySelectorAll(".theme-wave").forEach(el => window.setTimeout(() => el.remove(), 1400));
-    }, 520);
   };
   return (
     <button type="button" className="pref-toggle" onClick={toggle}
