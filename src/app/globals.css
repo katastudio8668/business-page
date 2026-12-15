@@ -755,3 +755,13 @@ html[data-theme="light"] .marquee { color: #3d382b; }
 html[data-theme="light"] .brand-logo, html[data-theme="light"] .footer-logo img { filter: brightness(.42) saturate(1.5) sepia(.45); }
 html[data-theme="light"] .contact-section h2 em { background: linear-gradient(104deg, #8a6414, #7a5a12); -webkit-background-clip: text; background-clip: text; }
 .robot-sprite { transition: none; }
+
+/* Real light logo + light theme audit */
+html[data-theme="light"] .brand-logo, html[data-theme="light"] .footer-logo img { content: url("/images/logo-horizontal-light.svg"); filter: none; }
+html[data-theme="light"] .marquee, html[data-theme="light"] .marquee span { color: #4a4433; }
+html[data-theme="light"] .marquee-icon { color: #8a6414; }
+html[data-theme="light"] .depth-chip { color: #fdf6df; }
+html[data-theme="light"] .choice { color: #1c1a14; }
+html[data-theme="light"] .faq-search input::placeholder { color: #6b6450; }
+html[data-theme="light"] .estimator-brief { color: #241d0d; }
+html[data-theme="light"] .to-top { background: #fffdf7; color: #7a5a12; border-color: #c9b98f; }
