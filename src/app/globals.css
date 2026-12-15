@@ -898,3 +898,7 @@ html[data-theme="light"] .hero-bg { opacity: .42; }
 .theme-infect-light { background: radial-gradient(circle, #f6f2e9 62%, #e9dcbc 82%, transparent 100%); }
 .theme-infect-dark { background: radial-gradient(circle, #0a0c11 62%, #1a1e28 82%, transparent 100%); }
 .shell-fragment { width: 34px; height: 42px; background: radial-gradient(ellipse at 35% 30%, #f9ecc8, #d9b26a 45%, #9a741f 80%, #6e5212); clip-path: polygon(50% 0%, 82% 12%, 100% 45%, 88% 82%, 62% 100%, 38% 92%, 12% 100%, 0% 55%, 18% 15%); border-radius: 50% 50% 46% 54% / 62% 62% 38% 38%; filter: drop-shadow(0 0 14px #e3c078dd); }
+html[data-theme="light"] .hero-bg { opacity: .28 !important; filter: invert(.92) hue-rotate(15deg) saturate(.55) brightness(1.12) !important; }
+html[data-theme="light"] .hero { background: linear-gradient(100deg, #f8f3e6 0%, #f3ead2 55%, #e9dcc0 100%) !important; }
+html[data-theme="light"] .hero-foot p { color: #3a2d12 !important; font-weight: 550; }
+html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
