@@ -1,4 +1,13 @@
 # Implementation log — 2026-12-15
-Completed: GitHub write connection; source and coding guideline review; initial Next.js App Router implementation; content from CV/public portfolio; SEO routes; responsiveness, accessibility and regression-source tests.
-Not yet verified: npm install, lint, typecheck, build, test, 10 browser iterations, Lighthouse 100/100 (mobile/desktop), Stitch design iteration.
-Deployment: user should import repository into Vercel. After first deployment, run browser review and fix issues.
+
+## Vi-first business pivot
+- [x] Reviewed live production HTML at katastudio.vercel.app: old site was English-first personal portfolio.
+- [x] Repositioned as KATA Studio business / digital solutions studio, without unverifiable corporate claims.
+- [x] Made Vietnamese the default page language in HTML and translated navigation, CTAs, sections, product descriptions, contact and accessibility labels.
+- [x] Added business-focused sections: giới thiệu, giải pháp, hệ sinh thái sản phẩm, quy trình, người sáng lập, liên hệ.
+- [x] Updated metadata and structured data to KATA Studio and katastudio.vercel.app.
+- [x] Added responsive CSS refinements and updated source regression tests.
+- [ ] Verify GitHub Actions lint, typecheck, tests and Next.js build.
+- [ ] Re-open deployed site after Vercel redeploy, review responsive display and measure PageSpeed Insights.
+- [ ] Ten live QA/fix cycles and Lighthouse 100/100: not yet verified.
+- [ ] Stitch design review unavailable with current connection.

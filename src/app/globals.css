@@ -4,3 +4,44 @@
 @media (max-width:700px){html{scroll-padding-top:76px}.shell{width:calc(100% - 38px)}.site-header{height:70px}.desktop-nav,.header-cta{display:none}.mobile-menu{display:block;position:relative}.mobile-menu summary{display:flex;gap:9px;cursor:pointer;list-style:none;font-size:12px;font-weight:700}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu nav{position:absolute;right:0;top:40px;background:#121820;border:1px solid #526052;display:flex;flex-direction:column;padding:12px;min-width:230px;box-shadow:0 22px 60px #0008}.mobile-menu nav a{padding:12px;border-bottom:1px solid var(--line);font-size:14px}.brand-word{font-size:10px}.hero,.hero-inner{min-height:calc(100svh - 70px)}.hero-inner{padding-top:54px;justify-content:center}.eyebrow{font-size:8px;flex-wrap:wrap;gap:8px;max-width:330px}.hero h1{font-size:clamp(57px,12.2vw,88px);margin:30px 0}.hero-foot p{font-size:15px}.hero-actions,.contact-actions{width:100%}.button{width:100%;min-height:56px}.hero-bottom-bar{padding-top:60px}.hero-bottom-bar>span:last-child{display:none}.hero-bottom-bar{font-size:9px}.section-pad{padding:85px 0}.section-heading{display:block;margin-bottom:55px}.section-heading-main h2{margin:27px 0 20px;font-size:clamp(43px,10.5vw,69px)}.section-heading-main p{font-size:14px}.intro-layout,.journey-grid,.philosophy-inner{grid-template-columns:1fr;gap:50px}.intro-statement>p{font-size:29px}.intro-stats{gap:30px}.intro-stats strong{font-size:62px}.project-grid{grid-template-columns:1fr;gap:23px}.project-art,.project-featured .project-art{height:280px}.project-info{padding:26px}.project-title-row h3{font-size:30px}.capability{grid-template-columns:42px 1fr;gap:16px;padding:35px 0}.capability h3{font-size:30px}.cap-icon{display:none}.quote{font-size:clamp(49px,10vw,75px)}.philosophy-aside{display:flex;align-items:center;gap:25px}.sparkle{font-size:75px}.philosophy-aside p{font-size:13px}.journey-lead p{font-size:22px}.timeline-item{grid-template-columns:105px 1fr;gap:12px}.timeline-item h3{font-size:18px}.timeline-item>span{font-size:10px}.stack-top{align-items:start;flex-direction:column}.stack-tags>span{padding:12px 14px;font-size:12px}.contact-section h2{font-size:clamp(62px,12.5vw,100px)}.contact-actions{margin-bottom:70px}.footer-inner{flex-wrap:wrap}.footer-inner>span{order:3;width:100%}.footer-inner>div{gap:14px}}
 @media (max-width:390px){.hero h1{font-size:clamp(47px,12vw,59px)}.brand-word{letter-spacing:.07em}.project-art,.project-featured .project-art{height:230px}.intro-stats strong{font-size:50px}.contact-section h2{font-size:58px}.footer-inner>div{font-size:9px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* KATA Studio: Vietnamese-first business homepage refinements. */
+body { overflow-wrap: break-word; }
+.kata-mark { letter-spacing: -.12em; }
+.kata-hero h1 { font-size: clamp(58px, 7.2vw, 113px); max-width: 1230px; letter-spacing: -.068em; }
+.kata-hero h1 em { font-weight: 400; }
+.kata-hero .hero-foot { max-width: 1190px; }
+.kata-hero .hero-foot p { max-width: 545px; }
+.kata-hero .hero-actions { flex-shrink: 0; }
+.intro-stats strong { white-space: nowrap; }
+.process-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.process-card { background: #141922; border: 1px solid var(--line); padding: 30px 25px 34px; min-height: 255px; display: flex; flex-direction: column; }
+.process-card > span { color: var(--accent); font-size: 11px; letter-spacing: .14em; font-weight: 800; }
+.process-card h3 { font-size: clamp(25px,2.7vw,38px); letter-spacing: -.05em; margin: 48px 0 12px; line-height: 1.18; }
+.process-card p { color: var(--muted); font-size: 14px; line-height: 1.75; margin: 0; }
+.founder-section { background: #10141b; }
+.founder-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 9%; align-items: start; }
+.founder-layout h2 { font-size: clamp(43px, 5.3vw, 78px); letter-spacing: -.067em; line-height: 1.1; margin: 33px 0 0; }
+.founder-layout h2 span { color: var(--accent); }
+.founder-copy { padding-top: 30px; }
+.founder-copy p { color: #b8c0c8; font-size: 17px; line-height: 1.9; margin: 0 0 20px; }
+.founder-copy strong { color: var(--text); }
+.founder-copy .text-link { margin-top: 14px; }
+@media (max-width: 1100px) {
+  .kata-hero h1 { font-size: clamp(61px, 8.4vw, 90px); }
+  .process-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .kata-hero h1 { font-size: clamp(43px, 10.8vw, 67px); }
+  .kata-hero .hero-actions { width: 100%; }
+  .process-grid, .founder-layout { grid-template-columns: 1fr; }
+  .process-card { min-height: 0; padding: 26px; }
+  .process-card h3 { margin-top: 22px; }
+  .founder-copy { padding-top: 0; }
+  .founder-copy p { font-size: 15px; }
+  .kata-hero .hero-foot p { font-size: 15px; }
+}
+@media (max-width: 390px) {
+  .kata-hero h1 { font-size: clamp(39px, 10.3vw, 49px); }
+}
