@@ -1,0 +1,148 @@
+"use client";
+
+import { useEffect } from "react";
+
+/**
+ * Pointer and counter micro-interactions inspired by common CodePen patterns
+ * (magnetic buttons, cursor spotlight, tilt cards, count-up stats),
+ * reimplemented with transform/opacity only and full reduced-motion guards.
+ */
+export function Interactions() {
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const cleanups: Array<() => void> = [];
+
+    // Count-up stats: final value is already in the markup for no-JS/SEO.
+    const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+    if (!reduced && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          io.unobserve(el);
+          const target = Number(el.dataset.count || "0");
+          const duration = 1400;
+          let start: number | undefined;
+          const tick = (now: number) => {
+            start ??= now;
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      }, { threshold: 0.5 });
+      counters.forEach(el => io.observe(el));
+      cleanups.push(() => io.disconnect());
+    }
+
+    if (reduced || !finePointer) return () => cleanups.forEach(fn => fn());
+
+    // Cursor spotlight glow following the pointer (rAF-throttled).
+    const glow = document.querySelector<HTMLElement>(".cursor-glow");
+    if (glow) {
+      let raf = 0;
+      let x = -400;
+      let y = -400;
+      const render = () => {
+        raf = 0;
+        glow.style.transform = `translate3d(${x - 260}px, ${y - 260}px, 0)`;
+        glow.style.opacity = "1";
+      };
+      const onMove = (event: PointerEvent) => {
+        x = event.clientX;
+        y = event.clientY;
+        if (!raf) raf = requestAnimationFrame(render);
+      };
+      const onLeave = () => { glow.style.opacity = "0"; };
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => {
+        window.removeEventListener("pointermove", onMove);
+        document.documentElement.removeEventListener("pointerleave", onLeave);
+        if (raf) cancelAnimationFrame(raf);
+      });
+    }
+
+    // Mouse parallax: hero depth layers drift proportionally to data-depth.
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const depthLayers = document.querySelectorAll<HTMLElement>("[data-depth]");
+    if (hero && depthLayers.length) {
+      let raf = 0;
+      let nx = 0;
+      let ny = 0;
+      const render = () => {
+        raf = 0;
+        depthLayers.forEach(el => {
+          const depth = Number(el.dataset.depth || "0");
+          el.style.transform = `translate3d(${nx * depth * 520}px, ${ny * depth * 380}px, 0)`;
+        });
+      };
+      const onMove = (event: PointerEvent) => {
+        const rect = hero.getBoundingClientRect();
+        nx = (event.clientX - rect.left) / rect.width - 0.5;
+        ny = (event.clientY - rect.top) / rect.height - 0.5;
+        if (!raf) raf = requestAnimationFrame(render);
+      };
+      const onLeave = () => {
+        nx = 0;
+        ny = 0;
+        if (!raf) raf = requestAnimationFrame(render);
+      };
+      hero.addEventListener("pointermove", onMove, { passive: true });
+      hero.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => {
+        hero.removeEventListener("pointermove", onMove);
+        hero.removeEventListener("pointerleave", onLeave);
+        if (raf) cancelAnimationFrame(raf);
+      });
+    }
+
+    // Magnetic buttons: lean toward the pointer, spring back on leave.
+    document.querySelectorAll<HTMLElement>(".button, .header-cta").forEach(el => {
+      const onMove = (event: PointerEvent) => {
+        const rect = el.getBoundingClientRect();
+        const dx = event.clientX - (rect.left + rect.width / 2);
+        const dy = event.clientY - (rect.top + rect.height / 2);
+        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.28}px)`;
+      };
+      const onLeave = () => { el.style.transform = ""; };
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => {
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", onLeave);
+      });
+    });
+
+    // Tilt + spotlight position for cards and rows.
+    document.querySelectorAll<HTMLElement>(".project-card, .process-card, .capability, .founder-proof article").forEach(el => {
+      const tilt = el.classList.contains("project-card") || el.classList.contains("process-card");
+      const onMove = (event: PointerEvent) => {
+        const rect = el.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width;
+        const py = (event.clientY - rect.top) / rect.height;
+        el.style.setProperty("--mx", `${px * 100}%`);
+        el.style.setProperty("--my", `${py * 100}%`);
+        if (tilt) {
+          const rotateX = (0.5 - py) * 5;
+          const rotateY = (px - 0.5) * 6;
+          el.style.transform = `perspective(950px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        }
+      };
+      const onLeave = () => { el.style.transform = ""; };
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerleave", onLeave);
+      cleanups.push(() => {
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", onLeave);
+      });
+    });
+
+    return () => cleanups.forEach(fn => fn());
+  }, []);
+
+  return <div className="cursor-glow" aria-hidden="true" />;
+}
