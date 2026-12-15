@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KATA Studio">
+  <rect width="64" height="64" rx="14" fill="#090b10"/>
+  <path d="M17 13h9v19l17-19h11L35 34l19 17H42L26 36v15h-9V13Z" fill="#f3f1e9"/>
+  <circle cx="52" cy="12" r="5" fill="#d4f579"/>
+</svg>

@@ -37,3 +37,18 @@ test("KATA TTS is listed as a product", () => {
   assert.match(products, /https:\/\/kata-tts\.vercel\.app\//);
   assert.match(llms, /KATA TTS/);
 });
+
+test("studio brand assets and social sharing are configured", () => {
+  const layout = read("src/app/layout.tsx");
+  assert.match(layout, /summary_large_image/);
+  assert.match(layout, /opengraph-image/);
+  assert.match(read("src/app/icon.svg"), /<svg/);
+  assert.match(read("src/app/opengraph-image.tsx"), /ImageResponse/);
+});
+
+test("tablet header has an accessible compact navigation", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /max-width: 920px/);
+  assert.match(css, /\.mobile-menu/);
+  assert.match(read("src/components/site-header.tsx"), /aria-label="Điều hướng trên di động"/);
+});

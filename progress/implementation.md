@@ -11,3 +11,11 @@
 - [ ] Re-open deployed site after Vercel redeploy, review responsive display and measure PageSpeed Insights.
 - [ ] Ten live QA/fix cycles and Lighthouse 100/100: not yet verified.
 - [ ] Stitch design review unavailable with current connection.
+
+## Live audit and follow-up fixes
+- Verified current production homepage, social metadata, sitemap, robots.txt and llms.txt; Vietnamese company positioning and four projects are present.
+- Confirmed older open Chrome tab snapshot was still showing the previous personal portfolio. Live origin was up to date.
+- Adjusted tablet header breakpoint so the desktop navigation does not crowd the brand between 701–920px.
+- Added studio favicon and Open Graph image endpoint; updated social metadata to use a large card.
+- Added source-level tests for branding and responsive navigation.
+- Pending: production screenshot-based verification and Lighthouse measurements after deployment. Do not claim 100/100 without actual audits.
