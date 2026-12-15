@@ -70,12 +70,17 @@ export function ThemeToggle() {
       frag.className = "shell-fragment";
       frag.style.left = `${x}px`; frag.style.top = `${y}px`;
       document.body.append(frag);
-      frag.animate([
-        { transform: "translate(-50%,-50%) scale(.3) rotate(0deg)", opacity: 0 },
-        { opacity: 1, offset: .15 },
-        { transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(1) rotate(${240 + i * 47}deg)`, opacity: 1, offset: .72 },
-        { transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(.6) rotate(${300 + i * 47}deg)`, opacity: 0 },
-      ], { duration: 1750, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
+      const spiral = Array.from({ length: 9 }, (_, k) => {
+        const t = k / 8;
+        const ang = t * Math.PI * 3.2 + i * 1.7;
+        const rad = Math.sin(t * Math.PI) * 90;
+        const cx = x + (pt.px - x) * t + Math.cos(ang) * rad;
+        const cy = y + (pt.py - y) * t + Math.sin(ang) * rad * 0.62;
+        return { transform: `translate(${cx - x}px, ${cy - y}px) translate(-50%,-50%) scale(${0.25 + t * 1.9}) rotate(${t * 720 + i * 47}deg)`, opacity: t === 0 ? 0 : 1, offset: t * 0.78 };
+      });
+      spiral.push({ transform: `translate(${pt.px - x}px, ${pt.py - y}px) translate(-50%,-50%) scale(2.15) rotate(${720 + i * 47}deg)`, opacity: 1, offset: 0.86 });
+      spiral.push({ transform: "translate(-50%,-50%) scale(.12) rotate(1080deg)", opacity: 0, offset: 1 });
+      frag.animate(spiral, { duration: 2300, delay: i * 45, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => frag.remove();
       const ring = document.createElement("div");
       ring.className = `theme-ring theme-ring-${next}`;
       ring.style.left = `${pt.px}px`; ring.style.top = `${pt.py}px`;
