@@ -571,3 +571,13 @@ html[data-theme="light"] .site-header { background: #fbf8f0f7; }
   .hero-stars-two { animation-duration: 13s; }
 }
 @keyframes kata-smoke { from { transform: scale(1.05) translate3d(-2%, -1%, 0); filter: saturate(1) brightness(1); } 50% { filter: saturate(1.16) brightness(1.09); } to { transform: scale(1.12) translate3d(2.2%, 1.4%, 0); filter: saturate(1.06) brightness(1.03); } }
+
+/* Theme transition: mini robo curls into a ball, gold ring reveals new theme */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+.theme-robo { position: fixed; z-index: 10001; width: 92px; height: auto; pointer-events: none; filter: drop-shadow(0 14px 28px #00000077); }
+.theme-ring { position: fixed; z-index: 10000; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; }
+.theme-ring-light { background: radial-gradient(circle, rgb(246 227 187 / 0%) 52%, rgb(227 192 120 / 48%) 74%, rgb(227 192 120 / 0%) 100%); }
+.theme-ring-dark { background: radial-gradient(circle, rgb(227 192 120 / 0%) 52%, rgb(201 150 74 / 52%) 74%, rgb(201 150 74 / 0%) 100%); }
+body, .site-header, section, .project-card, .process-card, .repo-card, .choice, .explorer, .faq-search { transition: background-color .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease); }

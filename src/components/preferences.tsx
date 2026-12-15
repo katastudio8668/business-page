@@ -47,11 +47,49 @@ export function ThemeToggle() {
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
     () => "dark" as const,
   );
-  const toggle = () => {
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
-    window.dispatchEvent(new Event("kata-theme"));
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
+      window.dispatchEvent(new Event("kata-theme"));
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+    if (reduced || !doc.startViewTransition) { apply(); return; }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    // Mini robo pops at the button, curls into a ball, gold ring expands.
+    const robo = document.createElement("img");
+    robo.src = "/images/kata-robot.svg";
+    robo.className = "theme-robo";
+    robo.style.left = `${x}px`;
+    robo.style.top = `${y}px`;
+    const ring = document.createElement("div");
+    ring.className = `theme-ring theme-ring-${next}`;
+    ring.style.left = `${x}px`;
+    ring.style.top = `${y}px`;
+    document.body.append(ring, robo);
+    robo.animate([
+      { transform: "translate(-50%,-50%) scale(.2) rotate(-14deg)", opacity: 0 },
+      { transform: "translate(-50%,-62%) scale(1.12) rotate(4deg)", opacity: 1, offset: .38 },
+      { transform: "translate(-50%,-50%) scale(.32) rotate(160deg)", opacity: .95, offset: .78 },
+      { transform: "translate(-50%,-50%) scale(.12) rotate(320deg)", opacity: 0 },
+    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)" }).onfinish = () => robo.remove();
+    ring.animate([
+      { width: "24px", height: "24px", opacity: 0 },
+      { opacity: 1, offset: .25 },
+      { width: `${radius * 2}px`, height: `${radius * 2}px`, opacity: 0 },
+    ], { duration: 980, easing: "cubic-bezier(.22,1,.36,1)", delay: 240 }).onfinish = () => ring.remove();
+    const transition = doc.startViewTransition(apply);
+    void transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 760, easing: "cubic-bezier(.22,1,.36,1)", delay: 240, pseudoElement: "::view-transition-new(root)" },
+      );
+    });
   };
   return (
     <button type="button" className="pref-toggle" onClick={toggle}
