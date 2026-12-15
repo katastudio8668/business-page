@@ -494,3 +494,42 @@ html[data-theme="light"] .button-primary { background: #9a741f; color: #fff8e6; 
 html[data-theme="light"] .marquee { background: #efe8d8; color: #3d382b; }
 html[data-theme="light"] .hero, html[data-theme="light"] .philosophy-section { color-scheme: dark; }
 @media (max-width: 920px) { .pref-toggle { padding: 7px 10px; } }
+
+/* Living smoke + stars: slow, soft, gentle */
+.hero-stars { position: absolute; inset: -6% 0; pointer-events: none; opacity: .8;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, #fff8e6 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 28% 68%, #f6e3bb 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 44% 16%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 58% 78%, #ffe9bd 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 71% 30%, #fff8e6 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 83% 58%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.7px 1.7px at 92% 18%, #f6e3bb 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 36% 42%, #ffffff 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 64% 88%, #fff8e6 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 8% 84%, #ffe9bd 50%, transparent 51%); }
+.hero-stars-two { opacity: .5; transform: scale(1.35); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-bg { animation: kata-smoke 28s ease-in-out infinite alternate, kata-parallax-far linear both; animation-timeline: auto, view(); animation-range: normal, exit 0% exit 100%; }
+  .hero-stars { animation: kata-stars 16s ease-in-out infinite alternate; }
+  .hero-stars-two { animation: kata-stars-two 22s ease-in-out infinite alternate; }
+  .glow-one { animation: kata-glow-drift 20s ease-in-out infinite alternate; }
+  .glow-two { animation: kata-glow-drift 26s ease-in-out infinite alternate-reverse; }
+}
+@supports not (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .hero-bg { animation: kata-smoke 28s ease-in-out infinite alternate; } }
+}
+@keyframes kata-smoke { from { transform: scale(1.04) translate3d(-1.2%, -0.6%, 0); filter: saturate(1) brightness(1); } 50% { filter: saturate(1.12) brightness(1.06); } to { transform: scale(1.1) translate3d(1.4%, 0.8%, 0); filter: saturate(1.05) brightness(1.02); } }
+@keyframes kata-stars { from { opacity: .45; transform: translate3d(0, 0, 0); } 50% { opacity: .95; } to { opacity: .6; transform: translate3d(-14px, -10px, 0); } }
+@keyframes kata-stars-two { from { opacity: .3; transform: scale(1.35) translate3d(0, 0, 0); } 50% { opacity: .65; } to { opacity: .4; transform: scale(1.35) translate3d(18px, -14px, 0); } }
+@keyframes kata-glow-drift { from { transform: translate3d(-2%, -1%, 0) scale(1); opacity: .85; } to { transform: translate3d(3%, 2%, 0) scale(1.08); opacity: 1; } }
+
+/* KATA AI robot mascot */
+.hero-robot { position: absolute; right: 7%; top: 15%; width: min(360px, 32vw); z-index: 2; pointer-events: none; transition: transform .8s cubic-bezier(.22,1,.36,1); will-change: transform; }
+.hero-robot img { width: 100%; height: auto; display: block; mix-blend-mode: screen; filter: drop-shadow(0 24px 44px #00000088); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-robot img { animation: kata-robot-float 5.5s ease-in-out infinite alternate; }
+}
+@keyframes kata-robot-float { from { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-16px) rotate(0.6deg); } to { transform: translateY(-7px) rotate(1.4deg); } }
+@media (max-width: 900px) { .hero-robot { width: 230px; right: 2%; top: 12%; opacity: .92; } }
+@media (max-width: 620px) { .hero-robot { width: 168px; top: 9%; opacity: .8; } }

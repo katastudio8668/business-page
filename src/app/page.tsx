@@ -42,14 +42,17 @@ export default async function Home() {
           <div className="hero-atmosphere" aria-hidden="true">
             <div className="hero-bg" />
             <div className="glow-one" /><div className="glow-two" /><div className="hero-lines" />
-            <div className="hero-orbit"><span className="orbit-logo">{/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-mark.svg" alt="" width={380} height={246} /></span></div>
+            <div className="hero-orbit" aria-hidden="true" />
+            <span className="hero-robot" data-depth="0.03">{/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/kata-robot.svg" alt="" width={620} height={666} /></span>
             <span className="depth-chip chip-saas" data-depth="0.045">SaaS</span>
             <span className="depth-chip chip-ai" data-depth="0.07">AI workflow</span>
             <span className="depth-chip chip-mcp" data-depth="0.03">MCP</span>
             <span className="parallax-orb orb-a" data-depth="0.025" />
             <span className="parallax-orb orb-b" data-depth="0.055" />
             <span className="hero-sphere" />
+            <span className="hero-stars" />
+            <span className="hero-stars hero-stars-two" />
           </div>
           <div className="shell hero-inner">
             <div className="eyebrow"><span className="live-dot" /> KATA STUDIO <span className="eyebrow-divider">/</span> <T vi="GIẢI PHÁP CÔNG NGHỆ SỐ" en="DIGITAL SOLUTIONS" /></div>
