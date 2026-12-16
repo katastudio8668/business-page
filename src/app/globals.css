@@ -1294,3 +1294,34 @@ html[data-theme="light"] .theme-toggle-btn{color:#8a6414;background:radial-gradi
 .hero-robot:not(.is-greeting):not(.is-cord-grab):not(.is-cord-pull) .desk-sprite{animation:kata-typing-bob 1.15s ease-in-out infinite !important}
 @keyframes kata-typing-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-.6deg)}}
 @media(prefers-reduced-motion:reduce){.hero-robot .desk-sprite{animation:none !important}}
+
+/* === Hero fit fixes: whole scene + CTA inside first viewport, floor visible === */
+.hero{height:calc(100svh - 83px);min-height:0}
+.hero-inner{height:100%;min-height:0;padding-top:26px;justify-content:center}
+.hero h1{font-size:clamp(50px,min(7vw,11vh),112px);margin:16px 0 18px}
+.hero-foot{gap:20px}
+.hero-foot p{font-size:15px;line-height:1.6}
+.hero .button{min-height:48px;padding:14px 20px}
+.hero-bottom-bar{padding:20px 0 16px}
+.hero-bg{background-position:center bottom !important}
+.computer-desk{left:44%;bottom:8%;width:min(740px,50vw);container-type:inline-size}
+.hero-robot{width:min(330px,22.5vw) !important;right:13.5% !important;bottom:6% !important}
+.greeting-bubble{top:0;right:-4%;z-index:6}
+.theme-cord{z-index:1}
+/* Sharp screen content: real code text, no blur bars / screen blend */
+.desk-screen{mix-blend-mode:normal;opacity:1;background:#0a1424f2;box-shadow:inset 0 0 0 1px #7cc4ff33}
+.desk-screen code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.32cqw;line-height:1.5;color:#dbe7f5;white-space:pre;letter-spacing:0}
+.desk-screen-code{left:15.2%;top:2%;width:30.6%;height:39%;padding:2.6% 2.2%}
+.desk-screen-chart{left:47.6%;top:2%;width:25.8%;height:37%;display:block;padding:2.6% 2.2%}
+.desk-screen .tok-k{color:#c792ea}.desk-screen .tok-f{color:#82aaff}.desk-screen .tok-s{color:#c3e88d}
+.desk-screen .tok-c{color:#7f8c9b}.desk-screen .tok-ok{color:#7ee787}.desk-screen .tok-bar{color:#e3c078;letter-spacing:-.08em}
+@media(max-width:900px){
+ .hero{height:calc(100svh - 70px)}
+ .hero-inner{padding-top:18px}
+ .hero h1{font-size:clamp(42px,min(11vw,9.5vh),72px);margin:12px 0 14px}
+ .hero-foot{max-width:62vw}
+ .hero-foot p{font-size:13.5px}
+ .computer-desk{left:30%;bottom:13%;width:76vw}
+ .hero-robot{width:min(230px,40vw) !important;right:3% !important;bottom:10% !important}
+ .desk-screen{opacity:.92}
+}
