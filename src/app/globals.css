@@ -1058,3 +1058,5 @@ main>section .section-heading{translate:0 0 !important}
 .hero-atmosphere::after{display:none !important}
 .depth-chip::before,.depth-chip::after{display:none !important}
 .parallax-orb{display:none !important}
+.hero-robot::before,.hero-robot::after{translate:-50% 0 !important;animation:kata-ring-pulse 4.6s ease-in-out infinite}
+.hero-robot{translate:0 0 !important}
