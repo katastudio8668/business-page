@@ -1155,3 +1155,7 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .hero-orbit,.parallax-orb,.depth-chip,.robot-ring{display:none !important}
 .hero-robot::before,.hero-robot::after{display:none !important}
 .hero-atmosphere{display:none !important}
+.hero-robot{aspect-ratio:1/1 !important}
+.robot-button{width:100% !important;height:100% !important}
+.robot-sprite{display:block;width:100% !important;height:100% !important;background-repeat:no-repeat !important;border-radius:24px}
+.robot-desk{z-index:2 !important}
