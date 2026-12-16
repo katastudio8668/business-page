@@ -1182,27 +1182,53 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-sprite{background-size:398% 398% !important}
 
 /* Hero workspace scene: desk corner background + chibi typing, hover turns to greet */
-.hero-robot{width:min(560px,46vw) !important;height:auto !important;aspect-ratio:4/3 !important;top:16% !important;right:4% !important}
+.hero-robot{width:min(500px,38vw) !important;height:auto !important;aspect-ratio:4/3 !important;top:17% !important;right:3% !important;overflow:visible !important;pointer-events:none !important}
 .workspace-scene{position:absolute;inset:0;border-radius:28px;background:url("/images/workspace-scene.svg") center/cover no-repeat;box-shadow:0 30px 70px #00000088,inset 0 0 0 1px #e3c07844}
 .workspace-scene::after{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(180deg,transparent 55%,#00000055)}
-.hero-robot .robot-button{position:absolute !important;left:50%;bottom:-6%;width:64% !important;height:auto !important;translate:-50% 0;z-index:2;overflow:visible}
-.hero-robot .desk-sprite{background-image:url("/images/chibi-desk-sprite.svg") !important;background-size:400% 300% !important;background-repeat:no-repeat !important;aspect-ratio:1/1 !important;width:100% !important;height:auto !important;border-radius:0 !important;filter:drop-shadow(0 16px 24px #00000077);transform-origin:50% 88%;transition:transform .55s cubic-bezier(.22,1.4,.36,1)}
-.hero-robot.is-greeting .desk-sprite{transform:perspective(700px) rotateY(16deg) rotate(-4deg) scale(1.09) translateY(-8px);animation:kata-wave-rock .7s ease-in-out infinite alternate}
+/* smaller hit area (52% vs 64%), raised so sprite legs/feet stay inside hero */
+.hero-robot .robot-button{position:absolute !important;left:54%;bottom:1%;width:52% !important;height:auto !important;translate:-50% 0;z-index:2;overflow:visible;pointer-events:auto}
+.hero-robot .desk-sprite{background-image:url("/images/chibi-desk-sprite.svg") !important;background-size:400% 300% !important;background-repeat:no-repeat !important;aspect-ratio:1/1 !important;width:100% !important;height:auto !important;border-radius:0 !important;filter:drop-shadow(0 16px 24px #00000077);transform-origin:50% 88%;transition:transform .55s cubic-bezier(.22,1.4,.36,1);animation:none !important}
+.hero-robot.is-greeting .desk-sprite{transform:perspective(700px) rotateY(16deg) rotate(-4deg) scale(1.09) translateY(-8px);animation:kata-wave-rock .7s ease-in-out infinite alternate !important}
 @keyframes kata-wave-rock{from{rotate:-2.5deg}to{rotate:2.5deg}}
 .greeting-bubble{position:absolute;top:-4%;right:-6%;z-index:3;padding:8px 16px;border-radius:999px;background:#fff8ea;color:#5b430c;font-weight:700;font-size:15px;box-shadow:0 10px 24px #00000055;opacity:0;transform:translateY(8px) scale(.85);transition:opacity .3s ease,transform .35s cubic-bezier(.22,1.4,.36,1);pointer-events:none;white-space:nowrap}
 .greeting-bubble::after{content:"";position:absolute;left:22px;bottom:-6px;width:12px;height:12px;background:#fff8ea;transform:rotate(45deg)}
 .hero-robot.is-greeting .greeting-bubble{opacity:1;transform:translateY(0) scale(1)}
-@media(max-width:900px){.hero-robot{width:min(420px,72vw) !important;top:auto !important;bottom:6%}}
-@media(prefers-reduced-motion:reduce){.hero-robot.is-greeting .desk-sprite{animation:none}}
+/* heading keeps clear of workspace panel on desktop */
+@media(min-width:901px){.kata-hero h1{max-width:min(760px,56vw)}.hero-foot{max-width:min(760px,54vw)}}
+@media(max-width:900px){.hero-robot{width:min(400px,68vw) !important;top:auto !important;bottom:5%}}
+@media(prefers-reduced-motion:reduce){.hero-robot.is-greeting .desk-sprite{animation:none !important}}
 
-/* Theme cord: string from theme button down to workspace, robot grabs/pulls */
-.theme-cord{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none;overflow:visible}
-.theme-cord path{fill:none;stroke:#e3c078;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 0;filter:drop-shadow(0 2px 6px #0009)}
-.theme-cord circle{fill:#f6e3bb;stroke:#9a741f;stroke-width:2}
-html[data-theme="light"] .theme-cord path{stroke:#9a741f}
-.theme-toggle-btn.is-spinning svg{animation:kata-theme-spin .98s cubic-bezier(.22,1,.36,1)}
+/* Theme cord: portalled to <body> (fixed inside transformed hero ancestors was clipped) */
+.theme-cord{position:fixed;inset:0;width:100vw;height:100vh;z-index:10002;pointer-events:none;overflow:visible}
+.theme-cord path{fill:none;stroke:#f0cd82;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 2px 6px #000c)}
+.theme-cord .theme-cord-halo{stroke:#e3c07855;stroke-width:9;filter:none}
+.theme-cord.is-grab path,.theme-cord.is-pull path{stroke:#ffe9b0}
+.theme-cord circle{fill:#fff3d6;stroke:#9a741f;stroke-width:2.5}
+html[data-theme="light"] .theme-cord path{stroke:#8a6414}
+html[data-theme="light"] .theme-cord .theme-cord-halo{stroke:#9a741f44}
+/* whole button spins (icon-only spin was invisible under view transition) */
+.theme-toggle-btn.is-spinning{animation:kata-theme-spin 1.05s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 2px #e3c078,0 0 22px #e3c078aa}
 @keyframes kata-theme-spin{from{transform:rotate(0)}to{transform:rotate(720deg)}}
-.hero-robot.is-cord-grab .desk-sprite{transform:translateY(-16px) rotate(-6deg) scale(1.05)}
-.hero-robot.is-cord-pull .desk-sprite{animation:kata-cord-pull .65s cubic-bezier(.22,1.4,.36,1)}
-@keyframes kata-cord-pull{0%{transform:translateY(-16px) rotate(-6deg)}35%{transform:translateY(14px) rotate(4deg) scale(1.03)}70%{transform:translateY(-6px) rotate(-3deg)}100%{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.theme-toggle-btn.is-spinning svg,.hero-robot.is-cord-pull .desk-sprite{animation:none}}
+.hero-robot.is-cord-grab .desk-sprite{transform:translateY(-22px) rotate(-8deg) scale(1.07)}
+.hero-robot.is-cord-pull .desk-sprite{animation:kata-cord-pull .9s cubic-bezier(.22,1.4,.36,1) !important}
+@keyframes kata-cord-pull{0%{transform:translateY(-22px) rotate(-8deg) scale(1.07)}35%{transform:translateY(20px) rotate(5deg) scale(1.04)}70%{transform:translateY(-8px) rotate(-3deg)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.theme-toggle-btn.is-spinning,.hero-robot.is-cord-pull .desk-sprite{animation:none !important}}
+
+/* Full banner workspace background; robot sits on black swivel chair in image */
+.hero{background:#0b0a09 !important}
+.hero-atmosphere{display:block !important;z-index:0 !important}
+.hero-bg{inset:0 !important;background-image:url("/images/banner-workspace.svg") !important;background-size:cover !important;background-position:center right !important;opacity:1 !important;animation:none !important;filter:none !important}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#070605d9 0%,#070605a6 34%,#07060538 55%,transparent 72%),linear-gradient(0deg,#07060566,transparent 38%)}
+.hero-inner{position:relative;z-index:3}
+html[data-theme="light"] .hero-bg{opacity:1 !important;filter:none !important;animation:none !important}
+html[data-theme="light"] .hero::after{background:linear-gradient(96deg,#f8f3e6f5 0%,#f8f3e6d9 38%,#f8f3e655 58%,transparent 76%) !important;z-index:1}
+.workspace-scene{display:none !important}
+.hero-robot{width:min(330px,25vw) !important;height:auto !important;aspect-ratio:auto !important;top:auto !important;right:8.5% !important;bottom:19% !important;overflow:visible !important;z-index:4 !important;pointer-events:none !important}
+.hero-robot .robot-button{position:relative !important;left:auto;bottom:auto;width:100% !important;height:auto !important;translate:none;overflow:visible;pointer-events:auto}
+.hero-robot .desk-sprite{background-image:url("/images/chibi-chair-sprite.svg") !important;background-size:400% 300% !important;aspect-ratio:184/288 !important}
+@media(min-width:901px){.kata-hero h1{max-width:min(720px,53vw)}.hero-foot{max-width:min(720px,52vw)}}
+@media(max-width:900px){.hero-bg{background-position:72% center !important}.hero-robot{width:min(240px,42vw) !important;right:4% !important;bottom:12% !important}.hero::before{background:linear-gradient(90deg,#070605e6,#07060599 58%,#07060540)}}
+.hero-robot{width:min(380px,28vw) !important;right:6% !important;bottom:8% !important}
+.hero-robot .desk-sprite{background-image:url("/images/chibi-turn-sprite.svg") !important;background-size:400% 400% !important;aspect-ratio:1/1 !important}
+.hero-robot.is-greeting .desk-sprite{transform:none;animation:none !important}
+@media(max-width:900px){.hero-robot{width:min(260px,46vw) !important;right:2% !important;bottom:6% !important}}

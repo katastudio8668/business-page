@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState} from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
@@ -218,7 +219,7 @@ export function RobotMascot() {
   const [cordPath, setCordPath] = useState("");
   useEffect(() => {
     const onHover = (e: Event) => setCord((e as CustomEvent<boolean>).detail ? "grab" : "idle");
-    const onPull = () => { setCord("pull"); window.setTimeout(() => setCord("idle"), 650); };
+    const onPull = () => { setCord("pull"); window.setTimeout(() => setCord("idle"), 950); };
     window.addEventListener("kata-cord-hover", onHover);
     window.addEventListener("kata-cord-pull", onPull);
     return () => { window.removeEventListener("kata-cord-hover", onHover); window.removeEventListener("kata-cord-pull", onPull); };
@@ -227,11 +228,11 @@ export function RobotMascot() {
     let raf = 0;
     const draw = () => {
       const btn = document.querySelector(".theme-toggle-btn")?.getBoundingClientRect();
-      const desk = document.querySelector(".hero-robot")?.getBoundingClientRect();
+      const desk = document.querySelector(".hero-robot .robot-button")?.getBoundingClientRect();
       if (btn && desk && desk.bottom > 0 && desk.top < innerHeight) {
-        const x1 = btn.left + btn.width / 2, y1 = btn.bottom;
-        const x2 = desk.left + desk.width * 0.72, y2 = desk.top + desk.height * 0.42;
-        const sag = cord === "idle" ? 70 : 12;
+        const x1 = btn.left + btn.width / 2, y1 = btn.bottom - 2;
+        const x2 = desk.left + desk.width * 0.8, y2 = desk.top + desk.height * (cord === "pull" ? 0.52 : 0.36);
+        const sag = cord === "idle" ? 46 : 6;
         setCordPath(`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.max(y1, y2) + sag} ${x2} ${y2}`);
       } else setCordPath("");
     };
@@ -245,12 +246,16 @@ export function RobotMascot() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let last = 0;
     const step = (now: number) => {
-      if (!greetingRef.current && now - last >= 165) {
+      if (now - last >= 150) {
         last = now;
-        frameRef.current = (frameRef.current + 1) % 12;
         const f = frameRef.current;
+        // idle typing back-to-viewer 0-3; hover turn 4-7 then wave 8-15; leave reverse
+        frameRef.current = greetingRef.current
+          ? (f < 4 ? 4 : f >= 15 ? 8 : f + 1)
+          : (f > 3 ? f - 1 : (f + 1) % 4);
+        const nf = frameRef.current;
         const el = spriteRef.current;
-        if (el) el.style.backgroundPosition = `${(f % 4) * 33.3333}% ${Math.floor(f / 4) * 50}%`;
+        if (el) el.style.backgroundPosition = `${(nf % 4) * 33.3333}% ${Math.floor(nf / 4) * 33.3333}%`;
       }
       rafRef.current = requestAnimationFrame(step);
     };
@@ -260,8 +265,7 @@ export function RobotMascot() {
   const setGreet = (on: boolean) => { greetingRef.current = on; setGreeting(on); };
   return (
     <span className={`hero-robot${greeting ? " is-greeting" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`} data-depth="0.03">
-      {cordPath ? <svg className="theme-cord" aria-hidden="true"><path d={cordPath} /><circle cx={cordPath.split(" ").at(-2)} cy={cordPath.split(" ").at(-1)} r="5" /></svg> : null}
-      <span className="workspace-scene" aria-hidden="true" />
+      {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="theme-cord-halo" d={cordPath} /><path d={cordPath} /><circle cx={cordPath.split(" ").at(-2)} cy={cordPath.split(" ").at(-1)} r="6" /></svg>, document.body) : null}
       <button type="button" className="robot-button" onMouseEnter={() => setGreet(true)} onMouseLeave={() => setGreet(false)} onFocus={() => setGreet(true)} onBlur={() => setGreet(false)}
         aria-label={lang === "en" ? "KATA Robo working at its desk, hover to say hello" : "KATA Robo đang làm việc, di chuột để chào"}>
         <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />

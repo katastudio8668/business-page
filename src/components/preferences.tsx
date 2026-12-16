@@ -63,7 +63,7 @@ export function ThemeToggle() {
     };
     window.dispatchEvent(new CustomEvent("kata-cord-pull"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) { setSpinning(true); window.setTimeout(() => setSpinning(false), 980); }
+    if (!reduced) { setSpinning(true); window.setTimeout(() => setSpinning(false), 1060); }
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (reduced || !doc.startViewTransition) { apply(); return; }
     const rect = event.currentTarget.getBoundingClientRect();
