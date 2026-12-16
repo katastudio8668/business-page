@@ -231,8 +231,8 @@ export function RobotMascot() {
         const x1 = btn.left + btn.width / 2, y1 = btn.bottom - 2;
         // Hand anchor per seated frame: back frame hand/armrest, front frame
         // right hand on the armrest. Never the ankle/foot area.
-        const hx = facing ? 0.72 : 0.81;
-        const hy = (facing ? 0.63 : 0.55) + (cord === "pull" ? 0.02 : 0);
+        const hx = facing ? 0.68 : 0.78;
+        const hy = (facing ? 0.60 : 0.52) + (cord === "pull" ? 0.02 : 0);
         const x2 = desk.left + desk.width * hx, y2 = desk.top + desk.height * hy;
         const bow = cord === "idle" ? 54 : 18;
         setCordPath(`M ${x1} ${y1} C ${x1 + bow} ${y1 + 110}, ${x2 + bow + 34} ${y2 - 150}, ${x2} ${y2}`);
@@ -244,27 +244,32 @@ export function RobotMascot() {
     window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, { passive: true });
     return () => { cancelAnimationFrame(raf); window.clearTimeout(settle); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); };
   }, [cord, facing]);
-  // Calm posture: one still back-to-viewer frame at work. Hover turns the
-  // chair through the seated intermediate frames to a still front-facing
-  // frame (no waving); leaving reverses the same finite sequence.
+  // Calm posture: frame 0 is back-to-viewer, face into the computer,
+  // hands on the keyboard. Hover plays all 16 seated turn frames
+  // (back -> side -> three-quarter -> front, still, no waving) with
+  // ease-in-out frame timing; leaving reverses the same sequence so the
+  // face returns into the computer before work resumes.
   useEffect(() => {
-    const turnFrames = [0, 3, 4, 5, 6];
-    const target = facing ? turnFrames.length - 1 : 0;
-    const show = (index: number) => {
-      turnIndexRef.current = index;
-      const frame = turnFrames[index];
-      if (spriteRef.current) spriteRef.current.style.backgroundPosition = `${(frame % 5) * 25}% ${Math.floor(frame / 5) * 100}%`;
+    const last = 15;
+    const target = facing ? last : 0;
+    const show = (frame: number) => {
+      turnIndexRef.current = frame;
+      if (spriteRef.current) spriteRef.current.style.backgroundPosition = `${(frame % 4) * (100 / 3)}% ${Math.floor(frame / 4) * (100 / 3)}%`;
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
-    let timer = 0;
-    const step = () => {
-      const current = turnIndexRef.current;
-      if (current === target) return;
-      show(current + Math.sign(target - current));
-      if (turnIndexRef.current !== target) timer = window.setTimeout(step, 180);
+    const from = turnIndexRef.current;
+    if (from === target) return;
+    const duration = 1150 * (Math.abs(target - from) / last);
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      show(Math.round(from + (target - from) * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
     };
-    timer = window.setTimeout(step, 40);
-    return () => window.clearTimeout(timer);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [facing]);
   return (<>
     <span className="computer-desk" aria-hidden="true">

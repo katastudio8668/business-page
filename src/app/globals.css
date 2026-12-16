@@ -1419,3 +1419,12 @@ html[data-theme="light"] .theme-toggle-btn{background:linear-gradient(160deg,#ff
 html[data-theme="light"] .computer-desk{filter:drop-shadow(0 10px 14px #5b430c40)}
 html[data-theme="light"] .computer-desk::before{background:radial-gradient(ellipse,#4a351266,transparent 68%)}
 @media(max-width:900px){.hero{margin-top:-70px}.hero-inner{padding-top:88px}.computer-desk{bottom:8%}}
+
+/* === Smooth 16-frame chair turn + high-rise glass-wall room === */
+.hero-bg{background-image:url("/images/room-highrise.svg") !important;background-size:cover !important;background-position:center 62% !important;opacity:1 !important;filter:none !important;animation:none !important;transform:none}
+html[data-theme="light"] .hero-bg{opacity:1 !important;filter:brightness(1.12) saturate(.92) !important}
+/* workspace sits against the glass window overlooking the city (right side) */
+.computer-desk{left:45%;bottom:10.5%;width:min(720px,49vw)}
+.hero-robot{width:min(330px,22.5vw) !important;right:9% !important;bottom:5% !important}
+.hero-robot .desk-sprite{background-image:url("/images/robot-turn-smooth-sprite.svg") !important;background-size:400% 400% !important;aspect-ratio:320/340 !important;animation:none !important;transition:none;transform:none}
+@media(max-width:900px){.hero-bg{background-position:68% 62% !important}.computer-desk{left:22%;bottom:12%;width:82vw}.hero-robot{width:min(230px,40vw) !important;right:3% !important;bottom:7% !important}}
