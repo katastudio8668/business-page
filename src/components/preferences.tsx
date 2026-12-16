@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export type Lang = "vi" | "en";
@@ -25,6 +25,11 @@ export function useLang(): Lang {
 
 export function LangToggle() {
   const lang = useLang();
+  useEffect(() => {
+    // Hydration: server snapshot is VI; re-sync client components to persisted EN on first load.
+    window.dispatchEvent(new Event("kata-lang"));
+    if (document.documentElement.dataset.lang === "en") document.title = "KATA Studio | Software, AI & Digital Transformation";
+  }, []);
   const toggle = () => {
     const next: Lang = lang === "vi" ? "en" : "vi";
     document.documentElement.dataset.lang = next;

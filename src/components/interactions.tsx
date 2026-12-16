@@ -102,14 +102,14 @@ export function Interactions() {
 
     // Scroll parallax: layers move at different speeds while scrolling.
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const layers: Array<[string, number]> = [[".hero-bg", 0.32], [".hero-inner", -0.14], [".hero-robot", -0.24], [".parallax-word", 0.18], [".art-logo img", -0.08], [".quote", -0.06], ["main > section .project-card", -0.05], ["main > section .capability, main > section .intro-statement, main > section .intro-stats", -0.06], ["main > section .section-heading-main", -0.04], [".chrono-clock", 0.16], [".particle-sphere", 0.12]];
+      const layers: Array<[string, number]> = [[".hero-bg", 0.32], [".hero-inner", -0.14], [".hero-robot", -0.24], [".parallax-word", 0.18], [".art-logo img", -0.08], [".quote", -0.06], ["main > section .project-card", -0.035], ["main > section .capability, main > section .intro-statement, main > section .intro-stats", -0.04], ["main > section .section-heading-main", -0.04], [".chrono-clock", 0.16], [".particle-sphere", 0.12]];
       let raf = 0;
       const renderScroll = () => {
         raf = 0;
         layers.forEach(([sel, speed]) => {
           document.querySelectorAll<HTMLElement>(sel).forEach(el => {
             const rect = el.getBoundingClientRect();
-            const offset = (rect.top + rect.height / 2 - innerHeight / 2) * speed;
+            const offset = Math.max(-56, Math.min(56, (rect.top + rect.height / 2 - innerHeight / 2) * speed));
             el.style.translate = `0 ${offset.toFixed(1)}px`;
           });
         });

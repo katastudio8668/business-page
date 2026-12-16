@@ -8,6 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <>
       <div className={"project-art art-" + project.visual} aria-hidden="true">
         <span className="art-number">{project.number}</span>
+        {["tts","isofh","flymore","auvenir","deloitte"].includes(project.visual) ? <span className="art-caption">{project.name}</span> : null}
         {project.company ? <span className="company-badge">{project.company}</span> : null}
       </div>
       {project.visual === "rental" && <CardRobot sprite="/images/rental-robo-sprite.svg" label="KATA Rental Robo" />}

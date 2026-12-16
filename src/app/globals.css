@@ -1128,3 +1128,17 @@ html[data-theme="light"] .art-number { background: #fffdf6d9; color: #5c4710; bo
 .explorer-tab.is-active { box-shadow: inset 0 -3px 0 var(--accent); }
 .art-mcp{background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F?w=1200") !important}
 .project-grid:hover .project-card:not(:hover){filter:none !important}
+
+/* Review batch 2 */
+.art-tts{background:radial-gradient(circle at 30% 30%,#c084fc,#7c3aed 42%,#1e1033 78%) !important}
+.art-isofh{background:radial-gradient(circle at 30% 30%,#67e8f9,#0e7490 45%,#082f3a 80%) !important}
+.art-flymore{background:radial-gradient(circle at 30% 30%,#93c5fd,#2563eb 45%,#0b1e42 80%) !important}
+.art-auvenir{background:radial-gradient(circle at 30% 30%,#d8b4fe,#7c3aed 45%,#241040 80%) !important}
+.art-deloitte{background:radial-gradient(circle at 30% 30%,#86efac,#16a34a 45%,#052e16 80%) !important}
+.art-caption{position:absolute;left:22px;bottom:20px;z-index:2;color:#fff;font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:-.03em;text-shadow:0 4px 24px #000c;max-width:70%}
+main>section[id]{scroll-margin-top:112px}
+.section-pad{padding:84px 0}
+html[data-theme="light"] .robot-sprite{filter:drop-shadow(0 10px 18px #7a5a1033) !important}
+.project-info{padding-right:118px}
+html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inner>div,html[data-theme="light"] .footer a{color:#4a3808 !important}
+@media(max-width:700px){.project-info{padding-right:96px}main>section[id]{scroll-margin-top:88px}}
