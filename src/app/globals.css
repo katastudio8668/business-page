@@ -1053,3 +1053,4 @@ main>section .section-heading{translate:0 0 !important}
 @keyframes kata-lines-flow{to{transform:translateX(180px)}}
 .hero-robot .robot-sprite{animation:kata-cape-wave 3.8s ease-in-out infinite !important;transform-origin:50% 72%}
 @keyframes kata-cape-wave{0%,100%{transform:translateY(0) rotate(0deg) scale(1,1)}25%{transform:translateY(-5px) rotate(.6deg) scale(1.015,1.01)}50%{transform:translateY(-8px) rotate(0deg) scale(1.025,1.018)}75%{transform:translateY(-4px) rotate(-.6deg) scale(1.012,1.008)}}
+.depth-chip{display:none !important}
