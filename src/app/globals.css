@@ -1172,3 +1172,8 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .laptop{width:25% !important}
 .chair{display:none !important}
 .hero-robot.is-egg .robot-desk{opacity:0;translate:-50% 10px}
+.hero-robot{top:22% !important}
+.robot-desk{bottom:-4% !important;height:28% !important}
+.desk-top{height:14px !important}
+.laptop{width:42% !important}
+.chair{display:block !important}
