@@ -1014,3 +1014,4 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .depth-chip::before,.depth-chip::after { animation:none !important; }
 .depth-chip::before { inset:38% -34%; transform:rotate(-18deg); border-color:#e3c07888; }
 .depth-chip::after { inset:44% -28%; transform:rotate(-18deg); border-color:#e3c07844; }
+.art-tinhvan{background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fthiendaochilo.vercel.app%2F?w=1200");background-size:cover;background-position:top center}
