@@ -1004,3 +1004,10 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .project-art { background-size:cover; background-position:top center; }
 @keyframes kata-thumb-scroll { 0%,18% { background-position:top center; } 82%,100% { background-position:bottom center; } }
 .project-card:hover .project-art, .project-card:focus-visible .project-art { animation:kata-thumb-scroll 7s ease-in-out infinite alternate; }
+.art-isofh{background:radial-gradient(circle at 50% 40%,#1d4e5f,#08141c 72%)}
+.art-flymore{background:radial-gradient(circle at 50% 40%,#274b73,#0a1626 72%)}
+.art-auvenir{background:radial-gradient(circle at 50% 40%,#4b3a6b,#171126 72%)}
+.art-deloitte{background:radial-gradient(circle at 50% 40%,#14532d,#071a0e 72%)}
+.art-landing{background:radial-gradient(circle at 50% 40%,#6b4a1f,#211407 72%)}
+.art-studio{background:radial-gradient(circle at 50% 40%,#5c4710,#171106 72%)}
+.project-card{position:relative}
