@@ -272,13 +272,12 @@ export function RobotMascot() {
     return () => cancelAnimationFrame(raf);
   }, [facing]);
   return (<>
-    <span className="computer-desk" aria-hidden="true">
-      <span className="pro-screen pro-wall"><i /></span>
-      <span className="pro-screen pro-main"><i /></span>
-      <span className="pro-screen pro-vertical"><i /></span>
-      <span className="pro-screen pro-mac"><i /></span>
-      <span className="pro-screen pro-phone"><i /></span>
-      <span className="desk-screen-glow" />
+    <span className="ws-scene" aria-hidden="true">
+      <span className="ws-item ws-desk" /><span className="ws-item ws-monitor-main" />
+      <span className="ws-item ws-monitor-vertical" /><span className="ws-item ws-cpu" />
+      <span className="ws-item ws-macbook" /><span className="ws-item ws-phone" />
+      <span className="ws-item ws-lamp" /><span className="ws-item ws-plant" />
+      <span className="ws-item ws-keyboard" /><span className="ws-item ws-mouse" />
     </span>
     <span className={`hero-robot${facing ? " is-facing" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`}>
       {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="cord-shadow" d={cordPath} /><path className="cord-core" d={cordPath} /><path className="cord-braid-a" d={cordPath} /><path className="cord-braid-b" d={cordPath} /><g className="cord-handle" transform={`translate(${cordPath.split(" ").at(-2)} ${cordPath.split(" ").at(-1)}) rotate(24)`}><rect x="-3.5" y="-2" width="7" height="18" rx="3.5" /><circle cx="0" cy="0" r="3.2" /></g></svg>, document.body) : null}
