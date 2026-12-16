@@ -1393,3 +1393,29 @@ html[data-theme="light"] .theme-cord.is-grab,html[data-theme="light"] .theme-cor
 html[data-theme="light"] .theme-toggle-btn{background:linear-gradient(160deg,#fff8ea,#e3d2ab 75%);border-color:#b98c3466}
 @media(max-width:900px){.computer-desk{left:20%;bottom:11%;width:84vw}.hero-robot{width:min(205px,37vw) !important;right:2% !important;bottom:7.5% !important}}
 @media(prefers-reduced-motion:reduce){.pro-screen i{animation:none}}
+
+/* === Calm premium workspace: still ergonomic seat, chair turn only === */
+/* Generous negative space; chair centred before the main display/keyboard,
+   eye line in the main-monitor band, armrest/elbow at desk height, base on floor. */
+.computer-desk{left:42%;bottom:8.5%;width:min(740px,50.5vw);transform:none;transition:none}
+.hero-robot{width:min(350px,24vw) !important;right:16% !important;bottom:3.5% !important;transform:none !important;transition:none}
+.hero-inner{transform:none;transition:none}
+.hero-bg{animation:none !important;transform:scale(1.03)}
+.hero-robot .desk-sprite{animation:none !important;transition:none;transform:none}
+.hero-robot.is-facing .desk-sprite{animation:none !important;transform:none}
+.greeting-bubble{display:none !important}
+.pro-screen i{animation:none;opacity:0}
+.hero-robot.is-cord-grab .desk-sprite{transform:translateY(-3px)}
+.hero-robot.is-cord-pull .desk-sprite{animation:kata-cord-pull-calm .65s ease-out !important}
+@keyframes kata-cord-pull-calm{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}65%{transform:translateY(3px)}}
+@media(max-width:900px){.computer-desk{left:18%;bottom:10%;width:84vw}.hero-robot{width:min(245px,42vw) !important;right:4% !important;bottom:6% !important}}
+@media(prefers-reduced-motion:reduce){.hero-robot.is-cord-pull .desk-sprite{animation:none !important}}
+
+/* === Live defect fixes: header seam, grounded desk in light theme === */
+.hero{margin-top:-83px;height:100svh}
+.hero-inner{height:100%;padding-top:101px}
+.computer-desk{bottom:6.2%}
+.computer-desk::before{content:"";position:absolute;left:4%;right:2%;bottom:-1.2%;height:5.5%;border-radius:50%;background:radial-gradient(ellipse,#000000b8,transparent 68%);filter:blur(9px);z-index:-1;pointer-events:none}
+html[data-theme="light"] .computer-desk{filter:drop-shadow(0 10px 14px #5b430c40)}
+html[data-theme="light"] .computer-desk::before{background:radial-gradient(ellipse,#4a351266,transparent 68%)}
+@media(max-width:900px){.hero{margin-top:-70px}.hero-inner{padding-top:88px}.computer-desk{bottom:8%}}

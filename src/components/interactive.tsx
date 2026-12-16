@@ -211,10 +211,8 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 export function RobotMascot() {
   const lang = useLang();
   const spriteRef = useRef<HTMLSpanElement>(null);
-  const rafRef = useRef(0);
-  const frameRef = useRef(0);
-  const greetingRef = useRef(false);
-  const [greeting, setGreeting] = useState(false);
+  const turnIndexRef = useRef(0);
+  const [facing, setFacing] = useState(false);
   const [cord, setCord] = useState<"idle" | "grab" | "pull">("idle");
   const [cordPath, setCordPath] = useState("");
   useEffect(() => {
@@ -231,9 +229,10 @@ export function RobotMascot() {
       const desk = document.querySelector(".hero-robot .robot-button")?.getBoundingClientRect();
       if (btn && desk && desk.bottom > 0 && desk.top < innerHeight) {
         const x1 = btn.left + btn.width / 2, y1 = btn.bottom - 2;
-        // Endpoint at the robot's right hand (not the chair back); the cubic
-        // bows right of the greeting bubble and desk lamp instead of crossing them.
-        const hx = cord === "idle" ? 0.8 : 0.76, hy = cord === "pull" ? 0.68 : cord === "grab" ? 0.62 : 0.58;
+        // Hand anchor per seated frame: back frame hand/armrest, front frame
+        // right hand on the armrest. Never the ankle/foot area.
+        const hx = facing ? 0.72 : 0.81;
+        const hy = (facing ? 0.63 : 0.55) + (cord === "pull" ? 0.02 : 0);
         const x2 = desk.left + desk.width * hx, y2 = desk.top + desk.height * hy;
         const bow = cord === "idle" ? 54 : 18;
         setCordPath(`M ${x1} ${y1} C ${x1 + bow} ${y1 + 110}, ${x2 + bow + 34} ${y2 - 150}, ${x2} ${y2}`);
@@ -241,44 +240,32 @@ export function RobotMascot() {
     };
     const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
     draw();
+    const settle = window.setTimeout(draw, 820);
     window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, { passive: true });
-    const hero = document.querySelector(".hero"); hero?.addEventListener("mousemove", schedule, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); hero?.removeEventListener("mousemove", schedule); };
-  }, [cord, greeting]);
-  // Typing loop: 12 frames (4x3 sheet) cut from the desk video, ~6fps.
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(settle); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); };
+  }, [cord, facing]);
+  // Calm posture: one still back-to-viewer frame at work. Hover turns the
+  // chair through the seated intermediate frames to a still front-facing
+  // frame (no waving); leaving reverses the same finite sequence.
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let last = 0;
-    const step = (now: number) => {
-      if (now - last >= 150) {
-        last = now;
-        const f = frameRef.current;
-        // idle typing back-to-viewer 0-3; hover turn 4-7 then wave 8-15; leave reverse
-        frameRef.current = greetingRef.current
-          ? (f < 4 ? 4 : f >= 9 ? 7 : f + 1)
-          : (f > 3 ? f - 1 : (f + 1) % 4);
-        const nf = frameRef.current;
-        const el = spriteRef.current;
-        if (el) el.style.backgroundPosition = `${(nf % 5) * 25}% ${Math.floor(nf / 5) * 100}%`;
-      }
-      rafRef.current = requestAnimationFrame(step);
+    const turnFrames = [0, 3, 4, 5, 6];
+    const target = facing ? turnFrames.length - 1 : 0;
+    const show = (index: number) => {
+      turnIndexRef.current = index;
+      const frame = turnFrames[index];
+      if (spriteRef.current) spriteRef.current.style.backgroundPosition = `${(frame % 5) * 25}% ${Math.floor(frame / 5) * 100}%`;
     };
-    rafRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
-  const setGreet = (on: boolean) => { greetingRef.current = on; setGreeting(on); };
-  useEffect(() => {
-    const hero = document.querySelector<HTMLElement>(".hero");
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const move = (e: MouseEvent) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - .5) * 2));
-      hero.style.setProperty("--my", String(((e.clientY - r.top) / r.height - .5) * 2));
-    }); };
-    hero.addEventListener("mousemove", move, { passive: true });
-    return () => { cancelAnimationFrame(raf); hero.removeEventListener("mousemove", move); };
-  }, []);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
+    let timer = 0;
+    const step = () => {
+      const current = turnIndexRef.current;
+      if (current === target) return;
+      show(current + Math.sign(target - current));
+      if (turnIndexRef.current !== target) timer = window.setTimeout(step, 180);
+    };
+    timer = window.setTimeout(step, 40);
+    return () => window.clearTimeout(timer);
+  }, [facing]);
   return (<>
     <span className="computer-desk" aria-hidden="true">
       <span className="pro-screen pro-wall"><i /></span>
@@ -288,12 +275,11 @@ export function RobotMascot() {
       <span className="pro-screen pro-phone"><i /></span>
       <span className="desk-screen-glow" />
     </span>
-    <span className={`hero-robot${greeting ? " is-greeting" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`} data-depth="0.03">
+    <span className={`hero-robot${facing ? " is-facing" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`}>
       {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="cord-shadow" d={cordPath} /><path className="cord-core" d={cordPath} /><path className="cord-braid-a" d={cordPath} /><path className="cord-braid-b" d={cordPath} /><g className="cord-handle" transform={`translate(${cordPath.split(" ").at(-2)} ${cordPath.split(" ").at(-1)}) rotate(24)`}><rect x="-3.5" y="-2" width="7" height="18" rx="3.5" /><circle cx="0" cy="0" r="3.2" /></g></svg>, document.body) : null}
-      <button type="button" className="robot-button" onMouseEnter={() => setGreet(true)} onMouseLeave={() => setGreet(false)} onFocus={() => setGreet(true)} onBlur={() => setGreet(false)}
-        aria-label={lang === "en" ? "KATA Robo working at its desk, hover to say hello" : "KATA Robo đang làm việc, di chuột để chào"}>
+      <button type="button" className="robot-button" onMouseEnter={() => setFacing(true)} onMouseLeave={() => setFacing(false)} onFocus={() => setFacing(true)} onBlur={() => setFacing(false)}
+        aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
         <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
-        <span className="greeting-bubble" aria-hidden="true">{lang === "en" ? "Hi there!" : "Xin chào!"}</span>
       </button>
     </span></>
   );
