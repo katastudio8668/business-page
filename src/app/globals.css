@@ -1047,3 +1047,7 @@ main>section .section-heading{translate:0 0 !important}
 .project-art{border-radius:0}
 .founder-section{display:none !important}
 .chrono-clock{display:none !important}
+.hero-lines{animation:kata-lines-drift 18s linear infinite;background-size:120px 120px}
+@keyframes kata-lines-drift{to{background-position:120px 60px}}
+.hero-atmosphere::after{content:"";position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,transparent 0 90px,#e3c07814 90px 91px,transparent 91px 180px);animation:kata-lines-flow 14s linear infinite;pointer-events:none}
+@keyframes kata-lines-flow{to{transform:translateX(180px)}}
