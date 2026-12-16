@@ -1161,3 +1161,4 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-desk{z-index:2 !important}
 .hero-robot{height:min(360px,32vw) !important}
 .robot-sprite{background-size:400% 400% !important;background-position:0% 0%}
+.robot-sprite{aspect-ratio:1/1 !important;height:auto !important}
