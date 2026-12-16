@@ -211,31 +211,31 @@ export function RobotMascot() {
   const lang = useLang();
   const spriteRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
-  const frameRef = useRef(47);
+  const frameRef = useRef(0);
   const setFrameDom = (f: number) => {
     frameRef.current = f;
     const el = spriteRef.current;
-    if (el) el.style.backgroundPosition = `${(f % 8) * 14.2857}% ${Math.floor(f / 8) * 12.5}%`;
+    if (el) el.style.backgroundPosition = `${(f % 4) * 33.3333}% ${Math.floor(f / 4) * 33.3333}%`;
   };
   const animateTo = (target: number) => {
     cancelAnimationFrame(rafRef.current);
     const from = frameRef.current;
-    const frames = target === 0 ? Array.from({length: 24}, (_, i) => 48 + i) : Array.from({length: 48}, (_, i) => i);
-    let idx = target === 0 ? Math.max(0, from - 48) : Math.min(from, 47);
+    const frames = target === 15 ? Array.from({length:16},(_,i)=>i) : Array.from({length:16},(_,i)=>15-i);
+    let idx = 0;
     let last = 0;
     const step = (now: number) => {
       if (now - last >= 42) { last = now; setFrameDom(frames[Math.min(idx, frames.length - 1)]); idx += 1; }
       if (idx < frames.length) rafRef.current = requestAnimationFrame(step);
-      else setFrameDom(target === 0 ? 0 : 47);
+      else setFrameDom(target);
     };
     rafRef.current = requestAnimationFrame(step);
   };
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
   return (
     <span className="hero-robot" data-depth="0.03">
-      <button type="button" className="robot-button" onMouseEnter={() => animateTo(0)} onMouseLeave={() => animateTo(47)} onFocus={() => animateTo(0)} onBlur={() => animateTo(47)}
+      <button type="button" className="robot-button" onMouseEnter={() => animateTo(15)} onMouseLeave={() => animateTo(0)} onFocus={() => animateTo(15)} onBlur={() => animateTo(0)}
         aria-label={lang === "en" ? "KATA Robo hover transformation" : "KATA Robo biến hình khi hover"}>
-        <span ref={spriteRef} className="robot-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "100% 62.5%" }} />
+        <span ref={spriteRef} className="robot-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
       </button>
       <span className="robot-ring" aria-hidden="true" /><span className="robot-desk" aria-hidden="true"><i className="desk-top" /><i className="desk-leg left" /><i className="desk-leg right" /><i className="laptop"><b /></i><i className="chair" /></span>
     </span>
