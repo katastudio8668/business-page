@@ -214,6 +214,32 @@ export function RobotMascot() {
   const frameRef = useRef(0);
   const greetingRef = useRef(false);
   const [greeting, setGreeting] = useState(false);
+  const [cord, setCord] = useState<"idle" | "grab" | "pull">("idle");
+  const [cordPath, setCordPath] = useState("");
+  useEffect(() => {
+    const onHover = (e: Event) => setCord((e as CustomEvent<boolean>).detail ? "grab" : "idle");
+    const onPull = () => { setCord("pull"); window.setTimeout(() => setCord("idle"), 650); };
+    window.addEventListener("kata-cord-hover", onHover);
+    window.addEventListener("kata-cord-pull", onPull);
+    return () => { window.removeEventListener("kata-cord-hover", onHover); window.removeEventListener("kata-cord-pull", onPull); };
+  }, []);
+  useEffect(() => {
+    let raf = 0;
+    const draw = () => {
+      const btn = document.querySelector(".theme-toggle-btn")?.getBoundingClientRect();
+      const desk = document.querySelector(".hero-robot")?.getBoundingClientRect();
+      if (btn && desk && desk.bottom > 0 && desk.top < innerHeight) {
+        const x1 = btn.left + btn.width / 2, y1 = btn.bottom;
+        const x2 = desk.left + desk.width * 0.72, y2 = desk.top + desk.height * 0.42;
+        const sag = cord === "idle" ? 70 : 12;
+        setCordPath(`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.max(y1, y2) + sag} ${x2} ${y2}`);
+      } else setCordPath("");
+    };
+    const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+    draw();
+    window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); };
+  }, [cord]);
   // Typing loop: 12 frames (4x3 sheet) cut from the desk video, ~6fps.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -233,7 +259,8 @@ export function RobotMascot() {
   }, []);
   const setGreet = (on: boolean) => { greetingRef.current = on; setGreeting(on); };
   return (
-    <span className={greeting ? "hero-robot is-greeting" : "hero-robot"} data-depth="0.03">
+    <span className={`hero-robot${greeting ? " is-greeting" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`} data-depth="0.03">
+      {cordPath ? <svg className="theme-cord" aria-hidden="true"><path d={cordPath} /><circle cx={cordPath.split(" ").at(-2)} cy={cordPath.split(" ").at(-1)} r="5" /></svg> : null}
       <span className="workspace-scene" aria-hidden="true" />
       <button type="button" className="robot-button" onMouseEnter={() => setGreet(true)} onMouseLeave={() => setGreet(false)} onFocus={() => setGreet(true)} onBlur={() => setGreet(false)}
         aria-label={lang === "en" ? "KATA Robo working at its desk, hover to say hello" : "KATA Robo đang làm việc, di chuột để chào"}>

@@ -1194,3 +1194,15 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .hero-robot.is-greeting .greeting-bubble{opacity:1;transform:translateY(0) scale(1)}
 @media(max-width:900px){.hero-robot{width:min(420px,72vw) !important;top:auto !important;bottom:6%}}
 @media(prefers-reduced-motion:reduce){.hero-robot.is-greeting .desk-sprite{animation:none}}
+
+/* Theme cord: string from theme button down to workspace, robot grabs/pulls */
+.theme-cord{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none;overflow:visible}
+.theme-cord path{fill:none;stroke:#e3c078;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 0;filter:drop-shadow(0 2px 6px #0009)}
+.theme-cord circle{fill:#f6e3bb;stroke:#9a741f;stroke-width:2}
+html[data-theme="light"] .theme-cord path{stroke:#9a741f}
+.theme-toggle-btn.is-spinning svg{animation:kata-theme-spin .98s cubic-bezier(.22,1,.36,1)}
+@keyframes kata-theme-spin{from{transform:rotate(0)}to{transform:rotate(720deg)}}
+.hero-robot.is-cord-grab .desk-sprite{transform:translateY(-16px) rotate(-6deg) scale(1.05)}
+.hero-robot.is-cord-pull .desk-sprite{animation:kata-cord-pull .65s cubic-bezier(.22,1.4,.36,1)}
+@keyframes kata-cord-pull{0%{transform:translateY(-16px) rotate(-6deg)}35%{transform:translateY(14px) rotate(4deg) scale(1.03)}70%{transform:translateY(-6px) rotate(-3deg)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.theme-toggle-btn.is-spinning svg,.hero-robot.is-cord-pull .desk-sprite{animation:none}}

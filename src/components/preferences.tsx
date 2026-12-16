@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export type Lang = "vi" | "en";
@@ -48,6 +48,7 @@ export function LangToggle() {
 
 export function ThemeToggle() {
   const lang = useLang();
+  const [spinning, setSpinning] = useState(false);
   const theme = useSyncExternalStore(
     callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
@@ -60,7 +61,9 @@ export function ThemeToggle() {
       try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
       window.dispatchEvent(new Event("kata-theme"));
     };
+    window.dispatchEvent(new CustomEvent("kata-cord-pull"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) { setSpinning(true); window.setTimeout(() => setSpinning(false), 980); }
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (reduced || !doc.startViewTransition) { apply(); return; }
     const rect = event.currentTarget.getBoundingClientRect();
@@ -85,7 +88,11 @@ export function ThemeToggle() {
     });
   };
   return (
-    <button type="button" className="pref-toggle" onClick={toggle}
+    <button type="button" className={spinning ? "pref-toggle theme-toggle-btn is-spinning" : "pref-toggle theme-toggle-btn"} onClick={toggle}
+      onMouseEnter={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: true }))}
+      onMouseLeave={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: false }))}
+      onFocus={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: true }))}
+      onBlur={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: false }))}
       aria-label={lang === "en" ? (theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối")}>
       {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
     </button>
