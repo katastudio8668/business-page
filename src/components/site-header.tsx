@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { LangToggle, T, ThemeToggle } from "@/components/preferences";
+import { LangToggle, T, ThemeToggle, useLang } from "@/components/preferences";
 
 const links = [
   { href: "#gioi-thieu", label: "Về chúng tôi", labelEn: "About" },
@@ -13,6 +13,7 @@ const links = [
 ];
 
 export function SiteHeader() {
+  const lang = useLang();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -27,11 +28,11 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <a className="brand" href="#top" aria-label="KATA Studio - về đầu trang">
+        <a className="brand" href="#top" aria-label={lang === "en" ? "KATA Studio - back to top" : "KATA Studio - về đầu trang"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="brand-logo" src="/images/logo-horizontal.svg" alt="KATA Studio" width={540} height={151} />
         </a>
-        <nav className="desktop-nav" aria-label="Điều hướng chính">
+        <nav className="desktop-nav" aria-label={lang === "en" ? "Main navigation" : "Điều hướng chính"}>
           {links.map(link => <a href={link.href} key={link.href}><T vi={link.label} en={link.labelEn} /></a>)}
         </nav>
         <a className="header-cta" href="#lien-he"><T vi="Liên hệ tư vấn" en="Book a consultation" /> <ArrowUpRight className="btn-icon" size={15} aria-hidden="true" /></a>
@@ -42,16 +43,16 @@ export function SiteHeader() {
             className="mobile-menu-button"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            aria-label={open ? "Đóng điều hướng" : "Mở điều hướng"}
+            aria-label={lang === "en" ? (open ? "Close navigation" : "Open navigation") : (open ? "Đóng điều hướng" : "Mở điều hướng")}
             onClick={() => setOpen(value => !value)}
           >
             Menu {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
-          <nav id="mobile-nav" aria-label="Điều hướng trên di động" hidden={!open}>
+          <nav id="mobile-nav" aria-label={lang === "en" ? "Mobile navigation" : "Điều hướng trên di động"} hidden={!open}>
             {links.map(link => (
               <a href={link.href} key={link.href} onClick={() => setOpen(false)}><T vi={link.label} en={link.labelEn} /></a>
             ))}
-            <a href="#lien-he" onClick={() => setOpen(false)}>Liên hệ <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a href="#lien-he" onClick={() => setOpen(false)}><T vi="Liên hệ" en="Contact" /> <ArrowUpRight size={15} aria-hidden="true" /></a>
           </nav>
         </div>
       </div>

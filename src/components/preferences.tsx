@@ -42,6 +42,7 @@ export function LangToggle() {
 }
 
 export function ThemeToggle() {
+  const lang = useLang();
   const theme = useSyncExternalStore(
     callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
@@ -80,7 +81,7 @@ export function ThemeToggle() {
   };
   return (
     <button type="button" className="pref-toggle" onClick={toggle}
-      aria-label={theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối"}>
+      aria-label={lang === "en" ? (theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối")}>
       {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
     </button>
   );

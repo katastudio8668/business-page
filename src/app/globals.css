@@ -1063,3 +1063,66 @@ main>section .section-heading{translate:0 0 !important}
 .hero-bg{animation:kata-smoke-wave 22s ease-in-out infinite alternate !important}
 @keyframes kata-smoke-wave{0%{transform:scale(1.06) translate(0,0) rotate(0deg);filter:hue-rotate(-14deg) saturate(1.08) brightness(1)}50%{transform:scale(1.12) translate(-2%,1.5%) rotate(.6deg);filter:hue-rotate(-8deg) saturate(1.18) brightness(1.08)}100%{transform:scale(1.08) translate(2%,-1%) rotate(-.5deg);filter:hue-rotate(-18deg) saturate(1.05) brightness(.96)}}
 .particle-sphere{display:none !important}
+
+/* --- Review fixes 16/12: light hero contrast, clean bento thumbnails, company badge --- */
+/* Light hero: smoke animation must not override the light filter; cream scrim behind copy */
+html[data-theme="light"] .hero-bg {
+  animation: kata-smoke-wave-light 22s ease-in-out infinite alternate !important;
+  opacity: .16 !important;
+}
+@keyframes kata-smoke-wave-light {
+  0% { transform: scale(1.06) translate(0,0); filter: invert(.92) hue-rotate(15deg) saturate(.5) brightness(1.14); }
+  50% { transform: scale(1.12) translate(-2%,1.5%); filter: invert(.9) hue-rotate(20deg) saturate(.6) brightness(1.1); }
+  100% { transform: scale(1.08) translate(2%,-1%); filter: invert(.93) hue-rotate(12deg) saturate(.45) brightness(1.16); }
+}
+html[data-theme="light"] .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(96deg, #f8f3e6f2 0%, #f8f3e6cc 42%, #f8f3e633 68%, transparent 86%);
+}
+html[data-theme="light"] .hero-inner { z-index: 3; }
+html[data-theme="light"] .hero h1 { color: #1d1505 !important; text-shadow: none; }
+html[data-theme="light"] .hero .eyebrow { color: #5c4710 !important; }
+html[data-theme="light"] .hero-foot p { color: #33270a !important; }
+html[data-theme="light"] .hero .gradient-text {
+  background-image: linear-gradient(104deg, #6e5212, #9a741f 48%, #7a5a10) !important;
+}
+html[data-theme="light"] .hero .button-primary { background: #7a5a10; color: #fff8e6; }
+html[data-theme="light"] .hero .button-quiet { background: #fffdf6cc; color: #33270a !important; border-color: #7a5f1c !important; }
+html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; border-bottom-color: #7a5f1c55; }
+html[data-theme="light"] .glow-one, html[data-theme="light"] .glow-two { opacity: .35; }
+
+/* Bento thumbnails: screenshot is the art — no grid/orbit/logo/bottom overlay on top */
+.project-art .art-grid, .project-art .art-orbit, .project-art .art-logo,
+.project-art .art-monogram, .project-art .art-label, .project-art .art-bottom { display: none !important; }
+.project-art::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, #00000038 0%, transparent 26%, transparent 72%, #0000004d 100%);
+}
+.art-number {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  padding: 4px 10px; border-radius: 99px;
+  background: #0a0c11b8; color: #f6e3bb; border: 1px solid #e3c07855;
+  font-size: 10px; font-weight: 800; letter-spacing: .14em;
+}
+.company-badge {
+  position: absolute; right: 14px; bottom: 14px; z-index: 2;
+  padding: 7px 14px; border-radius: 99px;
+  background: #0a0c11d9; color: #f6e3bb; border: 1px solid #e3c07888;
+  font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 10px 26px #0009;
+}
+html[data-theme="light"] .company-badge { background: #fffdf6e6; color: #5c4710; border-color: #9a741f88; }
+html[data-theme="light"] .art-number { background: #fffdf6d9; color: #5c4710; border-color: #9a741f66; }
+/* Company cards (05-08) complete the bento rows without gaps */
+.project-card:nth-child(5), .project-card:nth-child(6),
+.project-card:nth-child(7), .project-card:nth-child(8) { grid-column: span 3; }
+.project-card:nth-child(5) .project-art, .project-card:nth-child(6) .project-art,
+.project-card:nth-child(7) .project-art, .project-card:nth-child(8) .project-art { height: 210px !important; }
+@media (max-width: 900px) {
+  .project-card:nth-child(5), .project-card:nth-child(6),
+  .project-card:nth-child(7), .project-card:nth-child(8) { grid-column: span 1; }
+}
+@media (max-width: 620px) { .project-card { grid-column: span 1 !important; } }
+/* Explorer with 8 tabs wraps: sliding indicator no longer aligns, use active underline */
+.explorer-indicator { display: none; }
+.explorer-tab.is-active { box-shadow: inset 0 -3px 0 var(--accent); }

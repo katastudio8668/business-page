@@ -13,7 +13,7 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
   const project = projects[active];
   return (
     <div className="explorer">
-      <div className="explorer-tabs" role="tablist" aria-label="Khám phá sản phẩm" style={{ "--active": active } as React.CSSProperties}>
+      <div className="explorer-tabs" role="tablist" aria-label={lang === "en" ? "Explore products" : "Khám phá sản phẩm"} style={{ "--active": active } as React.CSSProperties}>
         <span className="explorer-indicator" aria-hidden="true" />
         {projects.map((item, index) => (
           <button
@@ -29,16 +29,16 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
         ))}
       </div>
       <div className="explorer-panel" role="tabpanel" key={project.number}>
-        <p className="explorer-eyebrow">{project.eyebrow}{project.status ? ` · ${project.status.toUpperCase()}` : ""}</p>
+        <p className="explorer-eyebrow">{lang === "en" ? project.eyebrowEn : project.eyebrow}{project.status ? ` · ${(lang === "en" ? (project.statusEn ?? project.status) : project.status).toUpperCase()}` : ""}</p>
         <h3>{project.name}</h3>
         <p className="explorer-desc">{lang === "en" ? project.descriptionEn : project.description}</p>
         <ul className="explorer-features">
-          {project.features.map(feature => (
+          {(lang === "en" ? project.featuresEn : project.features).map(feature => (
             <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>
           ))}
         </ul>
         <div className="explorer-foot">
-          <div className="cap-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <div className="cap-tags">{project.stack.map((tag, i) => <span key={tag}>{lang === "en" ? (project.stackEn?.[i] ?? tag) : tag}</span>)}</div>
           {project.href ? (
             <a className="button button-primary" href={project.href} target="_blank" rel="noopener noreferrer">
               {lang === "en" ? "Open product" : "Mở sản phẩm"} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
@@ -52,10 +52,10 @@ export function ProductExplorer({ projects }: { projects: readonly Project[] }) 
 
 /* ---------- Project estimator + brief builder ---------- */
 const projectTypes = [
-  { id: "saas", label: "Web app / SaaS", labelEn: "Web app / SaaS", weeks: 6, stack: "Next.js · NestJS · PostgreSQL" },
-  { id: "digitize", label: "Số hóa quy trình", labelEn: "Digitize operations", weeks: 5, stack: "Dashboard · RBAC · Báo cáo" },
-  { id: "ai", label: "Sản phẩm AI", labelEn: "AI product", weeks: 6, stack: "AI workflow · MCP · Human review" },
-  { id: "upgrade", label: "Nâng cấp hệ thống", labelEn: "Upgrade existing system", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng" },
+  { id: "saas", label: "Web app / SaaS", labelEn: "Web app / SaaS", weeks: 6, stack: "Next.js · NestJS · PostgreSQL", stackEn: "Next.js · NestJS · PostgreSQL" },
+  { id: "digitize", label: "Số hóa quy trình", labelEn: "Digitize operations", weeks: 5, stack: "Dashboard · RBAC · Báo cáo", stackEn: "Dashboard · RBAC · Reports" },
+  { id: "ai", label: "Sản phẩm AI", labelEn: "AI product", weeks: 6, stack: "AI workflow · MCP · Human review", stackEn: "AI workflow · MCP · Human review" },
+  { id: "upgrade", label: "Nâng cấp hệ thống", labelEn: "Upgrade existing system", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng", stackEn: "Architecture review · Performance tuning" },
 ] as const;
 const featureOptions = [
   { id: "auth", label: "Đăng nhập & phân quyền", labelEn: "Auth & roles", weeks: 1 },
@@ -89,13 +89,19 @@ export function Estimator() {
   const high = Math.max(low + 1, Math.round(rawWeeks * 1.2));
   const complexity = Math.min(100, Math.round((chosen.length / featureOptions.length) * 70 + scale.factor * 20));
 
-  const brief = useMemo(() => [
+  const brief = useMemo(() => lang === "en" ? [
+    `Project type: ${type.labelEn}`,
+    `Scale: ${scale.labelEn}`,
+    `Features: ${chosen.map(item => item.labelEn).join(", ") || "None selected"}`,
+    `Rough estimate: ${low}–${high} weeks`,
+    `Suggested stack: ${type.stackEn}`,
+  ].join("\n") : [
     `Loại dự án: ${type.label}`,
     `Quy mô: ${scale.label}`,
     `Tính năng: ${chosen.map(item => item.label).join(", ") || "Chưa chọn"}`,
     `Ước lượng sơ bộ: ${low}–${high} tuần`,
     `Stack đề xuất: ${type.stack}`,
-  ].join("\n"), [type, scale, chosen, low, high]);
+  ].join("\n"), [lang, type, scale, chosen, low, high]);
 
   const toggle = (id: string) => setSelected(prev => {
     const next = new Set(prev);
@@ -146,11 +152,11 @@ export function Estimator() {
           <div className="complexity-head"><span>{L("Độ phức tạp", "Complexity")}</span><span>{complexity}/100</span></div>
           <div className="complexity-bar"><span style={{ width: `${complexity}%` }} /></div>
         </div>
-        <p className="estimator-stack">{L("Stack đề xuất", "Suggested stack")}: <strong>{type.stack}</strong></p>
+        <p className="estimator-stack">{L("Stack đề xuất", "Suggested stack")}: <strong>{lang === "en" ? type.stackEn : type.stack}</strong></p>
         <pre className="estimator-brief">{brief}</pre>
         <div className="estimator-actions">
           <a className="button button-primary"
-            href={`mailto:${site.email}?subject=${encodeURIComponent("Brief dự án — " + type.label)}&body=${encodeURIComponent(brief + "\n\nMô tả thêm về bài toán của chúng tôi:\n")}`}>
+            href={`mailto:${site.email}?subject=${encodeURIComponent(L("Brief dự án — ", "Project brief — ") + L(type.label, type.labelEn))}&body=${encodeURIComponent(brief + L("\n\nMô tả thêm về bài toán của chúng tôi:\n", "\n\nMore about our problem:\n"))}`}>
             {L("Gửi brief này", "Send this brief")} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
           </a>
           <button className="button button-quiet" type="button"
@@ -182,7 +188,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
           value={query}
           onChange={event => setQuery(event.target.value)}
           placeholder={lang === "en" ? "Search: cost, AI, handover…" : "Tìm câu hỏi: chi phí, AI, bàn giao…"}
-          aria-label="Tìm trong câu hỏi thường gặp"
+          aria-label={lang === "en" ? "Search frequently asked questions" : "Tìm trong câu hỏi thường gặp"}
         />
         <span aria-live="polite">{visible.length}/{faqs.length}</span>
       </label>
@@ -194,7 +200,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
           </details>
         ))}
         {visible.length === 0 ? (
-          <p className="faq-empty">Chưa có câu trả lời cho “{query}”. Gửi câu hỏi qua <a href={`mailto:${site.email}`}>{site.email}</a> nhé.</p>
+          <p className="faq-empty">{lang === "en" ? <>No answer for “{query}” yet. Send your question to <a href={`mailto:${site.email}`}>{site.email}</a>.</> : <>Chưa có câu trả lời cho “{query}”. Gửi câu hỏi qua <a href={`mailto:${site.email}`}>{site.email}</a> nhé.</>}</p>
         ) : null}
       </div>
     </div>

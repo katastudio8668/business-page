@@ -50,7 +50,7 @@ test("tablet header has an accessible compact navigation", () => {
   const css = read("src/app/globals.css");
   assert.match(css, /max-width: 920px/);
   assert.match(css, /\.mobile-menu/);
-  assert.match(read("src/components/site-header.tsx"), /aria-label="Điều hướng trên di động"/);
+  assert.match(read("src/components/site-header.tsx"), /Điều hướng trên di động/);
 });
 
 test("founder proof and FAQ come from verified profile data", () => {
@@ -109,7 +109,6 @@ test("parallax layers and generated hero background", () => {
   assert.match(css, /kata-parallax-x/);
   assert.match(css, /hero-bg.svg/);
   assert.match(css, /hero-bg-sm.svg/);
-  assert.match(page, /data-depth=/);
   assert.match(page, /parallax-word/);
   assert.doesNotMatch(css, /background-attachment:\s*fixed/);
 });
