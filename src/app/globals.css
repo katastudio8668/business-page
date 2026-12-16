@@ -991,3 +991,8 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .chip-ai { right: 3%; top: 42%; }
 .chip-mcp { right: 24%; top: 74%; }
 @media (max-width:760px){.chip-saas{right:38%;top:12%}.chip-ai{right:2%;top:38%}.chip-mcp{right:30%;top:70%}}
+.chip-saas { right: 34%; top: 20%; }
+.chip-ai { right: 8%; top: 46%; }
+.chip-mcp { right: 28%; top: 68%; }
+.hero-robot .robot-sprite { animation: kata-cape-breathe 4.6s ease-in-out infinite; transform-origin: 50% 78%; }
+@keyframes kata-cape-breathe { 0%,100% { transform: translateY(0) scale(1) rotate(0deg); } 50% { transform: translateY(-6px) scale(1.012,1.018) rotate(.35deg); } }
