@@ -43,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi" data-theme="dark" data-lang="vi" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
       <head>
+        <link rel="preload" as="image" href="/images/hero-bg.svg" fetchPriority="high" />
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('kata-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('kata-lang');if(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}" }} />
       </head>
       <body>
