@@ -237,7 +237,7 @@ export function RobotMascot() {
         aria-label={lang === "en" ? "KATA Robo hover transformation" : "KATA Robo biến hình khi hover"}>
         <span ref={spriteRef} className="robot-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "100% 62.5%" }} />
       </button>
-      <span className="robot-ring" aria-hidden="true" />
+      <span className="robot-ring" aria-hidden="true" /><span className="robot-desk" aria-hidden="true"><i className="desk-top" /><i className="desk-leg left" /><i className="desk-leg right" /><i className="laptop"><b /></i><i className="chair" /></span>
     </span>
   );
 }
