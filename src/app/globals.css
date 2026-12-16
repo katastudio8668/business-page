@@ -1162,3 +1162,5 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .hero-robot{height:min(360px,32vw) !important}
 .robot-sprite{background-size:400% 400% !important;background-position:0% 0%}
 .robot-sprite{aspect-ratio:1/1 !important;height:auto !important}
+.hero-robot{opacity:1 !important;visibility:visible !important;display:block !important}
+.robot-sprite{opacity:1 !important}
