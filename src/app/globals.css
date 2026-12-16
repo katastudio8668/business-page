@@ -1056,3 +1056,5 @@ main>section .section-heading{translate:0 0 !important}
 .depth-chip{display:none !important}
 .hero-lines{animation:none !important}
 .hero-atmosphere::after{display:none !important}
+.depth-chip::before,.depth-chip::after{display:none !important}
+.parallax-orb{display:none !important}
