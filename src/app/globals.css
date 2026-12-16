@@ -1154,3 +1154,4 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-sprite{background-image:url("/images/chibi-robo-sprite.svg") !important;background-size:400% 400% !important}
 .hero-orbit,.parallax-orb,.depth-chip,.robot-ring{display:none !important}
 .hero-robot::before,.hero-robot::after{display:none !important}
+.hero-atmosphere{display:none !important}
