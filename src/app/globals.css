@@ -1034,3 +1034,8 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .chip-label { color:#fff !important; text-shadow:0 1px 8px #000c; }
 .chrono-clock { background:radial-gradient(circle at 38% 32%,#fff9,#f0abfc 24%,#d946ef 52%,#7c3aed 76%,#0891b2); box-shadow:0 0 42px #d946ef88,0 0 90px #0891b255; border:none; animation:kata-plasma 7s ease-in-out infinite; }
 @keyframes kata-plasma { 0%,100%{border-radius:48% 52% 55% 45%/52% 46% 54% 48%;transform:rotate(-3deg) scale(1)} 50%{border-radius:56% 44% 46% 54%/44% 56% 48% 52%;transform:rotate(4deg) scale(1.06)} }
+.art-mcp{background-image:url("https://thanhtai-tran.vercel.app/assets/xeleb-DSfHq-It.webp") !important}
+.chip-saas{right:36% !important;top:14% !important}.chip-ai{right:4% !important;top:52% !important}.chip-mcp{right:30% !important;top:76% !important}
+.particle-sphere{opacity:.75 !important}
+html[data-theme="light"] .particle-sphere i{background:#0369a1;box-shadow:0 0 10px #0284c7}
+.robot-ring{opacity:.9}
