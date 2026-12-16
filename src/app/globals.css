@@ -1039,3 +1039,5 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .particle-sphere{opacity:.75 !important}
 html[data-theme="light"] .particle-sphere i{background:#0369a1;box-shadow:0 0 10px #0284c7}
 .robot-ring{opacity:.9}
+.section-heading{translate:0 0 !important}
+main>section .section-heading{translate:0 0 !important}
