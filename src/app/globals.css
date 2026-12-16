@@ -1017,3 +1017,7 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .art-tinhvan{background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fthiendaochilo.vercel.app%2F?w=1200");background-size:cover;background-position:top center}
 .robot-ring { border:2px solid #e3c07888 !important; background:radial-gradient(circle,transparent 58%,#e3c07818 72%,transparent 74%),repeating-conic-gradient(from 0deg,#e3c078aa 0deg 1.2deg,transparent 1.2deg 30deg); -webkit-mask:radial-gradient(circle,transparent 62%,#000 63%); mask:radial-gradient(circle,transparent 62%,#000 63%); animation:kata-clock-face 90s linear infinite; }
 @keyframes kata-clock-face { to { rotate:360deg; } }
+.hero-robot::before,.hero-robot::after { content:""; position:absolute; left:50%; bottom:4%; translate:-50% 0; border:1.5px solid #e3c07866; border-radius:50%; pointer-events:none; z-index:0; }
+.hero-robot::before { width:72%; height:17%; animation:kata-ring-pulse 4.6s ease-in-out infinite; }
+.hero-robot::after { width:88%; height:21%; border-color:#e3c0783d; animation:kata-ring-pulse 4.6s ease-in-out -2.3s infinite; }
+@keyframes kata-ring-pulse { 50% { scale:1.05; opacity:.55; } }
