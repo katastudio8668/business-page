@@ -1045,3 +1045,4 @@ main>section .section-heading{translate:0 0 !important}
 .project-card{transition:transform .45s cubic-bezier(.22,1,.36,1),filter .45s,box-shadow .45s,border-color .45s;border-radius:18px;overflow:hidden}
 .project-card:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 28px 70px #000a,0 0 0 1px #e3c07866,0 18px 50px #e3c0782e;z-index:2}
 .project-art{border-radius:0}
+.founder-section{display:none !important}
