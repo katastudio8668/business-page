@@ -1232,3 +1232,65 @@ html[data-theme="light"] .hero::after{background:linear-gradient(96deg,#f8f3e6f5
 .hero-robot .desk-sprite{background-image:url("/images/chibi-turn-sprite.svg") !important;background-size:400% 400% !important;aspect-ratio:1/1 !important}
 .hero-robot.is-greeting .desk-sprite{transform:none;animation:none !important}
 @media(max-width:900px){.hero-robot{width:min(260px,46vw) !important;right:2% !important;bottom:6% !important}}
+
+/* 3D workspace simulation: layered depth + mouse perspective */
+.hero{--mx:0;--my:0;perspective:1200px}
+.hero-bg{transform:translate3d(calc(var(--mx)*-10px),calc(var(--my)*-6px),0) scale(1.04);transition:transform .35s ease-out}
+.ws3d{position:absolute;inset:0;z-index:2;pointer-events:none;transform-style:preserve-3d}
+.ws3d-screen{position:absolute;border-radius:6px;overflow:hidden;background:#0a1626cc;box-shadow:0 0 42px #4da3ff55,inset 0 0 0 1px #7cc4ff66;transform:perspective(900px) rotateY(calc(-8deg + var(--mx)*3deg)) rotateX(calc(var(--my)*-2deg)) translate3d(calc(var(--mx)*-18px),calc(var(--my)*-10px),40px);transition:transform .35s ease-out}
+.ws3d-screen-a{left:53.4%;top:26%;width:12.4%;height:17.5%;padding:8px;opacity:.55;mix-blend-mode:screen}
+.ws3d-screen-a i{display:block;height:5px;margin:7px 0;border-radius:3px;background:linear-gradient(90deg,#7cc4ff,#e3c078);animation:kata-code 2.8s ease-in-out infinite alternate}
+.ws3d-screen-a i:nth-child(2n){width:62%;animation-delay:-.9s}.ws3d-screen-a i:nth-child(3n){width:82%;animation-delay:-1.7s}
+@keyframes kata-code{from{opacity:.35;transform:translateX(0)}to{opacity:1;transform:translateX(8px)}}
+.ws3d-screen-b{left:66.4%;top:26%;width:12.2%;height:17.5%;display:flex;align-items:flex-end;gap:8%;padding:10px;opacity:.5;mix-blend-mode:screen}
+.ws3d-screen-b b{flex:1;background:linear-gradient(#ffe9b0,#e3c078);border-radius:4px 4px 0 0;animation:kata-chart 2.2s ease-in-out infinite alternate}
+.ws3d-screen-b b:nth-child(1){height:42%}.ws3d-screen-b b:nth-child(2){height:78%;animation-delay:-.7s}.ws3d-screen-b b:nth-child(3){height:58%;animation-delay:-1.4s}
+@keyframes kata-chart{from{transform:scaleY(.72)}to{transform:scaleY(1)}}
+.ws3d-glow{position:absolute;right:4%;top:16%;width:44%;height:48%;background:radial-gradient(ellipse,#7cc4ff33,transparent 68%);filter:blur(18px);transform:translate3d(calc(var(--mx)*-14px),calc(var(--my)*-8px),20px)}
+.ws3d-floor{position:absolute;right:0;bottom:0;width:58%;height:24%;background:linear-gradient(0deg,#00000088,transparent),repeating-linear-gradient(100deg,transparent 0 72px,#e3c07818 72px 73px);transform:perspective(700px) rotateX(58deg);transform-origin:bottom}
+.ws3d-desk-edge{position:absolute;right:5%;bottom:31%;width:42%;height:10px;border-radius:50%;background:#00000066;filter:blur(8px);transform:translate3d(calc(var(--mx)*-24px),0,60px)}
+.hero-robot{transform:perspective(1000px) rotateY(calc(var(--mx)*4deg)) rotateX(calc(var(--my)*-2deg)) translate3d(calc(var(--mx)*-30px),calc(var(--my)*-14px),80px) !important;transition:transform .35s ease-out;filter:drop-shadow(-18px 28px 24px #00000099)}
+.hero-inner{transform:translate3d(calc(var(--mx)*8px),calc(var(--my)*5px),0);transition:transform .35s ease-out}
+@media(max-width:900px){.ws3d{display:none}}
+@media(prefers-reduced-motion:reduce){.ws3d-screen-a i,.ws3d-screen-b b{animation:none}.hero-bg,.hero-robot,.hero-inner{transform:none !important}}
+
+/* === Layered workspace hero: empty room + computer desk sprite + robot/chair sprite === */
+.hero-bg{background-image:url("/images/room-empty.svg") !important;background-position:center !important;transform:translate3d(calc(var(--mx,0)*-6px),calc(var(--my,0)*-4px),0) scale(1.03)}
+.hero::before{background:linear-gradient(90deg,#070605d9 0%,#070605b8 30%,#07060540 52%,transparent 68%),linear-gradient(0deg,#07060555,transparent 34%)}
+html[data-theme="light"] .hero::after{background:linear-gradient(96deg,#f8f3e6f2 0%,#f8f3e6c9 34%,#f8f3e64d 54%,transparent 70%) !important;z-index:1}
+.ws3d{display:none !important}
+.computer-desk{position:absolute;z-index:2;left:43.5%;bottom:5.5%;width:min(820px,52vw);aspect-ratio:1600/763;background:url("/images/computer-desk-sprite.svg") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 24px 28px #00000088);transform:translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-6px),0);transition:transform .35s ease-out}
+.desk-screen{position:absolute;overflow:hidden;border-radius:3px;mix-blend-mode:screen;opacity:.5;pointer-events:none}
+.desk-screen-code{left:15.8%;top:1.5%;width:29.5%;height:36%;padding:4.5% 3%}
+.desk-screen-code i{display:block;height:3px;margin:0 0 7%;border-radius:2px;background:linear-gradient(90deg,#7cc4ff,#e3c078);animation:kata-code 2.6s ease-in-out infinite alternate}
+.desk-screen-code i:nth-child(2n){width:58%}.desk-screen-code i:nth-child(3n){width:80%;animation-delay:-1.2s}
+.desk-screen-chart{left:47.8%;top:1.5%;width:25%;height:34%;display:flex;align-items:flex-end;gap:9%;padding:6% 4% 3%}
+.desk-screen-chart b{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#ffe9b0,#c9964a);animation:kata-chart 2.2s ease-in-out infinite alternate;transform-origin:bottom}
+.desk-screen-chart b:nth-child(1){height:38%}.desk-screen-chart b:nth-child(2){height:72%;animation-delay:-.6s}.desk-screen-chart b:nth-child(3){height:54%;animation-delay:-1.1s}.desk-screen-chart b:nth-child(4){height:86%;animation-delay:-1.6s}
+.desk-screen-glow{position:absolute;left:14%;top:0;width:62%;height:44%;background:radial-gradient(ellipse,#7cc4ff2e,transparent 68%);filter:blur(16px)}
+.hero-robot{width:min(400px,25.5vw) !important;right:15.5% !important;bottom:2.5% !important;z-index:4 !important;transform:translate3d(calc(var(--mx,0)*-20px),calc(var(--my,0)*-9px),0) !important}
+.hero-robot .desk-sprite{background-image:url("/images/robot-chair-sprite.svg") !important;background-size:400% 400% !important;aspect-ratio:1/1 !important;image-rendering:auto}
+.greeting-bubble{top:2%;right:-2%;z-index:6}
+/* elegant braided cord, below robot/bubble layer */
+.theme-cord{z-index:2}
+.theme-cord path{fill:none;stroke-linecap:round}
+.theme-cord .cord-shadow{stroke:#00000066;stroke-width:3.2;transform:translate(1.5px,2.5px);filter:blur(1.2px)}
+.theme-cord .cord-core{stroke:#a87f2e;stroke-width:1.7}
+.theme-cord .cord-braid-a{stroke:#f0cd82;stroke-width:1.15;stroke-dasharray:4.5 3.5}
+.theme-cord .cord-braid-b{stroke:#8a6414;stroke-width:1.15;stroke-dasharray:4.5 3.5;stroke-dashoffset:4}
+.theme-cord.is-grab .cord-core,.theme-cord.is-pull .cord-core{stroke:#c9964a}
+.cord-handle rect{fill:#17130c;stroke:#e3c078;stroke-width:1.2}
+.cord-handle circle{fill:#f0cd82;stroke:#8a6414;stroke-width:1}
+html[data-theme="light"] .theme-cord .cord-core{stroke:#8a6414}
+/* theme button: dark/gold workspace style, clean cord attach */
+.theme-toggle-btn{position:relative;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;color:#f0cd82;background:radial-gradient(circle at 32% 28%,#3a2f1c,#14110b 68%);border:1px solid #e3c07888;box-shadow:inset 0 1px 0 #ffe9b055,0 8px 20px #00000066;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
+.theme-toggle-btn::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;translate:-50% 0;border-radius:50%;background:#17130c;border:1.5px solid #e3c078}
+.theme-toggle-btn:hover{border-color:#f0cd82;box-shadow:inset 0 1px 0 #ffe9b077,0 0 0 3px #e3c0782e,0 10px 24px #00000077;transform:translateY(-1px)}
+html[data-theme="light"] .theme-toggle-btn{color:#8a6414;background:radial-gradient(circle at 32% 28%,#fff8ea,#e8d9b8 72%);border-color:#b98c34}
+.theme-toggle-btn.is-spinning{animation:kata-theme-spin 1.05s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 2px #e3c078,0 0 22px #e3c07888}
+@media(max-width:900px){.computer-desk{left:26%;bottom:7%;width:78vw}.hero-robot{width:min(260px,44vw) !important;right:8% !important;bottom:3% !important}.desk-screen{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.desk-screen-code i,.desk-screen-chart b{animation:none}.computer-desk,.hero-robot{transform:none !important}}
+
+.hero-robot:not(.is-greeting):not(.is-cord-grab):not(.is-cord-pull) .desk-sprite{animation:kata-typing-bob 1.15s ease-in-out infinite !important}
+@keyframes kata-typing-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-.6deg)}}
+@media(prefers-reduced-motion:reduce){.hero-robot .desk-sprite{animation:none !important}}

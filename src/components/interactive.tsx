@@ -231,8 +231,8 @@ export function RobotMascot() {
       const desk = document.querySelector(".hero-robot .robot-button")?.getBoundingClientRect();
       if (btn && desk && desk.bottom > 0 && desk.top < innerHeight) {
         const x1 = btn.left + btn.width / 2, y1 = btn.bottom - 2;
-        const x2 = desk.left + desk.width * 0.8, y2 = desk.top + desk.height * (cord === "pull" ? 0.52 : 0.36);
-        const sag = cord === "idle" ? 46 : 6;
+        const x2 = desk.left + desk.width * 0.72, y2 = desk.top + desk.height * (cord === "pull" ? 0.46 : 0.34);
+        const sag = cord === "idle" ? 34 : 4;
         setCordPath(`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.max(y1, y2) + sag} ${x2} ${y2}`);
       } else setCordPath("");
     };
@@ -263,14 +263,31 @@ export function RobotMascot() {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
   const setGreet = (on: boolean) => { greetingRef.current = on; setGreeting(on); };
-  return (
+  useEffect(() => {
+    const hero = document.querySelector<HTMLElement>(".hero");
+    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const move = (e: MouseEvent) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - .5) * 2));
+      hero.style.setProperty("--my", String(((e.clientY - r.top) / r.height - .5) * 2));
+    }); };
+    hero.addEventListener("mousemove", move, { passive: true });
+    return () => { cancelAnimationFrame(raf); hero.removeEventListener("mousemove", move); };
+  }, []);
+  return (<>
+    <span className="computer-desk" aria-hidden="true">
+      <span className="desk-screen desk-screen-code"><i /><i /><i /><i /><i /><i /></span>
+      <span className="desk-screen desk-screen-chart"><b /><b /><b /><b /></span>
+      <span className="desk-screen-glow" />
+    </span>
     <span className={`hero-robot${greeting ? " is-greeting" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`} data-depth="0.03">
-      {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="theme-cord-halo" d={cordPath} /><path d={cordPath} /><circle cx={cordPath.split(" ").at(-2)} cy={cordPath.split(" ").at(-1)} r="6" /></svg>, document.body) : null}
+      {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="cord-shadow" d={cordPath} /><path className="cord-core" d={cordPath} /><path className="cord-braid-a" d={cordPath} /><path className="cord-braid-b" d={cordPath} /><g className="cord-handle" transform={`translate(${cordPath.split(" ").at(-2)} ${cordPath.split(" ").at(-1)}) rotate(24)`}><rect x="-3.5" y="-2" width="7" height="18" rx="3.5" /><circle cx="0" cy="0" r="3.2" /></g></svg>, document.body) : null}
       <button type="button" className="robot-button" onMouseEnter={() => setGreet(true)} onMouseLeave={() => setGreet(false)} onFocus={() => setGreet(true)} onBlur={() => setGreet(false)}
         aria-label={lang === "en" ? "KATA Robo working at its desk, hover to say hello" : "KATA Robo đang làm việc, di chuột để chào"}>
         <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
         <span className="greeting-bubble" aria-hidden="true">{lang === "en" ? "Hi there!" : "Xin chào!"}</span>
       </button>
-    </span>
+    </span></>
   );
 }
