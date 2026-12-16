@@ -1164,3 +1164,5 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-sprite{aspect-ratio:1/1 !important;height:auto !important}
 .hero-robot{opacity:1 !important;visibility:visible !important;display:block !important}
 .robot-sprite{opacity:1 !important}
+.hero-atmosphere{display:block !important}
+.hero-lines,.glow-one,.glow-two{display:none !important}
