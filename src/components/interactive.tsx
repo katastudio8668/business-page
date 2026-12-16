@@ -212,6 +212,7 @@ export function RobotMascot() {
   const spriteRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
   const frameRef = useRef(0);
+  const [isEgg, setIsEgg] = useState(false);
   const setFrameDom = (f: number) => {
     frameRef.current = f;
     const el = spriteRef.current;
@@ -232,8 +233,8 @@ export function RobotMascot() {
   };
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
   return (
-    <span className="hero-robot" data-depth="0.03">
-      <button type="button" className="robot-button" onMouseEnter={() => animateTo(15)} onMouseLeave={() => animateTo(0)} onFocus={() => animateTo(15)} onBlur={() => animateTo(0)}
+    <span className={isEgg ? "hero-robot is-egg" : "hero-robot"} data-depth="0.03">
+      <button type="button" className="robot-button" onMouseEnter={() => { setIsEgg(true); animateTo(15); }} onMouseLeave={() => { setIsEgg(false); animateTo(0); }} onFocus={() => { setIsEgg(true); animateTo(15); }} onBlur={() => { setIsEgg(false); animateTo(0); }}
         aria-label={lang === "en" ? "KATA Robo hover transformation" : "KATA Robo biến hình khi hover"}>
         <span ref={spriteRef} className="robot-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
       </button>

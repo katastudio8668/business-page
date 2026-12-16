@@ -1166,3 +1166,9 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-sprite{opacity:1 !important}
 .hero-atmosphere{display:block !important}
 .hero-lines,.glow-one,.glow-two{display:none !important}
+/* Chibi alpha sprite: no black box, desk sits lower and fades out in egg state */
+.robot-sprite{border-radius:0 !important;filter:drop-shadow(0 18px 28px #00000066)}
+.robot-desk{width:64% !important;height:27% !important;bottom:0 !important;transition:opacity .35s ease,translate .35s ease}
+.laptop{width:25% !important}
+.chair{display:none !important}
+.hero-robot.is-egg .robot-desk{opacity:0;translate:-50% 10px}
