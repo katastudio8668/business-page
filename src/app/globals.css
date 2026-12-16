@@ -1159,3 +1159,5 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-button{width:100% !important;height:100% !important}
 .robot-sprite{display:block;width:100% !important;height:100% !important;background-repeat:no-repeat !important;border-radius:24px}
 .robot-desk{z-index:2 !important}
+.hero-robot{height:min(360px,32vw) !important}
+.robot-sprite{background-size:400% 400% !important;background-position:0% 0%}
