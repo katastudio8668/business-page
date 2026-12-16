@@ -1011,3 +1011,6 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .art-landing{background:radial-gradient(circle at 50% 40%,#6b4a1f,#211407 72%)}
 .art-studio{background:radial-gradient(circle at 50% 40%,#5c4710,#171106 72%)}
 .project-card{position:relative}
+.depth-chip::before,.depth-chip::after { animation:none !important; }
+.depth-chip::before { inset:38% -34%; transform:rotate(-18deg); border-color:#e3c07888; }
+.depth-chip::after { inset:44% -28%; transform:rotate(-18deg); border-color:#e3c07844; }
