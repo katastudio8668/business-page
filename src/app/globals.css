@@ -1180,3 +1180,17 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .robot-desk{display:none !important}
 .art-mcp{background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F%3Fv%3D2?w=1200") !important;background-size:cover !important;background-position:top center !important}
 .robot-sprite{background-size:398% 398% !important}
+
+/* Hero workspace scene: desk corner background + chibi typing, hover turns to greet */
+.hero-robot{width:min(560px,46vw) !important;height:auto !important;aspect-ratio:4/3 !important;top:16% !important;right:4% !important}
+.workspace-scene{position:absolute;inset:0;border-radius:28px;background:url("/images/workspace-scene.svg") center/cover no-repeat;box-shadow:0 30px 70px #00000088,inset 0 0 0 1px #e3c07844}
+.workspace-scene::after{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(180deg,transparent 55%,#00000055)}
+.hero-robot .robot-button{position:absolute !important;left:50%;bottom:-6%;width:64% !important;height:auto !important;translate:-50% 0;z-index:2;overflow:visible}
+.hero-robot .desk-sprite{background-image:url("/images/chibi-desk-sprite.svg") !important;background-size:400% 300% !important;background-repeat:no-repeat !important;aspect-ratio:1/1 !important;width:100% !important;height:auto !important;border-radius:0 !important;filter:drop-shadow(0 16px 24px #00000077);transform-origin:50% 88%;transition:transform .55s cubic-bezier(.22,1.4,.36,1)}
+.hero-robot.is-greeting .desk-sprite{transform:perspective(700px) rotateY(16deg) rotate(-4deg) scale(1.09) translateY(-8px);animation:kata-wave-rock .7s ease-in-out infinite alternate}
+@keyframes kata-wave-rock{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.greeting-bubble{position:absolute;top:-4%;right:-6%;z-index:3;padding:8px 16px;border-radius:999px;background:#fff8ea;color:#5b430c;font-weight:700;font-size:15px;box-shadow:0 10px 24px #00000055;opacity:0;transform:translateY(8px) scale(.85);transition:opacity .3s ease,transform .35s cubic-bezier(.22,1.4,.36,1);pointer-events:none;white-space:nowrap}
+.greeting-bubble::after{content:"";position:absolute;left:22px;bottom:-6px;width:12px;height:12px;background:#fff8ea;transform:rotate(45deg)}
+.hero-robot.is-greeting .greeting-bubble{opacity:1;transform:translateY(0) scale(1)}
+@media(max-width:900px){.hero-robot{width:min(420px,72vw) !important;top:auto !important;bottom:6%}}
+@media(prefers-reduced-motion:reduce){.hero-robot.is-greeting .desk-sprite{animation:none}}

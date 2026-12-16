@@ -212,33 +212,34 @@ export function RobotMascot() {
   const spriteRef = useRef<HTMLSpanElement>(null);
   const rafRef = useRef(0);
   const frameRef = useRef(0);
-  const [isEgg, setIsEgg] = useState(false);
-  const setFrameDom = (f: number) => {
-    frameRef.current = f;
-    const el = spriteRef.current;
-    if (el) el.style.backgroundPosition = `${(f % 4) * 33.3333}% ${Math.floor(f / 4) * 33.3333}%`;
-  };
-  const animateTo = (target: number) => {
-    cancelAnimationFrame(rafRef.current);
-    const from = frameRef.current;
-    const frames = target === 15 ? Array.from({length:16},(_,i)=>i) : Array.from({length:16},(_,i)=>15-i);
-    let idx = 0;
+  const greetingRef = useRef(false);
+  const [greeting, setGreeting] = useState(false);
+  // Typing loop: 12 frames (4x3 sheet) cut from the desk video, ~6fps.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let last = 0;
     const step = (now: number) => {
-      if (now - last >= 42) { last = now; setFrameDom(frames[Math.min(idx, frames.length - 1)]); idx += 1; }
-      if (idx < frames.length) rafRef.current = requestAnimationFrame(step);
-      else setFrameDom(target);
+      if (!greetingRef.current && now - last >= 165) {
+        last = now;
+        frameRef.current = (frameRef.current + 1) % 12;
+        const f = frameRef.current;
+        const el = spriteRef.current;
+        if (el) el.style.backgroundPosition = `${(f % 4) * 33.3333}% ${Math.floor(f / 4) * 50}%`;
+      }
+      rafRef.current = requestAnimationFrame(step);
     };
     rafRef.current = requestAnimationFrame(step);
-  };
-  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+    return () => cancelAnimationFrame(rafRef.current);
+  }, []);
+  const setGreet = (on: boolean) => { greetingRef.current = on; setGreeting(on); };
   return (
-    <span className={isEgg ? "hero-robot is-egg" : "hero-robot"} data-depth="0.03">
-      <button type="button" className="robot-button" onMouseEnter={() => { setIsEgg(true); animateTo(15); }} onMouseLeave={() => { setIsEgg(false); animateTo(0); }} onFocus={() => { setIsEgg(true); animateTo(15); }} onBlur={() => { setIsEgg(false); animateTo(0); }}
-        aria-label={lang === "en" ? "KATA Robo hover transformation" : "KATA Robo biến hình khi hover"}>
-        <span ref={spriteRef} className="robot-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
+    <span className={greeting ? "hero-robot is-greeting" : "hero-robot"} data-depth="0.03">
+      <span className="workspace-scene" aria-hidden="true" />
+      <button type="button" className="robot-button" onMouseEnter={() => setGreet(true)} onMouseLeave={() => setGreet(false)} onFocus={() => setGreet(true)} onBlur={() => setGreet(false)}
+        aria-label={lang === "en" ? "KATA Robo working at its desk, hover to say hello" : "KATA Robo đang làm việc, di chuột để chào"}>
+        <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
+        <span className="greeting-bubble" aria-hidden="true">{lang === "en" ? "Hi there!" : "Xin chào!"}</span>
       </button>
-      <span className="robot-ring" aria-hidden="true" /><span className="robot-desk" aria-hidden="true"><i className="desk-top" /><i className="desk-leg left" /><i className="desk-leg right" /><i className="laptop"><b /></i><i className="chair" /></span>
     </span>
   );
 }
