@@ -50,7 +50,7 @@ export default async function Home() {
             <span className="depth-chip chip-mcp" data-depth="0.03"><span className="chip-label">MCP</span></span>
             <span className="parallax-orb orb-a" data-depth="0.025" />
             <span className="parallax-orb orb-b" data-depth="0.055" />
-            <span className="hero-sphere" />
+            <span className="particle-sphere" aria-hidden="true">{Array.from({length:60},(_,i)=><i key={i} style={{"--i":i} as React.CSSProperties} />)}</span><span className="chrono-clock" aria-hidden="true"><i /><i /><i /></span>
             <span className="hero-stars" />
             <span className="hero-stars hero-stars-two" />
           </div>

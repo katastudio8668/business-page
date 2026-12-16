@@ -968,3 +968,22 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .hero h1 { line-height: 1.08; padding-bottom: .08em; overflow: visible; }
 .gradient-text { padding-bottom: .1em; margin-bottom: -.1em; }
 .hero-bg { animation: none !important; opacity: .92; will-change: auto; }
+
+/* CodePen adapted: 3D particle sphere background */
+.particle-sphere { position:absolute; right:4%; top:8%; width:520px; height:520px; transform-style:preserve-3d; animation:kata-sphere-spin 46s linear infinite; opacity:.5; pointer-events:none; }
+.particle-sphere i { position:absolute; left:50%; top:50%; width:4px; height:4px; border-radius:50%; background:#e3c078; box-shadow:0 0 8px #e3c078; transform:rotateY(calc(var(--i)*6deg)) rotateX(calc(var(--i)*3.7deg)) translateZ(240px); }
+@keyframes kata-sphere-spin { to { transform:rotateY(360deg) rotateX(18deg); } }
+/* Energy pulse orb tags */
+.depth-chip { background:radial-gradient(circle at 35% 35%,#fff8,#fff2 18%,transparent 24%),radial-gradient(circle,#f6e3bb,#c9964a 55%,#5c4710); box-shadow:0 0 24px #e3c07899,0 0 60px #e3c07844,inset 0 0 18px #fff6; animation:kata-pulse-core 2.8s ease-in-out infinite; }
+.depth-chip::before,.depth-chip::after { content:""; position:absolute; inset:-18% -32%; border:1.5px solid #e3c07855; border-radius:50%; transform:rotateX(72deg); animation:kata-orb-ring 6s linear infinite; pointer-events:none; }
+.depth-chip::after { animation-direction:reverse; transform:rotateY(68deg); }
+@keyframes kata-pulse-core { 50% { scale:1.07; filter:brightness(1.18); } }
+@keyframes kata-orb-ring { to { rotate:360deg; } }
+/* Chronoplasm clock decoration */
+.chrono-clock { position:absolute; left:3%; bottom:12%; width:150px; height:150px; border-radius:50%; border:1px solid #e3c07866; background:radial-gradient(circle,#e3c07822,transparent 68%); box-shadow:inset 0 0 34px #e3c07833,0 0 34px #e3c07822; pointer-events:none; opacity:.75; }
+.chrono-clock i { position:absolute; left:50%; bottom:50%; width:2px; transform-origin:50% 100%; background:linear-gradient(#f6e3bb,transparent); border-radius:2px; }
+.chrono-clock i:nth-child(1){height:42%;animation:kata-clock-hand 12s linear infinite}
+.chrono-clock i:nth-child(2){height:34%;animation:kata-clock-hand 72s linear infinite}
+.chrono-clock i:nth-child(3){height:26%;animation:kata-clock-hand 432s linear infinite}
+@keyframes kata-clock-hand { to { transform:rotate(360deg); } }
+@media (max-width:760px){.particle-sphere{width:300px;height:300px;right:-18%}.chrono-clock{display:none}}
