@@ -1027,3 +1027,10 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .depth-chip::before,.depth-chip::after { display:none !important; }
 .chip-label { color:#3a2a05 !important; font-weight:900; letter-spacing:.02em; text-shadow:0 1px 0 #fff9; }
 .art-logo,.art-monogram{display:none !important}
+.depth-chip { background:radial-gradient(circle at 35% 30%,#fff,#a5f3fc 16%,#22d3ee 34%,#2563eb 58%,#7c3aed 82%,#d946ef) !important; box-shadow:0 0 28px #22d3ee99,0 0 70px #7c3aed66,inset 0 0 24px #fff7 !important; border:none; }
+.depth-chip::before,.depth-chip::after { display:block !important; content:""; position:absolute; inset:32% -38%; border:1.5px solid #a5f3fc88; border-radius:50%; transform:rotate(-16deg); animation:kata-orb-orbit 7s linear infinite; }
+.depth-chip::after { inset:26% -30%; border-color:#d946ef66; transform:rotate(62deg); animation-duration:5s; animation-direction:reverse; }
+@keyframes kata-orb-orbit { 50% { transform:rotate(164deg) scaleY(.55); } }
+.chip-label { color:#fff !important; text-shadow:0 1px 8px #000c; }
+.chrono-clock { background:radial-gradient(circle at 38% 32%,#fff9,#f0abfc 24%,#d946ef 52%,#7c3aed 76%,#0891b2); box-shadow:0 0 42px #d946ef88,0 0 90px #0891b255; border:none; animation:kata-plasma 7s ease-in-out infinite; }
+@keyframes kata-plasma { 0%,100%{border-radius:48% 52% 55% 45%/52% 46% 54% 48%;transform:rotate(-3deg) scale(1)} 50%{border-radius:56% 44% 46% 54%/44% 56% 48% 52%;transform:rotate(4deg) scale(1.06)} }
