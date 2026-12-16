@@ -45,11 +45,11 @@ export default async function Home() {
             <div className="glow-one" /><div className="glow-two" /><div className="hero-lines" />
             <div className="hero-orbit" aria-hidden="true" />
             <RobotMascot />
-            <span className="depth-chip chip-saas" data-depth="0.045"><span className="chip-label">SaaS</span></span>
-            <span className="depth-chip chip-ai" data-depth="0.07"><span className="chip-label">AI<br />workflow</span></span>
-            <span className="depth-chip chip-mcp" data-depth="0.03"><span className="chip-label">MCP</span></span>
-            <span className="parallax-orb orb-a" data-depth="0.025" />
-            <span className="parallax-orb orb-b" data-depth="0.055" />
+            <span className="depth-chip chip-saas"><span className="chip-label">SaaS</span></span>
+            <span className="depth-chip chip-ai"><span className="chip-label">AI<br />workflow</span></span>
+            <span className="depth-chip chip-mcp"><span className="chip-label">MCP</span></span>
+            <span className="parallax-orb orb-a" />
+            <span className="parallax-orb orb-b" />
             <span className="particle-sphere" aria-hidden="true">{Array.from({length:60},(_,i)=><i key={i} style={{"--i":i} as React.CSSProperties} />)}</span><span className="chrono-clock" aria-hidden="true"><i /><i /><i /></span>
             <span className="hero-stars" />
             <span className="hero-stars hero-stars-two" />
