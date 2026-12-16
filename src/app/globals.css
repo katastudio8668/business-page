@@ -987,3 +987,7 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .chrono-clock i:nth-child(3){height:26%;animation:kata-clock-hand 432s linear infinite}
 @keyframes kata-clock-hand { to { transform:rotate(360deg); } }
 @media (max-width:760px){.particle-sphere{width:300px;height:300px;right:-18%}.chrono-clock{display:none}}
+.chip-saas { right: 30%; top: 16%; }
+.chip-ai { right: 3%; top: 42%; }
+.chip-mcp { right: 24%; top: 74%; }
+@media (max-width:760px){.chip-saas{right:38%;top:12%}.chip-ai{right:2%;top:38%}.chip-mcp{right:30%;top:70%}}
