@@ -1458,3 +1458,31 @@ html[data-theme="light"] .hero-bg{opacity:1 !important;filter:none !important}
 .ws-mouse{left:77%;bottom:24.5%;width:4vw;aspect-ratio:392/272;background-image:url("/images/sprite-mouse.svg");z-index:4}
 .hero-robot{right:21.75% !important;bottom:1.5% !important;z-index:5}
 @media(max-width:900px){.ws-scene{transform:translateX(-18%) scale(1.25);transform-origin:bottom right}.hero-robot{right:24% !important}}
+
+/* === Anime room space: sharp illustrated bg, separate sprites === */
+.hero-bg{background-image:url("/images/room-anime.svg") !important;background-size:cover !important;background-position:center 48% !important;opacity:1 !important;filter:none !important;animation:none !important;transform:none !important}
+html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
+/* no dark scrim / no blur: copy sits on the pale anime wall, so use warm ink */
+.hero::before{background:linear-gradient(90deg,#fff7e84d 0%,#fff7e81f 34%,transparent 55%) !important}
+.hero .eyebrow,html[data-theme="light"] .hero .eyebrow{color:#7a4a12 !important}
+.hero h1,html[data-theme="light"] .hero h1{color:#2b1a0c !important;text-shadow:0 1px 0 #fff8}
+.hero .gradient-text{background:linear-gradient(104deg,#b45309,#d97706 45%,#92400e);-webkit-background-clip:text;background-clip:text}
+.hero-foot p,html[data-theme="light"] .hero-foot p{color:#4a3421 !important}
+.hero-foot p strong{color:#241407 !important}
+.hero .button-quiet{border-color:#7c5a33;color:#2b1a0c;background:#fff8ec66;backdrop-filter:none}
+.hero .button-quiet:hover{border-color:#b45309;color:#92400e}
+.hero-bottom-bar{border-bottom-color:#7c5a3340;color:#6b4a26}
+/* cel-shaded grade so photoreal sprites sit in the anime room */
+.ws-item{filter:saturate(1.18) contrast(1.06) brightness(1.03) drop-shadow(-7px 10px 8px #7c3f0d4d)}
+.ws-desk{left:53%;bottom:2.8%;width:41vw;filter:saturate(1.15) contrast(1.05) drop-shadow(-14px 16px 14px #7c3f0d59)}
+.ws-monitor-main{left:53.5%;bottom:27%;width:30vw}
+.ws-monitor-vertical{left:82%;bottom:27%;width:9.5vw}
+.ws-cpu{left:90.5%;bottom:26%;width:6.2vw}
+.ws-macbook{left:53.8%;bottom:25.8%;width:11vw}
+.ws-phone{left:80.4%;bottom:25.8%;width:2.4vw}
+.ws-keyboard{left:64%;bottom:23.4%;width:13.5vw}
+.ws-mouse{left:78.2%;bottom:22.6%;width:3.6vw}
+/* bg already has lamp + plants + shelf: drop duplicate sprites */
+.ws-lamp,.ws-plant{display:none}
+.hero-robot{right:20.5% !important;bottom:1.2% !important;filter:saturate(1.12) contrast(1.04) drop-shadow(-8px 12px 10px #7c3f0d55)}
+@media(max-width:900px){.hero-bg{background-position:66% 48% !important}.ws-scene{transform:translateX(-22%) scale(1.3)}.hero-robot{right:22% !important}}
