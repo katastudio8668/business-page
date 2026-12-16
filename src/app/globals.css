@@ -996,3 +996,8 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .chip-mcp { right: 28%; top: 68%; }
 .hero-robot .robot-sprite { animation: kata-cape-breathe 4.6s ease-in-out infinite; transform-origin: 50% 78%; }
 @keyframes kata-cape-breathe { 0%,100% { transform: translateY(0) scale(1) rotate(0deg); } 50% { transform: translateY(-6px) scale(1.012,1.018) rotate(.35deg); } }
+.art-rental { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Ftiem-thue-do-vn.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
+.art-novel { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnovelos-studio-beta.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
+.art-tts { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-tts.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
+.art-mcp { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
+.project-art .art-grid,.project-art .art-orbit { opacity:.18; }
