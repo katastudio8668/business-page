@@ -1001,3 +1001,6 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 .art-tts { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-tts.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
 .art-mcp { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
 .project-art .art-grid,.project-art .art-orbit { opacity:.18; }
+.project-art { background-size:cover; background-position:top center; }
+@keyframes kata-thumb-scroll { 0%,18% { background-position:top center; } 82%,100% { background-position:bottom center; } }
+.project-card:hover .project-art, .project-card:focus-visible .project-art { animation:kata-thumb-scroll 7s ease-in-out infinite alternate; }
