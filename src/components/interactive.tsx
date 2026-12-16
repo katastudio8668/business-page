@@ -233,7 +233,8 @@ export function RobotMascot() {
         const x1 = btn.left + btn.width / 2, y1 = btn.bottom - 2;
         // Endpoint at the robot's right hand (not the chair back); the cubic
         // bows right of the greeting bubble and desk lamp instead of crossing them.
-        const x2 = desk.left + desk.width * 0.84, y2 = desk.top + desk.height * (cord === "pull" ? 0.58 : 0.52);
+        const hx = cord === "idle" ? 0.8 : 0.76, hy = cord === "pull" ? 0.68 : cord === "grab" ? 0.62 : 0.58;
+        const x2 = desk.left + desk.width * hx, y2 = desk.top + desk.height * hy;
         const bow = cord === "idle" ? 54 : 18;
         setCordPath(`M ${x1} ${y1} C ${x1 + bow} ${y1 + 110}, ${x2 + bow + 34} ${y2 - 150}, ${x2} ${y2}`);
       } else setCordPath("");
@@ -241,8 +242,9 @@ export function RobotMascot() {
     const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
     draw();
     window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); };
-  }, [cord]);
+    const hero = document.querySelector(".hero"); hero?.addEventListener("mousemove", schedule, { passive: true });
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); hero?.removeEventListener("mousemove", schedule); };
+  }, [cord, greeting]);
   // Typing loop: 12 frames (4x3 sheet) cut from the desk video, ~6fps.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -279,8 +281,8 @@ export function RobotMascot() {
   }, []);
   return (<>
     <span className="computer-desk" aria-hidden="true">
-      <span className="desk-screen desk-screen-code"><code><span className="tok-k">export async function</span> <span className="tok-f">getProjects</span>() {"{"}{"\n"}  <span className="tok-k">const</span> res = <span className="tok-k">await</span> api.<span className="tok-f">get</span>(<span className="tok-s">&quot;/projects&quot;</span>);{"\n"}  <span className="tok-k">return</span> res.data.<span className="tok-f">filter</span>(p =&gt; p.active);{"\n"}{"}"}{"\n\n"}<span className="tok-c">{"// KATA Studio · build"}</span>{"\n"}<span className="tok-ok">✓</span> compiled in 891ms{"\n"}<span className="tok-ok">✓</span> 16/16 tests passed</code></span>
-      <span className="desk-screen desk-screen-chart"><code><span className="tok-c">$ npm run dev</span>{"\n"}<span className="tok-ok">▲</span> ready · localhost:3000{"\n\n"}<span className="tok-k">deploy</span>  <span className="tok-bar">████████</span> 100%{"\n"}<span className="tok-k">perf</span>    <span className="tok-bar">███████░</span>  91{"\n"}<span className="tok-k">a11y</span>    <span className="tok-bar">████████</span> 100{"\n"}<span className="tok-k">seo</span>     <span className="tok-bar">████████</span> 100</code></span>
+      <span className="desk-screen desk-screen-code"><code><span className="tok-k">export async function</span> <span className="tok-f">getProjects</span>() {"{"}{"\n"}  <span className="tok-k">const</span> res = <span className="tok-k">await</span> api.<span className="tok-f">get</span>(<span className="tok-s">&quot;/projects&quot;</span>);{"\n"}  <span className="tok-k">return</span> res.data.<span className="tok-f">filter</span>(p =&gt; p.active);{"\n"}{"}"}{"\n"}<span className="tok-c">{"// KATA Studio · build"}</span>{"\n"}<span className="tok-ok">✓</span> compiled in 891ms{"\n"}<span className="tok-ok">✓</span> 16/16 tests passed</code></span>
+      <span className="desk-screen desk-screen-chart"><code><span className="tok-c">$ npm run dev</span>{"\n"}<span className="tok-ok">▲</span> ready · localhost:3000{"\n"}<span className="tok-k">deploy</span>  <span className="tok-bar">████████</span> 100%{"\n"}<span className="tok-k">perf</span>    <span className="tok-bar">███████░</span>  91{"\n"}<span className="tok-k">a11y</span>    <span className="tok-bar">████████</span> 100{"\n"}<span className="tok-k">seo</span>     <span className="tok-bar">████████</span> 100</code></span>
       <span className="desk-screen-glow" />
     </span>
     <span className={`hero-robot${greeting ? " is-greeting" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`} data-depth="0.03">

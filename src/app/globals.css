@@ -1325,3 +1325,37 @@ html[data-theme="light"] .theme-toggle-btn{color:#8a6414;background:radial-gradi
  .hero-robot{width:min(230px,40vw) !important;right:3% !important;bottom:10% !important}
  .desk-screen{opacity:.92}
 }
+
+/* === Hero polish: scene spacing, sharp screens, cord hand, light/mobile === */
+.computer-desk{left:42.5%;bottom:9%;width:min(720px,49vw)}
+.computer-desk::after{content:"";position:absolute;left:6%;right:4%;bottom:-3.5%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#000000a6,transparent 68%);filter:blur(10px);z-index:-1}
+.hero-robot{width:min(315px,21.5vw) !important;right:12% !important;bottom:5.2% !important}
+.greeting-bubble{top:-2%;right:0}
+.desk-screen{background:#0a1424;box-shadow:inset 0 0 0 1px #7cc4ff2e,inset 0 0 24px #00000066}
+.desk-screen code{font-size:1.38cqw;line-height:1.55;font-weight:500}
+.desk-screen-code{left:14.4%;top:1.6%;width:32.6%;height:39.2%;padding:2.4% 2%}
+.desk-screen-chart{left:48.1%;top:1.6%;width:27.6%;height:39.2%;padding:2.4% 2%}
+.desk-screen-glow{left:13%;width:64%;height:46%;opacity:.7}
+.hero-inner{padding-top:18px}
+.hero h1{margin:14px 0 20px}
+.hero-foot{gap:22px}
+@media(min-width:901px){.hero-foot{max-width:min(680px,50vw)}.hero-actions{gap:14px}}
+html[data-theme="light"] .computer-desk{filter:drop-shadow(0 18px 22px #5b430c55)}
+html[data-theme="light"] .hero-robot{filter:drop-shadow(-12px 20px 18px #5b430c66)}
+html[data-theme="light"] .greeting-bubble{box-shadow:0 10px 24px #5b430c44}
+@media(max-width:900px){
+ .hero-inner{padding-top:14px}
+ .hero-foot{max-width:60vw;gap:16px}
+ .computer-desk{left:24%;bottom:12%;width:82vw}
+ .hero-robot{width:min(215px,38vw) !important;right:2% !important;bottom:8.5% !important}
+ .desk-screen code{font-size:1.9cqw;line-height:1.5}
+ .greeting-bubble{font-size:13px;padding:6px 12px;top:-4%}
+}
+@media(max-width:480px){
+ .hero h1{font-size:clamp(38px,10.5vw,54px);margin:10px 0 14px}
+ .hero-foot{max-width:72vw}
+ .hero-foot p{font-size:13px;line-height:1.55}
+ .hero .button{min-height:44px;padding:12px 16px}
+ .computer-desk{left:18%;bottom:11%;width:88vw}
+ .hero-robot{width:min(185px,42vw) !important;bottom:7.5% !important}
+}
