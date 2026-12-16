@@ -1062,3 +1062,4 @@ main>section .section-heading{translate:0 0 !important}
 .hero-robot{translate:0 0 !important}
 .hero-bg{animation:kata-smoke-wave 22s ease-in-out infinite alternate !important}
 @keyframes kata-smoke-wave{0%{transform:scale(1.06) translate(0,0) rotate(0deg);filter:hue-rotate(-14deg) saturate(1.08) brightness(1)}50%{transform:scale(1.12) translate(-2%,1.5%) rotate(.6deg);filter:hue-rotate(-8deg) saturate(1.18) brightness(1.08)}100%{transform:scale(1.08) translate(2%,-1%) rotate(-.5deg);filter:hue-rotate(-18deg) saturate(1.05) brightness(.96)}}
+.particle-sphere{display:none !important}
