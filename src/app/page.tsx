@@ -64,7 +64,7 @@ export default async function Home() {
                 <a className="button button-quiet" href="#lien-he"><T vi="Trao đổi dự án" en="Discuss your project" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
               </div>
             </div>
-            <div className="hero-bottom-bar"><span>01 / KATA STUDIO</span><span>FORGED SYSTEMS · LIVING WORLDS</span></div>
+            <div className="hero-bottom-bar"><span>01 / KATA STUDIO</span></div>
           </div>
         </section>
 
