@@ -255,11 +255,11 @@ export function RobotMascot() {
         const f = frameRef.current;
         // idle typing back-to-viewer 0-3; hover turn 4-7 then wave 8-15; leave reverse
         frameRef.current = greetingRef.current
-          ? (f < 4 ? 4 : f >= 15 ? 8 : f + 1)
+          ? (f < 4 ? 4 : f >= 9 ? 7 : f + 1)
           : (f > 3 ? f - 1 : (f + 1) % 4);
         const nf = frameRef.current;
         const el = spriteRef.current;
-        if (el) el.style.backgroundPosition = `${(nf % 4) * 33.3333}% ${Math.floor(nf / 4) * 33.3333}%`;
+        if (el) el.style.backgroundPosition = `${(nf % 5) * 25}% ${Math.floor(nf / 5) * 100}%`;
       }
       rafRef.current = requestAnimationFrame(step);
     };
@@ -281,8 +281,11 @@ export function RobotMascot() {
   }, []);
   return (<>
     <span className="computer-desk" aria-hidden="true">
-      <span className="desk-screen desk-screen-code"><code><span className="tok-k">export async function</span> <span className="tok-f">getProjects</span>() {"{"}{"\n"}  <span className="tok-k">const</span> res = <span className="tok-k">await</span> api.<span className="tok-f">get</span>(<span className="tok-s">&quot;/projects&quot;</span>);{"\n"}  <span className="tok-k">return</span> res.data.<span className="tok-f">filter</span>(p =&gt; p.active);{"\n"}{"}"}{"\n"}<span className="tok-c">{"// KATA Studio · build"}</span>{"\n"}<span className="tok-ok">✓</span> compiled in 891ms{"\n"}<span className="tok-ok">✓</span> 16/16 tests passed</code></span>
-      <span className="desk-screen desk-screen-chart"><code><span className="tok-c">$ npm run dev</span>{"\n"}<span className="tok-ok">▲</span> ready · localhost:3000{"\n"}<span className="tok-k">deploy</span>  <span className="tok-bar">████████</span> 100%{"\n"}<span className="tok-k">perf</span>    <span className="tok-bar">███████░</span>  91{"\n"}<span className="tok-k">a11y</span>    <span className="tok-bar">████████</span> 100{"\n"}<span className="tok-k">seo</span>     <span className="tok-bar">████████</span> 100</code></span>
+      <span className="pro-screen pro-wall"><i /></span>
+      <span className="pro-screen pro-main"><i /></span>
+      <span className="pro-screen pro-vertical"><i /></span>
+      <span className="pro-screen pro-mac"><i /></span>
+      <span className="pro-screen pro-phone"><i /></span>
       <span className="desk-screen-glow" />
     </span>
     <span className={`hero-robot${greeting ? " is-greeting" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`} data-depth="0.03">

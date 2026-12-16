@@ -1359,3 +1359,37 @@ html[data-theme="light"] .greeting-bubble{box-shadow:0 10px 24px #5b430c44}
  .computer-desk{left:18%;bottom:11%;width:88vw}
  .hero-robot{width:min(185px,42vw) !important;bottom:7.5% !important}
 }
+
+/* === Pro desk sprite + subtle natural cord + pull-switch theme fixture === */
+.computer-desk{left:40%;bottom:7.5%;width:min(780px,53vw);aspect-ratio:1400/1001;background-image:url("/images/computer-desk-pro-sprite.svg")}
+.desk-screen{display:none}
+.pro-screen{position:absolute;overflow:hidden;border-radius:4px;pointer-events:none;box-shadow:inset 0 0 0 1px #f0cd8222}
+.pro-screen i{position:absolute;left:0;right:0;height:18%;top:-20%;background:linear-gradient(180deg,transparent,#ffe9b014,transparent);animation:kata-screen-scan 5.5s ease-in-out infinite}
+.pro-wall{left:13.8%;top:4.8%;width:42.5%;height:25.5%;transform:rotate(-.4deg)}
+.pro-main{left:4.8%;top:32.2%;width:51%;height:29.5%}
+.pro-vertical{left:56.8%;top:24.2%;width:14.6%;height:36.8%}
+.pro-mac{left:24.2%;top:58.2%;width:19%;height:14.5%;transform:perspective(600px) rotateX(8deg) rotate(-1deg)}
+.pro-phone{left:57.6%;top:59%;width:5.9%;height:12.8%;border-radius:8px}
+.pro-vertical i,.pro-phone i{animation-delay:-2s}.pro-mac i{animation-delay:-3.4s}
+@keyframes kata-screen-scan{0%,55%{top:-20%}85%,100%{top:105%}}
+.hero-robot{width:min(300px,20.5vw) !important;right:11% !important;bottom:4.6% !important}
+.hero-robot .desk-sprite{background-image:url("/images/robot-chair-perfect-sprite.svg") !important;background-size:500% 200% !important;aspect-ratio:1/1 !important}
+/* cord: barely-there, behind desk/robot layers, handle is the only accent */
+.theme-cord{z-index:1;opacity:.38;transition:opacity .35s}
+.theme-cord.is-grab,.theme-cord.is-pull{opacity:.72}
+.theme-cord .cord-shadow{stroke-width:1.6;opacity:.35}
+.theme-cord .cord-core{stroke:#c9a45c;stroke-width:.9}
+.theme-cord .cord-braid-a,.theme-cord .cord-braid-b{stroke-width:.65;stroke-dasharray:3 3}
+.cord-handle rect{fill:#241c10;stroke:#c9a45c;stroke-width:.9}
+.cord-handle circle{fill:#e8cf96;stroke:#8a6414;stroke-width:.8}
+html[data-theme="light"] .theme-cord{opacity:.3}
+html[data-theme="light"] .theme-cord.is-grab,html[data-theme="light"] .theme-cord.is-pull{opacity:.6}
+/* theme button as wall pull-cord switch fixture */
+.theme-toggle-btn{width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#2b2113,#120e08 70%);border:1px solid #c9a45c66;box-shadow:inset 0 1px 0 #ffe9b044,inset 0 -6px 12px #00000088,0 8px 18px #00000055}
+.theme-toggle-btn::after{display:none}
+.pull-fixture{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.pull-rosette{position:absolute;inset:5px;border-radius:10px;border:1px solid #c9a45c44;box-shadow:inset 0 0 0 3px #00000033}
+.pull-eyelet{position:absolute;left:50%;bottom:-5px;width:8px;height:8px;translate:-50% 0;border-radius:50%;background:#171208;border:1.5px solid #c9a45c;box-shadow:0 2px 5px #0009}
+html[data-theme="light"] .theme-toggle-btn{background:linear-gradient(160deg,#fff8ea,#e3d2ab 75%);border-color:#b98c3466}
+@media(max-width:900px){.computer-desk{left:20%;bottom:11%;width:84vw}.hero-robot{width:min(205px,37vw) !important;right:2% !important;bottom:7.5% !important}}
+@media(prefers-reduced-motion:reduce){.pro-screen i{animation:none}}

@@ -94,7 +94,7 @@ export function ThemeToggle() {
       onFocus={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: true }))}
       onBlur={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: false }))}
       aria-label={lang === "en" ? (theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối")}>
-      {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+      <span className="pull-fixture" aria-hidden="true"><span className="pull-rosette" />{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}<span className="pull-eyelet" /></span>
     </button>
   );
 }
