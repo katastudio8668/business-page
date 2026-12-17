@@ -40,8 +40,8 @@ export function Interactions() {
 
 
     // One guide robo for the whole page. Invisible anchors mark the two
-    // sections that need it (Connect = solve the puzzle, Philosophy = push
-    // the module); scrolling to one makes the same robo jump there with the
+    // sections that need it (Connect = solve the puzzle, Philosophy = one button
+    // folds complexity into a solid core); scrolling to one makes the same robo jump there with the
     // sprite jump cycle, land, then play that section's action. Scrolling
     // back reverses the trip. No second guide figure exists in the DOM.
     //
@@ -117,9 +117,9 @@ export function Interactions() {
       }).filter(({ rect }) => rect.width > 0);
       const playAction = (id: string) => {
         guide.dataset.state = "landed";
-        guide.dataset.action = id === "contact" ? "solve" : "push";
+        guide.dataset.action = id === "contact" ? "solve" : "core";
         playSprite(id === "contact" ? 1 : 2, 2600);
-        // Animation fill holds the solved/pushed final frame as the idle pose.
+        // Animation fill holds the solved/core final frame as the idle pose.
       };
       const jumpTo = (id: string, rect: DOMRect) => {
         const wasHidden = current === null;

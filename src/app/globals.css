@@ -3514,114 +3514,28 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 @keyframes kata-contact-spark{0%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(45deg)}}
 @keyframes kata-contact-beam{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
 
-/* Philosophy robo: the aside copy is gone. Scrolling down, the robo leaps
-   in from the Connect section above, lands beside three simple modular
-   blocks and pushes the key block into place so the structure stands
-   solid and taller — "simple for users, solid from within" without words.
-   The whole choreography is bound to the section's own view timeline, so
-   scrolling back up plays it in reverse and the robo jumps back up.
-   Final composed state is the no-support / reduced-motion fallback. */
+/* Philosophy: no aside copy and no cubes. The single guide robo lands in
+   this scene and presses one simple button; the tangled complexity folds
+   away to reveal a compact glowing core in a sturdy base — "simple for
+   users, solid from within" without words. The prop lives inside the
+   sprite row, so this is only the invisible anchor's scene box. */
 .philosophy-section{position:relative;z-index:2;overflow:visible}
 .philosophy-aside{display:block;animation:none}
-.philosophy-robo-scene{position:relative;width:min(100%,390px);height:326px;margin-inline:auto;pointer-events:none;color:#241d0d55}
-.philosophy-robo-trail{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.philosophy-robo-figure{position:absolute;left:2px;bottom:34px;width:146px;height:228px;background:url("/images/mini-robo-standing.svg") center bottom/contain no-repeat;transform:scaleX(-1);transform-origin:50% 100%;filter:drop-shadow(0 16px 20px #7a5a1e44)}
-.philosophy-robo-ground{position:absolute;left:0;bottom:22px;width:164px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#241d0d55,transparent 70%)}
-.philosophy-robo-ground::after{content:"";position:absolute;left:10px;right:10px;top:6px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#241d0d88,transparent)}
-.philosophy-foundation{position:absolute;right:0;bottom:26px;width:202px;height:14px;border-radius:7px;background:#241d0d;transform-origin:0 50%;box-shadow:0 8px 16px #7a5a1e33}
-.philosophy-foundation::after{content:"";position:absolute;inset:4px 12px;border-radius:4px;background:repeating-linear-gradient(90deg,#e3c078 0 22px,transparent 22px 34px);opacity:.75}
-.philosophy-block{position:absolute;bottom:40px;width:58px;border:2px solid #241d0d;border-radius:12px 12px 6px 6px;transform-origin:50% 100%;box-shadow:inset 0 1px 0 #ffffff55,0 10px 18px #7a5a1e2e}
-.philosophy-block::after{content:"";position:absolute;left:50%;top:14px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);background:#fff3d6;box-shadow:0 0 0 3px #241d0d22}
-.philosophy-block-a{right:132px;height:50px;background:#8a6414}
-.philosophy-block-b{right:66px;height:82px;background:#3d2c10}
-.philosophy-block-key{right:0;height:118px;background:linear-gradient(180deg,#fff3d6,#e3c078 55%,#c9964a)}
-.philosophy-robo-spark{position:absolute;right:16px;bottom:166px;width:28px;height:28px;opacity:0;background:linear-gradient(#fff8e6,#fff8e6) center/2px 100% no-repeat,linear-gradient(#fff8e6,#fff8e6) center/100% 2px no-repeat;filter:drop-shadow(0 0 8px #fff3d6)}
-@media(max-width:900px){
-  .philosophy-robo-scene{height:292px}
-  .philosophy-robo-figure{width:128px;height:200px}
-  .philosophy-robo-ground{width:146px}
-  .philosophy-foundation{width:178px}
-  .philosophy-block{width:52px}
-  .philosophy-block-a{right:118px;height:46px}
-  .philosophy-block-b{right:59px;height:74px}
-  .philosophy-block-key{height:106px}
-  .philosophy-robo-spark{bottom:154px}
-}
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .philosophy-section{view-timeline-name:--kata-philosophy;view-timeline-axis:block}
-    .philosophy-robo-figure,.philosophy-robo-ground,.philosophy-robo-trail,
-    .philosophy-block-a,.philosophy-block-b,.philosophy-block-key,
-    .philosophy-foundation,.philosophy-robo-spark{
-      animation-timing-function:linear;animation-fill-mode:both;
-      animation-timeline:--kata-philosophy;animation-range:entry 0% entry 100%}
-    .philosophy-robo-figure{animation-name:kata-philosophy-robo-jump}
-    .philosophy-robo-ground{animation-name:kata-philosophy-ground}
-    .philosophy-robo-trail{animation-name:kata-philosophy-trail}
-    .philosophy-block-a,.philosophy-block-b{animation-name:kata-philosophy-blocks}
-    .philosophy-block-key{animation-name:kata-philosophy-key}
-    .philosophy-foundation{animation-name:kata-philosophy-foundation}
-    .philosophy-robo-spark{animation-name:kata-philosophy-spark}
-  }
-}
-@keyframes kata-philosophy-robo-jump{
-  0%{opacity:0;transform:translate(58px,-460px) scaleX(-1) rotate(8deg)}
-  16%{opacity:1;transform:translate(36px,-352px) scaleX(-1) rotate(5deg)}
-  36%{opacity:1;transform:translate(-10px,-168px) scaleX(-1) rotate(-3deg)}
-  52%{opacity:1;transform:translate(0,0) scaleX(-1) scaleY(.87)}
-  62%{transform:translate(7px,-11px) scaleX(-1) scaleY(1.03) rotate(-2deg)}
-  74%{transform:translate(15px,2px) scaleX(-1) rotate(-4deg)}
-  86%{transform:translate(6px,-4px) scaleX(-1) rotate(-1deg)}
-  100%{opacity:1;transform:translate(0,0) scaleX(-1)}
-}
-@keyframes kata-philosophy-ground{
-  0%,36%{opacity:.15;transform:scaleX(.45)}
-  52%{opacity:1;transform:scaleX(1.08)}
-  62%{transform:scaleX(.92)}
-  100%{opacity:1;transform:scaleX(1)}
-}
-@keyframes kata-philosophy-trail{
-  0%{opacity:0}
-  18%,42%{opacity:.6}
-  58%,100%{opacity:0}
-}
-@keyframes kata-philosophy-blocks{
-  0%,52%{opacity:.35;transform:translateY(16px) scaleY(.8)}
-  78%{opacity:1;transform:translateY(-4px) scaleY(1.03)}
-  88%{transform:translateY(2px) scaleY(.98)}
-  100%{opacity:1;transform:none}
-}
-@keyframes kata-philosophy-key{
-  0%,62%{opacity:.55;transform:translate(-36px,0) rotate(-5deg)}
-  78%{opacity:1;transform:translate(5px,-9px) rotate(2deg)}
-  88%{transform:translate(0,3px) scaleY(.96)}
-  100%{opacity:1;transform:none}
-}
-@keyframes kata-philosophy-foundation{
-  0%,52%{opacity:.4;transform:scaleX(.45)}
-  82%{opacity:1;transform:scaleX(1.03)}
-  100%{opacity:1;transform:scaleX(1)}
-}
-@keyframes kata-philosophy-spark{
-  0%,80%{opacity:0;transform:scale(.3) rotate(0)}
-  88%{opacity:1;transform:scale(1.15) rotate(32deg)}
-  100%{opacity:0;transform:scale(1.35) rotate(45deg)}
-}
+.philosophy-robo-scene{position:relative;width:min(100%,390px);height:326px;margin-inline:auto;pointer-events:none}
+@media(max-width:900px){.philosophy-robo-scene{height:292px}}
 
 /* === One guide robo =====================================================
    A single fixed robo travels between section anchors. Sprite sheet rows:
    0 = jump cycle (crouch -> launch -> tuck -> land), 1 = Connect solve
    (think -> calculate -> idea -> hold piece -> slot it -> solved),
-   2 = Philosophy push (brace -> push module -> click -> point).
+   2 = Philosophy core (one button -> clutter folds -> solid core).
    The old per-section figures are gone; only invisible anchors remain. */
 .guide-robo-anchor{position:absolute;display:block;pointer-events:none}
-.guide-robo-anchor-contact{left:0;bottom:14px;width:256px;height:300px}
-.guide-robo-anchor-philosophy{left:54px;bottom:18px;width:256px;height:300px}
-@media(max-width:1100px){.guide-robo-anchor-contact{width:215px;height:252px}}
-@media(max-width:900px){.guide-robo-anchor-philosophy{left:8px;width:min(84vw,256px);height:min(98vw,300px)}}
-/* Philosophy props are inside the push sprite now; keep the scene box only. */
-.philosophy-block,.philosophy-foundation,.philosophy-robo-trail,.philosophy-robo-spark,.philosophy-robo-ground{display:none}
-.guide-robo{position:fixed;left:0;top:0;z-index:60;width:256px;height:300px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform;transform-origin:50% 100%}
+.guide-robo-anchor-contact{left:0;bottom:14px;width:288px;height:300px}
+.guide-robo-anchor-philosophy{left:38px;bottom:18px;width:288px;height:300px}
+@media(max-width:1100px){.guide-robo-anchor-contact{width:242px;height:252px}}
+@media(max-width:900px){.guide-robo-anchor-philosophy{left:8px;width:min(88vw,288px);height:min(92vw,300px)}}
+.guide-robo{position:fixed;left:0;top:0;z-index:60;width:288px;height:300px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform;transform-origin:50% 100%}
 .guide-robo[data-state="jumping"],.guide-robo[data-state="landed"]{opacity:1;visibility:visible}
 .guide-robo-sprite{position:absolute;inset:0;background-image:url("/images/guide-robo-actions-sprite.svg");background-size:800% 300%;background-position:0% 0%;background-repeat:no-repeat;filter:drop-shadow(0 18px 22px #00000055)}
 .guide-robo-shadow{position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#00000066,transparent 70%)}
@@ -3632,5 +3546,5 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 @media(prefers-reduced-motion:reduce){
   .guide-robo{transition:none}
   .guide-robo-sprite,.guide-robo-shadow{animation:none!important}
-  .guide-robo[data-action="solve"] .guide-robo-sprite-a{background-position:100% 50%}.guide-robo[data-action="push"] .guide-robo-sprite-a{background-position:100% 100%}.guide-robo-sprite-b{opacity:0!important}
+  .guide-robo[data-action="solve"] .guide-robo-sprite-a{background-position:100% 50%}.guide-robo[data-action="core"] .guide-robo-sprite-a{background-position:100% 100%}.guide-robo-sprite-b{opacity:0!important}
 }

@@ -339,6 +339,12 @@ test("philosophy aside is visited by the single guide robo, not copy", () => {
   assert.match(page, /className="philosophy-robo-scene"/);
   assert.match(page, /data-guide-anchor="philosophy"/);
   assert.doesNotMatch(page, /philosophy-robo-figure/);
+  // No cubes: the old modular blocks are gone from markup and CSS; the
+  // philosophy action is one button folding complexity into a solid core.
+  assert.doesNotMatch(page, /philosophy-block|philosophy-foundation/);
+  const css = read("src/app/globals.css");
+  assert.doesNotMatch(css, /philosophy-block|philosophy-foundation|kata-philosophy-blocks/);
+  assert.match(css, /Philosophy core \(one button -> clutter folds -> solid core\)/);
   assert.match(interactions, /playSprite\(id === "contact" \? 1 : 2, 2600\)/);
 });
 
@@ -558,7 +564,7 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(css, /guide-robo-actions-sprite\.svg/);
   assert.match(css, /background-size:800% 300%/);
   assert.match(interactions, /data-guide-anchor/);
-  assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "push"/);
+  assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "core"/);
   // Transition path: one document-space parabola, constant size, no
   // seam lane / shrink / clip (that version jumped chaotically), with
   // overlap hysteresis so the target cannot flip-flop between sections.
@@ -573,6 +579,6 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(interactions, /blendRaw \* blendRaw \* \(3 - 2 \* blendRaw\)/);
   assert.doesNotMatch(css, /steps\(7,jump-none\)/);
   assert.match(css, /\.guide-robo\{[^}]*transform-origin:50% 100%\}/);
-  assert.match(css, /\.guide-robo-anchor-philosophy\{left:54px;bottom:18px;width:256px;height:300px\}/);
+  assert.match(css, /\.guide-robo-anchor-philosophy\{left:38px;bottom:18px;width:288px;height:300px\}/);
   assert.doesNotMatch(css, /data-facing/);
 });
