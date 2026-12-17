@@ -115,6 +115,7 @@ export function LangToggle() {
     const toggleEl = event.currentTarget.closest<HTMLElement>(".lang-toggle");
     if (!toggleEl) return;
     const gearEl = toggleEl.querySelector<HTMLElement>(".lang-gear");
+    const robotEl = document.querySelector<HTMLElement>(".hero-robot");
     const apply = () => {
       // Flush client-rendered text (estimator, FAQ, hero billing) in the
       // same frame, so the new snapshot already holds the new language.
@@ -135,6 +136,7 @@ export function LangToggle() {
       root.classList.remove("lang-transitioning", "lang-leaving", "lang-entering", "lang-to-en", "lang-to-vi");
       toggleEl.style.removeProperty("view-transition-name");
       gearEl?.style.removeProperty("view-transition-name");
+      robotEl?.style.removeProperty("view-transition-name");
       switching.current = false;
       setBusy(false);
     };
@@ -150,6 +152,10 @@ export function LangToggle() {
       // group can slide to the other side while the image pair rotates.
       toggleEl.style.setProperty("view-transition-name", "kata-lang-toggle");
       gearEl?.style.setProperty("view-transition-name", "kata-lang-gear");
+      // Billing screens get their own morph snapshots, which would paint
+      // above the root layer (and the robot's head). Capture the robot as
+      // a still layer above them so the scene stacking never inverts.
+      robotEl?.style.setProperty("view-transition-name", "kata-hero-robot");
       root.classList.add("lang-transitioning", next === "en" ? "lang-to-en" : "lang-to-vi");
       try {
         const transition = doc.startViewTransition(apply);

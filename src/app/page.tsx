@@ -201,24 +201,7 @@ export default async function Home() {
       </div></footer>
       <a className="to-top" href="#top">
         <span className="sr-only"><T vi="Lên đầu trang" en="Back to top" /></span>
-        <span className="to-top-robo" aria-hidden="true">
-          <svg viewBox="0 0 64 72" focusable="false">
-            <path className="mini-robo-arm mini-robo-arm-up" d="M43 39 L54 20" />
-            <circle className="mini-robo-hand" cx="55" cy="17" r="4" />
-            <path className="mini-robo-arm" d="M21 40 L13 50" />
-            <rect className="mini-robo-body" x="20" y="34" width="24" height="22" rx="8" />
-            <rect className="mini-robo-head" x="15" y="8" width="34" height="29" rx="13" />
-            <path className="mini-robo-antenna" d="M32 8 V3" />
-            <circle className="mini-robo-antenna-dot" cx="32" cy="3" r="2.5" />
-            <rect className="mini-robo-face" x="20" y="15" width="24" height="16" rx="8" />
-            <circle className="mini-robo-eye" cx="27" cy="23" r="2.4" />
-            <circle className="mini-robo-eye" cx="37" cy="23" r="2.4" />
-            <path className="mini-robo-mouth" d="M28 28 Q32 31 36 28" />
-            <circle className="mini-robo-core" cx="32" cy="45" r="4" />
-            <path className="mini-robo-leg" d="M27 56 V64 M37 56 V64" />
-            <path className="mini-robo-foot" d="M22 65 H31 M34 65 H43" />
-          </svg>
-        </span>
+        <span className="to-top-robo" aria-hidden="true" />
         <span className="to-top-platform" aria-hidden="true" />
       </a>
     </>

@@ -8,6 +8,7 @@ export function ProjectCard({ project }: { project: Project }) {
     <>
       <div className={"project-art art-" + project.visual} aria-hidden="true">
         <span className="art-number">{project.number}</span>
+        {project.companyLogo && <span className="company-logo" style={{ backgroundImage: `url(${project.companyLogo})` }} />}
       </div>
       {project.visual === "rental" && <CardRobot sprite="/images/rental-robo-sprite.svg" label="KATA Rental Robo" />}
       {project.visual === "novel" && <CardRobot sprite="/images/novelos-robo-sprite.svg" label="NovelOS Robo" mode="transform72" />}

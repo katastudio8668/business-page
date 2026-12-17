@@ -155,3 +155,25 @@ test("whole language pill toggles and stays synced on reload", () => {
   assert.match(preferences, /view-transition-name", "kata-lang-gear"/);
   assert.match(css, /::view-transition-image-pair\(kata-lang-gear\)/);
 });
+
+test("Titan cards carry the supplied logo and robot stays above billing during language morph", () => {
+  const data = read("src/data/portfolio.ts");
+  const card = read("src/components/project-card.tsx");
+  const preferences = read("src/components/preferences.tsx");
+  const css = read("src/app/globals.css");
+  assert.equal((data.match(/companyLogo: "\/images\/titan-logo\.svg"/g) ?? []).length, 3);
+  assert.match(card, /project\.companyLogo/);
+  assert.match(css, /\.company-logo\{/);
+  assert.match(preferences, /view-transition-name", "kata-hero-robot"/);
+  assert.match(css, /::view-transition-group\(kata-hero-robot\)\{z-index:3;animation:none\}/);
+});
+
+test("back-to-top uses banner robot and logos have no hover effect", () => {
+  const page = read("src/app/page.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(page, /className="to-top-robo" aria-hidden="true" \/>/);
+  assert.doesNotMatch(page, /mini-robo-/);
+  assert.match(css, /\.to-top-robo\{[^}]*robot-anime-turn-sprite\.svg[^}]*background-size:500% 300%[^}]*background-position:100% 100%/);
+  assert.doesNotMatch(css, /\.brand:hover \.brand-mark, \.footer-logo:hover \{ transform: rotate/);
+  assert.match(css, /\.brand:hover \.brand-mark,[^}]*\.company-logo\{transform:none;transition:none\}/);
+});
