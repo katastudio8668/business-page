@@ -443,3 +443,16 @@ test("Tinh Van Cac mobile app card links to Google Play with screenshot", () => 
   assert.match(css, /"tinhvan tinhvan tinhvan tinhvan tinhvan tinhvan"/);
   assert.match(css, /"nixus nixus tinhvan tinhvan"/);
 });
+
+test("Auvenir and Deloitte use supplied audit workspace images", () => {
+  const css = read("src/app/globals.css");
+  for (const [visual, file, position] of [
+    ["auvenir", "auvenir-audit.svg", "50% 42%"],
+    ["deloitte", "deloitte-audit.svg", "50% 45%"],
+  ]) {
+    const asset = read(`public/images/${file}`);
+    assert.match(css, new RegExp(`\\.art-${visual}\\{\\s*background-image:url\\("/images/${file}"\\) !important;\\s*background-size:cover !important;\\s*background-position:${position} !important;`));
+    assert.match(asset, /^<svg[^>]+width="1199" height="675"[^>]*><image[^>]+href="data:image\/webp;base64,/);
+    assert.ok(asset.length < 200_000, `${file} stays under 200KB`);
+  }
+});

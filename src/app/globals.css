@@ -3302,3 +3302,19 @@ html[data-theme="light"] .marquee-separator{--separator-gold:#9a741f}
   background-position:50% 45% !important;
   background-repeat:no-repeat !important;
 }
+
+/* Auvenir / Deloitte: supplied audit workspace dashboards replace the
+   striped Titan placeholders. Slightly above centre keeps each product
+   header and primary workflow visible when cards crop the 16:9 art. */
+.art-auvenir{
+  background-image:url("/images/auvenir-audit.svg") !important;
+  background-size:cover !important;
+  background-position:50% 42% !important;
+  background-repeat:no-repeat !important;
+}
+.art-deloitte{
+  background-image:url("/images/deloitte-audit.svg") !important;
+  background-size:cover !important;
+  background-position:50% 45% !important;
+  background-repeat:no-repeat !important;
+}
