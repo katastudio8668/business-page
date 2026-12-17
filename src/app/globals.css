@@ -3292,3 +3292,13 @@ html[data-theme="light"] .marquee-separator{--separator-gold:#9a741f}
   .project-grid{grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte" "xeleb" "makeup" "seoleo" "fourward" "nixus" "tinhvan"}
   .project-card:nth-child(14) .project-art{min-height:220px}
 }
+
+/* FlyMore: supplied aviation marketplace dashboard replaces the striped
+   Titan placeholder. Slightly above centre keeps the FlyMore header and
+   live auction visible when the wide card crops the 16:9 art. */
+.art-flymore{
+  background-image:url("/images/flymore-marketplace.svg") !important;
+  background-size:cover !important;
+  background-position:50% 45% !important;
+  background-repeat:no-repeat !important;
+}

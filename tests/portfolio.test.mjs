@@ -383,6 +383,14 @@ test("Hospital Command Center uses the supplied dashboard image", () => {
   assert.ok(asset.length < 300_000, "optimized dashboard image stays under 300KB");
 });
 
+test("FlyMore uses the supplied aviation marketplace image", () => {
+  const css = read("src/app/globals.css");
+  const asset = read("public/images/flymore-marketplace.svg");
+  assert.match(css, /\.art-flymore\{\s*background-image:url\("\/images\/flymore-marketplace\.svg"\) !important;\s*background-size:cover !important;\s*background-position:50% 45% !important;/);
+  assert.match(asset, /^<svg[^>]+width="1400" height="788"[^>]*><image[^>]+href="data:image\/webp;base64,/);
+  assert.ok(asset.length < 300_000, "optimized FlyMore image stays under 300KB");
+});
+
 test("banner scales with viewport height and never clips the headline", () => {
   const css = read("src/app/globals.css");
   // Hero grows past 100svh instead of fixed-height clipping under header.
