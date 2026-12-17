@@ -47,9 +47,8 @@ export function LangToggle() {
   );
 }
 
-/** Toggle the theme with the wave spreading from `origin` (viewport
- *  coordinates), used by the classic header theme button. */
-function toggleTheme(origin?: { x: number; y: number }) {
+/** Toggle the theme with a wave spreading from the header button. */
+export function toggleTheme(origin?: { x: number; y: number }) {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     const apply = () => {
       document.documentElement.dataset.theme = next; document.documentElement.style.colorScheme = next;

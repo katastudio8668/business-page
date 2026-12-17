@@ -2,54 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState} from "react";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
-import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
 import { useLang } from "@/components/preferences";
 import { DeskProp, KeyboardProp, LampProp, MacbookProp, MonitorMainProp, MonitorVerticalProp, MouseProp, PcProp, PhoneProp } from "@/components/hero-props";
-
-/* ---------- Product explorer (tabs) ---------- */
-export function ProductExplorer({ projects }: { projects: readonly Project[] }) {
-  const lang = useLang();
-  const [active, setActive] = useState(0);
-  const project = projects[active];
-  return (
-    <div className="explorer">
-      <div className="explorer-tabs" role="tablist" aria-label={lang === "en" ? "Explore products" : "Khám phá sản phẩm"} style={{ "--active": active } as React.CSSProperties}>
-        <span className="explorer-indicator" aria-hidden="true" />
-        {projects.map((item, index) => (
-          <button
-            key={item.number}
-            role="tab"
-            aria-selected={index === active}
-            className={index === active ? "explorer-tab is-active" : "explorer-tab"}
-            onClick={() => setActive(index)}
-            type="button"
-          >
-            <span>{item.number}</span>{item.name}
-          </button>
-        ))}
-      </div>
-      <div className="explorer-panel" role="tabpanel" key={project.number}>
-        <p className="explorer-eyebrow">{lang === "en" ? project.eyebrowEn : project.eyebrow}{project.status ? ` · ${(lang === "en" ? (project.statusEn ?? project.status) : project.status).toUpperCase()}` : ""}</p>
-        <h3>{project.name}</h3>
-        <p className="explorer-desc">{lang === "en" ? project.descriptionEn : project.description}</p>
-        <ul className="explorer-features">
-          {(lang === "en" ? project.featuresEn : project.features).map(feature => (
-            <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>
-          ))}
-        </ul>
-        <div className="explorer-foot">
-          <div className="cap-tags">{project.stack.map((tag, i) => <span key={tag}>{lang === "en" ? (project.stackEn?.[i] ?? tag) : tag}</span>)}</div>
-          {project.href ? (
-            <a className="button button-primary" href={project.href} target="_blank" rel="noopener noreferrer">
-              {lang === "en" ? "Open product" : "Mở sản phẩm"} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
-            </a>
-          ) : null}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ---------- Project estimator + brief builder ---------- */
 const projectTypes = [
@@ -80,7 +35,7 @@ export function Estimator() {
   const [typeId, setTypeId] = useState<string>("saas");
   const [scaleId, setScaleId] = useState<string>("standard");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(["auth", "dashboard"]));
-  const [copied, setCopied] = useState(false);
+  const [copyResult, setCopyResult] = useState<{ brief: string; state: "copied" | "failed" } | null>(null);
 
   const type = projectTypes.find(item => item.id === typeId) ?? projectTypes[0];
   const scale = scales.find(item => item.id === scaleId) ?? scales[1];
@@ -104,6 +59,7 @@ export function Estimator() {
     `Stack đề xuất: ${type.stack}`,
   ].join("\n"), [lang, type, scale, chosen, low, high]);
 
+  const copyState = copyResult?.brief === brief ? copyResult.state : "idle";
   const toggle = (id: string) => setSelected(prev => {
     const next = new Set(prev);
     if (next.has(id)) next.delete(id); else next.add(id);
@@ -115,9 +71,9 @@ export function Estimator() {
       <div className="estimator-controls">
         <fieldset>
           <legend>{L("Loại dự án", "Project type")}</legend>
-          <div className="choice-row">
+          <div className="choice-row" role="radiogroup" aria-label={L("Loại dự án", "Project type")}>
             {projectTypes.map(item => (
-              <button key={item.id} type="button" aria-pressed={typeId === item.id}
+              <button key={item.id} type="button" role="radio" aria-checked={typeId === item.id}
                 className={typeId === item.id ? "choice is-active" : "choice"}
                 onClick={() => setTypeId(item.id)}>{L(item.label, item.labelEn)}</button>
             ))}
@@ -137,21 +93,21 @@ export function Estimator() {
         </fieldset>
         <fieldset>
           <legend>{L("Quy mô", "Scale")}</legend>
-          <div className="choice-row">
+          <div className="choice-row" role="radiogroup" aria-label={L("Quy mô", "Scale")}>
             {scales.map(item => (
-              <button key={item.id} type="button" aria-pressed={scaleId === item.id}
+              <button key={item.id} type="button" role="radio" aria-checked={scaleId === item.id}
                 className={scaleId === item.id ? "choice is-active" : "choice"}
                 onClick={() => setScaleId(item.id)}>{L(item.label, item.labelEn)}</button>
             ))}
           </div>
         </fieldset>
       </div>
-      <div className="estimator-result" aria-live="polite">
+      <div className="estimator-result">
         <p className="estimator-label">{L("ƯỚC LƯỢNG SƠ BỘ", "ROUGH ESTIMATE")}</p>
-        <p className="estimator-weeks" key={`${low}-${high}`}>{low}–{high}{" "}<span>{L("tuần", "weeks")}</span></p>
+        <p className="estimator-weeks" aria-live="polite" key={`${low}-${high}`}>{low}–{high}{" "}<span>{L("tuần", "weeks")}</span></p>
         <div className="complexity">
           <div className="complexity-head"><span>{L("Độ phức tạp", "Complexity")}</span><span>{complexity}/100</span></div>
-          <div className="complexity-bar"><span style={{ width: `${complexity}%` }} /></div>
+          <div className="complexity-bar" role="progressbar" aria-label={L("Độ phức tạp", "Complexity")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={complexity}><span style={{ width: `${complexity}%` }} /></div>
         </div>
         <p className="estimator-stack">{L("Stack đề xuất", "Suggested stack")}: <strong>{lang === "en" ? type.stackEn : type.stack}</strong></p>
         <pre className="estimator-brief">{brief}</pre>
@@ -160,10 +116,11 @@ export function Estimator() {
             href={`mailto:${site.email}?subject=${encodeURIComponent(L("Brief dự án — ", "Project brief — ") + L(type.label, type.labelEn))}&body=${encodeURIComponent(brief + L("\n\nMô tả thêm về bài toán của chúng tôi:\n", "\n\nMore about our problem:\n"))}`}>
             {L("Gửi brief này", "Send this brief")} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" />
           </a>
-          <button className="button button-quiet" type="button"
-            onClick={() => { void navigator.clipboard?.writeText(brief); setCopied(true); }}>
-            <Copy size={15} aria-hidden="true" /> {copied ? L("Đã sao chép", "Copied") : L("Sao chép brief", "Copy brief")}
+          <button className="button button-quiet estimator-copy" type="button"
+            onClick={async () => { try { await navigator.clipboard.writeText(brief); setCopyResult({ brief, state: "copied" }); } catch { setCopyResult({ brief, state: "failed" }); } }}>
+            <Copy size={15} aria-hidden="true" /> {copyState === "copied" ? L("Đã sao chép", "Copied") : copyState === "failed" ? L("Không sao chép được", "Copy failed") : L("Sao chép brief", "Copy brief")}
           </button>
+          <span className="sr-only" role="status">{copyState === "copied" ? L("Brief đã được sao chép", "Brief copied") : copyState === "failed" ? L("Không sao chép được brief", "Could not copy the brief") : ""}</span>
         </div>
         <p className="estimator-note">{L("Ước lượng tham khảo để bắt đầu trao đổi — phạm vi và chi phí chính xác được chốt sau bước tìm hiểu bài toán.", "A rough estimate to start the conversation — exact scope and cost are confirmed after discovery.")}</p>
       </div>
@@ -319,10 +276,10 @@ export function RobotMascot() {
       <span className="ws-item ws-keyboard" aria-hidden="true"><KeyboardProp /></span>
       <span className="ws-item ws-mouse" aria-hidden="true"><MouseProp /></span>
       <span className={`hero-robot${facing ? " is-facing" : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
-        <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
-          aria-label={lang === "en" ? "KATA Robo seated at its desk, hover or focus to turn the chair toward you" : "KATA Robo ngồi làm việc, di chuột hoặc focus để robo quay ghế ra nhìn bạn"}>
+        <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave} onClick={() => setFacing(value => !value)} aria-pressed={facing}
+          aria-label={lang === "en" ? "Turn KATA Robo’s chair toward you" : "Quay ghế KATA Robo về phía bạn"}>
           <span className="robot-sprite-stack">
-            <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
+            <span ref={spriteRef} className="robot-sprite desk-sprite" aria-hidden="true" style={{ backgroundPosition: "0% 0%" }} />
           </span>
           <span className="robot-eyelid eyelid-left" aria-hidden="true" />
           <span className="robot-eyelid eyelid-right" aria-hidden="true" />

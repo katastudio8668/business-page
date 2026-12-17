@@ -8,8 +8,6 @@ export function ProjectCard({ project }: { project: Project }) {
     <>
       <div className={"project-art art-" + project.visual} aria-hidden="true">
         <span className="art-number">{project.number}</span>
-        {["tts","mcp","isofh","flymore","auvenir","deloitte"].includes(project.visual) ? <span className="art-caption">{project.visual === "mcp" ? "KATA MCP" : project.name}</span> : null}
-        {project.company ? <span className="company-badge">{project.company}</span> : null}
       </div>
       {project.visual === "rental" && <CardRobot sprite="/images/rental-robo-sprite.svg" label="KATA Rental Robo" />}
       {project.visual === "novel" && <CardRobot sprite="/images/novelos-robo-sprite.svg" label="NovelOS Robo" mode="transform72" />}
@@ -27,11 +25,11 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
     </>
   );
-  const cls = "project-card " + (project.featured ? "project-featured" : "");
+  const cls = "project-card " + (project.featured ? "project-featured " : "") + (project.href ? "project-linked" : "project-static") + (["rental", "novel"].includes(project.visual) ? " project-has-robot" : "");
   return project.href ? (
-    <a className={cls} href={project.href} target="_blank" rel="noopener noreferrer"
-      aria-label={"Khám phá " + project.name + " (mở tab mới) / Explore " + project.name + " (opens in a new tab)"}>
+    <a className={cls} href={project.href} target="_blank" rel="noopener noreferrer">
       {content}
+      <span className="sr-only"><T vi="(mở trong tab mới)" en="(opens in a new tab)" /></span>
     </a>
   ) : <article className={cls}>{content}</article>;
 }

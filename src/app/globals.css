@@ -2188,3 +2188,77 @@ html[data-theme="light"]{scrollbar-color:#b3a27c transparent}
  .hero-proof{display:none}
  .section-pad{padding:52px 0}
 }
+
+
+/* === Whole-page review pass ===
+   Light headline contrast, static-card affordance, spacing/whitespace,
+   estimator copy affordance, static stack labels, thumbnail cleanup,
+   logo/metrics/GitHub/slogan polish.  */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Light headline: keep every gradient stop dark enough over the city;
+   no pale blue tail, and a soft (seamless) scrim behind the copy. */
+html[data-theme="light"] .hero::before{background:linear-gradient(90deg,#fffffffdfa 0%,#fffffff7 24%,#ffffffeb 38%,#ffffffc9 50%,#ffffff8f 60%,#ffffff42 69%,transparent 78%) !important}
+html[data-theme="light"] .hero h1{color:#171106 !important;text-shadow:0 1px 0 #ffffffd9,0 8px 30px #ffffff99}
+html[data-theme="light"] .hero .gradient-text{background:linear-gradient(100deg,#6b2d08 0%,#92400e 48%,#713f12 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+html[data-theme="light"] .hero-foot p{color:#2f2a1e !important;text-shadow:0 1px 12px #ffffffcc}
+/* Static project cards must not look clickable; linked cards keep lift. */
+.project-static{cursor:default}
+.project-static:hover{transform:none !important;box-shadow:none !important;border-color:var(--line) !important}
+.project-static:hover .project-art{animation:none !important}
+.project-linked{cursor:pointer}
+.project-info{padding:28px 30px 30px}
+.project-has-robot .project-info{padding-right:118px}
+.project-card:not(.project-has-robot) .project-info{padding-right:30px}
+.project-info>p{max-width:62ch}
+/* Thumbnails: abstract art carries pattern, not a repeated title/badge. */
+.art-tts{background:repeating-linear-gradient(90deg,#ffffff2e 0 5px,transparent 5px 18px),radial-gradient(circle at 30% 30%,#c084fc,#7c3aed 42%,#1e1033 78%) !important;background-size:72px 46%,cover !important;background-position:center 58%,center !important;background-repeat:repeat-x,no-repeat !important}
+.art-isofh,.art-flymore,.art-auvenir,.art-deloitte{background-image:radial-gradient(circle at 50% 38%,#ffffff2b,transparent 55%),repeating-linear-gradient(135deg,#ffffff12 0 2px,transparent 2px 26px),linear-gradient(145deg,#ffffff14,transparent 55%) !important}
+/* Spacing/whitespace: equal-height content, tags anchored, less dead air. */
+.capabilities-list{align-items:stretch}
+.capability{height:100%}
+.capability>div{display:flex;flex-direction:column;height:100%}
+.capability .cap-tags{margin-top:auto;padding-top:18px}
+.process-grid{align-items:stretch}
+.process-card{height:100%}
+.process-card p{max-width:34ch}
+.section-heading-main p{max-width:68ch}
+.intro-layout{align-items:start}
+.intro-stats{list-style:none;margin:0;padding:0}
+.intro-stats>li{border-top:1px solid var(--line);padding-top:21px;display:flex;flex-direction:column;min-width:0}
+.intro-stats>li>span{font-size:10px;line-height:1.65;letter-spacing:.13em;font-weight:800;color:#aab3be}
+html[data-theme="light"] .intro-stats>li>span{color:#5d5747}
+/* Estimator: copy is a real secondary action in both themes. */
+.estimator-copy{background:#ffffff14 !important;border:1.5px solid #e3c07888 !important;color:#fef3c7 !important;backdrop-filter:none !important}
+.estimator-copy:hover{border-color:#fbbf24 !important;color:#fff !important}
+html[data-theme="light"] .estimator-copy{background:#fffdf6 !important;border-color:#7c4a12 !important;color:#2b1a0c !important}
+html[data-theme="light"] .estimator-copy:hover{background:#fff7e6 !important;color:#7c2d12 !important}
+.choice:focus-visible,.estimator-copy:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Stack labels are information, not buttons: flat list, no hover lift. */
+.stack-tags{list-style:none;margin:0;padding:0;gap:10px 22px}
+.stack-tags>li{padding:8px 0;border:0;border-bottom:1px solid var(--line);color:var(--text);font-size:15px;font-weight:700;cursor:default;transition:none}
+.stack-tags>li:hover{transform:none;color:var(--text)}
+html[data-theme="light"] .stack-tags>li{color:#2f2a1e}
+/* Logo/header balance + slogan legibility. */
+.header-inner{gap:28px}
+.brand{flex:none}
+.brand-logo{width:auto;max-width:196px;object-fit:contain}
+.footer-slogan{letter-spacing:.12em;line-height:1.7;text-wrap:balance}
+.footer-logo img{max-width:min(240px,56vw)}
+/* GitHub: three recent repos, meta anchored, no empty fourth slot. */
+.repo-grid{align-items:stretch;margin-top:0}
+.repo-card{height:100%;align-content:start}
+.repo-meta{margin-top:auto;padding-top:8px}
+@media(max-width:900px){
+ .project-has-robot .project-info{padding-right:104px}
+ .brand-logo{max-width:158px}
+ .stack-tags{gap:8px 16px}
+ .stack-tags>li{font-size:13px;padding:7px 0}
+}
+@media(max-width:620px){
+ .project-info,.project-card:not(.project-has-robot) .project-info{padding:24px}
+ .project-has-robot .project-info{padding-right:96px}
+ .intro-stats{gap:26px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .project-linked:hover,.repo-card:hover{transform:none !important}
+}
