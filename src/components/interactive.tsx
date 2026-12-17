@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
 import { useLang } from "@/components/preferences";
+import { ChairProp, DeskProp, KeyboardProp, LampProp, MacbookProp, MonitorMainProp, MonitorVerticalProp, MouseProp, PcProp, PhoneProp } from "@/components/hero-props";
 
 /* ---------- Product explorer (tabs) ---------- */
 export function ProductExplorer({ projects }: { projects: readonly Project[] }) {
@@ -276,14 +277,16 @@ export function RobotMascot() {
   return (
     <span className="ws-scene">
       <span className="ws-item ws-plant" aria-hidden="true" />
-      <span className="ws-item ws-desk" aria-hidden="true" />
-      <span className="ws-item ws-monitor-main" aria-hidden="true"><span className="screen screen-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
-      <span className="ws-item ws-monitor-vertical" aria-hidden="true"><span className="screen screen-matrix"><i>アイウエオカキクケコサシスセソタチツテトナニヌネノ</i><i>0123456789ABCDEF0123456789ABCDEF</i><i>カタカナマトリックスレインコード</i></span></span>
-      <span className="ws-item ws-cpu" aria-hidden="true" />
-      <span className="ws-item ws-macbook" aria-hidden="true"><span className="screen screen-terminal"><i>$ build</i><i>✓ compiled</i><i>$ deploy</i></span></span>
-      <span className="ws-item ws-phone" aria-hidden="true"><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
-      <span className="ws-item ws-keyboard" aria-hidden="true" />
-      <span className="ws-item ws-mouse" aria-hidden="true" />
+      <span className="ws-item ws-desk" aria-hidden="true"><DeskProp /></span>
+      <span className="ws-item ws-lamp" aria-hidden="true"><LampProp /></span>
+      <span className="ws-item ws-monitor-main" aria-hidden="true"><MonitorMainProp /><span className="screen screen-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
+      <span className="ws-item ws-monitor-vertical" aria-hidden="true"><MonitorVerticalProp /><span className="screen screen-matrix"><i>アイウエオカキクケコサシスセソタチツテトナニヌネノ</i><i>0123456789ABCDEF0123456789ABCDEF</i><i>カタカナマトリックスレインコード</i></span></span>
+      <span className="ws-item ws-cpu" aria-hidden="true"><PcProp /></span>
+      <span className="ws-item ws-macbook" aria-hidden="true"><MacbookProp /><span className="screen screen-terminal"><i>$ build</i><i>✓ compiled</i><i>$ deploy</i></span></span>
+      <span className="ws-item ws-phone" aria-hidden="true"><PhoneProp /><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
+      <span className="ws-item ws-keyboard" aria-hidden="true"><KeyboardProp /></span>
+      <span className="ws-item ws-mouse" aria-hidden="true"><MouseProp /></span>
+      <span className="ws-item ws-chair" aria-hidden="true"><ChairProp /></span>
       <span className={`hero-robot${facing ? " is-facing" : ""}${remote !== "idle" ? ` is-remote-${remote}` : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
         <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
           aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
