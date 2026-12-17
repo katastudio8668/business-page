@@ -1517,3 +1517,40 @@ html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
  .hero-atmosphere,.theme-cord{display:none !important}
 }
 @media(max-width:480px){.ws-desk{left:2%;width:96vw}.ws-monitor-main{left:13%;bottom:47vw;width:50vw}.ws-keyboard{left:27%;bottom:42.5vw;width:22vw}.hero-robot{width:46vw !important;right:27% !important}}
+
+/* Hero coherence pass: scale, anchoring, contact shadows, fit */
+.hero{height:100svh;max-height:100svh;overflow:hidden}
+.hero-inner{max-width:1280px}
+.hero h1{font-size:clamp(44px,min(5.6vw,9.5vh),84px) !important;line-height:1.04;max-width:min(640px,52vw);text-wrap:balance}
+.hero::before{background:linear-gradient(90deg,#ffffffe8 0%,#ffffffc9 36%,#ffffff59 55%,transparent 72%) !important}
+.hero-foot{max-width:min(560px,46vw) !important}
+.hero-foot p{color:#1e293b !important;font-weight:550}
+.ws-scene{overflow:hidden}
+.ws-item::after{content:"";position:absolute;left:8%;right:8%;bottom:-2%;height:7%;border-radius:50%;background:radial-gradient(ellipse,#1e293b59,transparent 72%);filter:blur(5px);z-index:-1}
+.ws-desk{left:54%;bottom:1.6%;width:44vw;filter:saturate(1.05) contrast(1.02) drop-shadow(-10px 14px 12px #33415540)}
+.ws-monitor-main{left:60.5%;bottom:23.6%;width:20vw}
+.ws-monitor-vertical{left:81.2%;bottom:23.6%;width:8.2vw}
+.ws-cpu{left:90.4%;bottom:23.4%;width:5.6vw}
+.ws-macbook{left:54.8%;bottom:23.2%;width:7.4vw}
+.ws-phone{left:79.6%;bottom:23.2%;width:1.7vw}
+.ws-keyboard{left:64.8%;bottom:21.2%;width:8.6vw;transform:none}
+.ws-mouse{left:74.2%;bottom:20.9%;width:1.5vw}
+.ws-item{filter:saturate(1.05) contrast(1.02) drop-shadow(-4px 6px 5px #33415538)}
+.hero-robot{width:min(390px,26vw) !important;right:17% !important;bottom:.4% !important}
+.theme-cord{opacity:.22 !important}
+.theme-cord.is-grab,.theme-cord.is-pull{opacity:.55 !important}
+.theme-cord .cord-shadow{display:none}
+.theme-cord .cord-core{stroke:#92702f;stroke-width:1}
+.theme-cord .cord-braid-a,.theme-cord .cord-braid-b{stroke-dasharray:none;stroke-width:.45;opacity:.55}
+@media(max-width:900px){
+ .hero h1{font-size:clamp(38px,10vw,56px) !important;max-width:92vw}
+ .hero-foot{max-width:92vw !important}
+ .hero::before{background:linear-gradient(180deg,#fffffff0 0%,#ffffffd9 52%,transparent 78%) !important}
+ .ws-desk{left:6%;bottom:.5%;width:90vw}
+ .ws-monitor-main{left:20%;bottom:42vw;width:42vw}
+ .ws-keyboard{left:33%;bottom:38.5vw;width:18vw}
+ .ws-monitor-vertical,.ws-cpu,.ws-macbook,.ws-phone,.ws-mouse,.ws-lamp,.ws-plant{display:none !important}
+ .hero-robot{width:min(230px,52vw) !important;right:24% !important;bottom:0 !important}
+ .theme-cord,.hero-atmosphere .glow-one,.hero-atmosphere .glow-two,.hero-lines,.hero-orbit,.parallax-orb,.particle-sphere,.chrono-clock,.depth-chip{display:none !important}
+}
+@media(max-width:480px){.ws-desk{left:1%;width:98vw}.ws-monitor-main{left:15%;bottom:46vw;width:48vw}.ws-keyboard{left:30%;bottom:42vw;width:21vw}.hero-robot{width:56vw !important;right:22% !important}}
