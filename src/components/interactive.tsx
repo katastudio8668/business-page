@@ -148,7 +148,7 @@ export function Estimator() {
       </div>
       <div className="estimator-result" aria-live="polite">
         <p className="estimator-label">{L("ƯỚC LƯỢNG SƠ BỘ", "ROUGH ESTIMATE")}</p>
-        <p className="estimator-weeks" key={`${low}-${high}`}>{low}–{high}<span> {L("tuần", "weeks")}</span></p>
+        <p className="estimator-weeks" key={`${low}-${high}`}>{low}–{high}{" "}<span>{L("tuần", "weeks")}</span></p>
         <div className="complexity">
           <div className="complexity-head"><span>{L("Độ phức tạp", "Complexity")}</span><span>{complexity}/100</span></div>
           <div className="complexity-bar"><span style={{ width: `${complexity}%` }} /></div>
