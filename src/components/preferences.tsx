@@ -16,10 +16,41 @@ export function T({ vi, en }: { vi: string; en: string }) {
   );
 }
 
+const LANGUAGE_TITLES: Record<Lang, string> = {
+  vi: "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số",
+  en: "KATA Studio | Software, AI & Digital Transformation",
+};
+
+function currentLang(): Lang {
+  return document.documentElement.dataset.lang === "en" ? "en" : "vi";
+}
+
+function storedLang(): Lang {
+  try {
+    return localStorage.getItem("kata-lang") === "en" ? "en" : "vi";
+  } catch {
+    return currentLang();
+  }
+}
+
+/** Keep every language surface in agreement: CSS state, the document's
+ *  declared language, the browser-tab title, persistence and React state. */
+function syncLanguage(next: Lang, options: { persist?: boolean; flush?: boolean } = {}) {
+  document.documentElement.dataset.lang = next;
+  document.documentElement.lang = next;
+  document.title = LANGUAGE_TITLES[next];
+  if (options.persist) {
+    try { localStorage.setItem("kata-lang", next); } catch { /* private mode */ }
+  }
+  const notify = () => window.dispatchEvent(new Event("kata-lang"));
+  if (options.flush) flushSync(notify);
+  else notify();
+}
+
 export function useLang(): Lang {
   return useSyncExternalStore(
     callback => { window.addEventListener("kata-lang", callback); return () => window.removeEventListener("kata-lang", callback); },
-    () => (document.documentElement.dataset.lang === "en" ? "en" : "vi"),
+    currentLang,
     () => "vi",
   );
 }
@@ -56,22 +87,32 @@ export function LangToggle() {
   const switching = useRef(false);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    // Hydration: server snapshot is VI; re-sync client components to persisted EN on first load.
-    window.dispatchEvent(new Event("kata-lang"));
-    document.title = document.documentElement.dataset.lang === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
+    // Hydration starts from the VI server snapshot. Reconcile React, aria
+    // state, <html lang> and the tab title with storage on first load, on
+    // bfcache restore, and when another tab changes the preference.
+    const syncFromStorage = () => syncLanguage(storedLang());
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === "kata-lang" || event.key === null) syncFromStorage();
+    };
+    syncFromStorage();
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", syncFromStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", syncFromStorage);
+    };
   }, []);
-  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
-    if (switching.current) return;
-    const toggleEl = event.currentTarget;
-    const next: Lang = document.documentElement.dataset.lang === "en" ? "vi" : "en";
+  const choose = (next: Lang) => (event: React.MouseEvent<HTMLButtonElement>) => {
+    // Clicking the already-active language is deliberately a no-op: it must
+    // not toggle to the other language or replay the text morph.
+    if (switching.current || next === currentLang()) return;
+    const toggleEl = event.currentTarget.closest<HTMLElement>(".lang-toggle");
+    if (!toggleEl) return;
+    const gearEl = toggleEl.querySelector<HTMLElement>(".lang-gear");
     const apply = () => {
-      document.documentElement.dataset.lang = next;
-      document.documentElement.lang = next;
-      document.title = next === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
-      try { localStorage.setItem("kata-lang", next); } catch { /* private mode */ }
       // Flush client-rendered text (estimator, FAQ, hero billing) in the
       // same frame, so the new snapshot already holds the new language.
-      flushSync(() => window.dispatchEvent(new Event("kata-lang")));
+      syncLanguage(next, { persist: true, flush: true });
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
     const blocks = visibleTextBlocks();
@@ -85,8 +126,9 @@ export function LangToggle() {
         el.style.removeProperty("--lang-delay");
         el.style.removeProperty("view-transition-name");
       });
-      root.classList.remove("lang-transitioning", "lang-leaving", "lang-entering");
+      root.classList.remove("lang-transitioning", "lang-leaving", "lang-entering", "lang-to-en", "lang-to-vi");
       toggleEl.style.removeProperty("view-transition-name");
+      gearEl?.style.removeProperty("view-transition-name");
       switching.current = false;
       setBusy(false);
     };
@@ -98,10 +140,11 @@ export function LangToggle() {
       // drift out while new words blur in, morphing position and size.
       // The root snapshot stays still, so imagery never flashes.
       blocks.forEach((el, i) => el.style.setProperty("view-transition-name", `kata-lang-${i}`));
-      // The toggle morphs too, so its gear crossfades to the new side
-      // instead of snapping when the snapshots lift.
+      // The toggle morphs too. The gear gets a separate snapshot so its
+      // group can slide to the other side while the image pair rotates.
       toggleEl.style.setProperty("view-transition-name", "kata-lang-toggle");
-      root.classList.add("lang-transitioning");
+      gearEl?.style.setProperty("view-transition-name", "kata-lang-gear");
+      root.classList.add("lang-transitioning", next === "en" ? "lang-to-en" : "lang-to-vi");
       try {
         const transition = doc.startViewTransition(apply);
         transition.finished.then(cleanup, cleanup);
@@ -127,11 +170,25 @@ export function LangToggle() {
     }, 380);
   };
   return (
-    <button type="button" className="pref-toggle lang-toggle" onClick={toggle} aria-busy={busy}
-      aria-label={lang === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}>
-      <span className={lang === "vi" ? "is-on" : ""}>VI</span>
-      <span className={lang === "en" ? "is-on" : ""}>EN</span>
-    </button>
+    <div className="pref-toggle lang-toggle" role="group" aria-busy={busy}
+      aria-label={lang === "en" ? "Language" : "Ngôn ngữ"}
+      title={lang === "en" ? "Language" : "Ngôn ngữ"}>
+      <span className="lang-gear" aria-hidden="true" />
+      <button type="button" lang="vi" onClick={choose("vi")}
+        className={`lang-option${lang === "vi" ? " is-on" : ""}`}
+        aria-pressed={lang === "vi"}
+        aria-label={lang === "en" ? "Vietnamese" : "Tiếng Việt"}
+        title={lang === "vi" ? "Đang dùng tiếng Việt" : "Switch to Vietnamese"}>
+        VI
+      </button>
+      <button type="button" lang="en" onClick={choose("en")}
+        className={`lang-option${lang === "en" ? " is-on" : ""}`}
+        aria-pressed={lang === "en"}
+        aria-label={lang === "en" ? "English" : "Tiếng Anh"}
+        title={lang === "en" ? "Current language: English" : "Chuyển sang tiếng Anh"}>
+        EN
+      </button>
+    </div>
   );
 }
 

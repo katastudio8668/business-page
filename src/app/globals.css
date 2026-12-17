@@ -2290,21 +2290,30 @@ html[data-theme="light"] .theme-gear-btn .theme-icon-moon{color:#7a5a12}
    The active VI/EN circle is a toothed gold gear that slides across and
    turns a half revolution, matching the theme gear button. */
 .lang-toggle{padding:3px;gap:6px}
-.lang-toggle span{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px #e3c07833;transition:color .35s,box-shadow .35s}
-.lang-toggle span.is-on{box-shadow:none}
-.lang-toggle::before{top:50%;bottom:auto;left:3px;width:36px;height:36px;margin-top:-18px;border-radius:0;
-  background:radial-gradient(circle,#f6e3bb 0 50%,#c9a45c 51% 66%,#e3c078 67% 82%,#a97f2f 100%);
+.lang-toggle .lang-option{position:relative;z-index:1;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;box-shadow:none;color:#a7b0ba;font:inherit;font-size:12px;font-weight:900;letter-spacing:.06em;cursor:pointer;transition:color .35s}
+html[data-theme="light"] .lang-toggle .lang-option{color:#5d5747}
+.lang-toggle .lang-option:hover{color:var(--text)}
+.lang-toggle .lang-option.is-on,html[data-theme="light"] .lang-toggle .lang-option.is-on{border:0;box-shadow:none;color:#241d0d;cursor:default}
+.lang-toggle .lang-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lang-toggle::before{content:none;display:none}
+.lang-gear{position:absolute;z-index:0;top:50%;left:3px;width:36px;height:36px;margin-top:-18px;border:0;border-radius:0;box-shadow:none;pointer-events:none;
+  background:radial-gradient(circle,#f6e3bb 0 48%,transparent 49%),conic-gradient(from 20deg,#fff3c4 0 14%,#b98c34 14% 36%,#e3c078 36% 50%,#fff3c4 50% 64%,#b98c34 64% 86%,#e3c078 86% 100%);
   clip-path:polygon(90.5% 43.6%,99.8% 45.6%,99.8% 54.4%,90.5% 56.4%,88.3% 64.7%,95.3% 71.1%,91.0% 78.7%,81.9% 75.8%,75.8% 81.9%,78.7% 91.0%,71.1% 95.3%,64.7% 88.3%,56.4% 90.5%,54.4% 99.8%,45.6% 99.8%,43.6% 90.5%,35.3% 88.3%,28.9% 95.3%,21.3% 91.0%,24.2% 81.9%,18.1% 75.8%,9.0% 78.7%,4.7% 71.1%,11.7% 64.7%,9.5% 56.4%,0.2% 54.4%,0.2% 45.6%,9.5% 43.6%,11.7% 35.3%,4.7% 28.9%,9.0% 21.3%,18.1% 24.2%,24.2% 18.1%,21.3% 9.0%,28.9% 4.7%,35.3% 11.7%,43.6% 9.5%,45.6% 0.2%,54.4% 0.2%,56.4% 9.5%,64.7% 11.7%,71.1% 4.7%,78.7% 9.0%,75.8% 18.1%,81.9% 24.2%,91.0% 21.3%,95.3% 28.9%,88.3% 35.3%);
   transition:transform .6s cubic-bezier(.34,1.25,.4,1),filter .3s}
-html[data-lang="en"] .lang-toggle::before{transform:translateX(calc(100% + 6px)) rotate(180deg)}
-.lang-toggle:hover::before{filter:brightness(1.08)}
-.lang-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-/* Snapshot must hold the gear at its final side, not mid-slide. */
-html.lang-transitioning .lang-toggle::before,html.lang-transitioning .lang-toggle span{transition:none}
+html[data-lang="en"] .lang-gear{transform:translateX(calc(100% + 6px)) rotate(180deg)}
+.lang-toggle:hover .lang-gear{filter:brightness(1.08)}
+/* The live gear holds its final side during capture; its named snapshot
+   group slides across while the image pair rotates a half revolution. */
+html.lang-transitioning .lang-gear,html.lang-transitioning .lang-toggle .lang-option{transition:none}
 html.lang-transitioning::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 html.lang-transitioning::view-transition-old(*){animation:kata-lang-vt-out .48s cubic-bezier(.4,0,.2,1) both}
 html.lang-transitioning::view-transition-new(*){animation:kata-lang-vt-in .62s cubic-bezier(.22,1,.36,1) both}
 html.lang-transitioning::view-transition-old(root),html.lang-transitioning::view-transition-new(root){animation:none}
+html.lang-transitioning::view-transition-old(kata-lang-gear),html.lang-transitioning::view-transition-new(kata-lang-gear){animation:none;mix-blend-mode:normal}
+html.lang-transitioning.lang-to-en::view-transition-image-pair(kata-lang-gear){animation:kata-lang-gear-to-en .62s cubic-bezier(.34,1.25,.4,1) both}
+html.lang-transitioning.lang-to-vi::view-transition-image-pair(kata-lang-gear){animation:kata-lang-gear-to-vi .62s cubic-bezier(.34,1.25,.4,1) both}
+@keyframes kata-lang-gear-to-en{from{transform:rotate(0)}to{transform:rotate(180deg)}}
+@keyframes kata-lang-gear-to-vi{from{transform:rotate(0)}to{transform:rotate(-180deg)}}
 @keyframes kata-lang-vt-out{to{opacity:0;filter:blur(5px);transform:translateY(-7px)}}
 @keyframes kata-lang-vt-in{from{opacity:0;filter:blur(7px);transform:translateY(11px)}}
 html.lang-leaving .lang-anim{animation:kata-lang-out .24s ease-in both;animation-delay:var(--lang-delay,0ms)}
@@ -2312,7 +2321,7 @@ html.lang-entering .lang-anim{animation:kata-lang-in .46s cubic-bezier(.22,1,.36
 @keyframes kata-lang-out{to{opacity:0;filter:blur(6px);transform:translateY(-6px)}}
 @keyframes kata-lang-in{from{opacity:0;filter:blur(7px);transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){
-  .lang-toggle::before{transition:none}
+  .lang-gear{transition:none}
   html.lang-leaving .lang-anim,html.lang-entering .lang-anim{animation:none}
 }
 
@@ -2324,3 +2333,17 @@ html.lang-entering .lang-anim{animation:kata-lang-in .46s cubic-bezier(.22,1,.36
 html[data-theme="light"] .header-cta:hover,html[data-theme="light"] .header-cta:focus-visible{border-color:#b98c34;box-shadow:0 0 0 1px #d9ad4d55,0 0 12px #d9ad4d55,0 0 26px #d9ad4d2e,inset 0 0 10px #d9ad4d1a}
 html[data-theme="light"] .header-cta::after{background:radial-gradient(ellipse at center,#d9ad4d80 0%,#e3c07840 42%,transparent 72%)}
 @media(prefers-reduced-motion:reduce){.header-cta,.header-cta::after{transition:none}}
+
+/* Consultation neon: CodePen orbit runner + layered tube glow */
+@property --cta-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.header-cta{line-height:1;justify-content:center}
+.header-cta>span{margin:0;line-height:1;display:inline-flex;align-items:center}
+.header-cta .btn-icon{display:block;flex:none;transform:none!important;transition:filter .35s ease}
+.header-cta::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--cta-angle),transparent 0 58%,#e3c07855 68%,#fff3cf 78%,#f6d98c 84%,#e3c07855 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.header-cta:hover,.header-cta:focus-visible{color:#ffe9b8;text-shadow:0 0 6px #f6d98c88,0 0 14px #e3c07855;box-shadow:0 0 4px #ffe9b8aa,0 0 10px #f6d98c99,0 0 22px #e3c07866,0 0 42px #e3c07833,inset 0 0 4px #ffe9b866,inset 0 0 14px #e3c07833}
+.header-cta:hover::before,.header-cta:focus-visible::before{opacity:1;animation:cta-orbit 1.8s linear infinite}
+.header-cta:hover .btn-icon,.header-cta:focus-visible .btn-icon{filter:drop-shadow(0 0 4px #f6d98c)}
+.header-cta:hover::after,.header-cta:focus-visible::after{opacity:1}
+@keyframes cta-orbit{to{--cta-angle:360deg}}
+html[data-theme="light"] .header-cta:hover,html[data-theme="light"] .header-cta:focus-visible{color:#7c5a12;text-shadow:0 0 5px #d9ad4d66;box-shadow:0 0 4px #d9ad4d88,0 0 12px #d9ad4d66,0 0 26px #d9ad4d38,inset 0 0 12px #d9ad4d26}
+@media(prefers-reduced-motion:reduce){.header-cta::before{animation:none!important}}

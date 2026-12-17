@@ -133,3 +133,22 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   assert.match(page, /api\.github\.com\/users\/katastudio8668\/repos/);
   assert.match(page, /revalidate: 3600/);
 });
+
+test("language options do not toggle when active and stay synced on reload", () => {
+  const preferences = read("src/components/preferences.tsx");
+  const layout = read("src/app/layout.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(preferences, /next === currentLang\(\)/);
+  assert.match(preferences, /aria-pressed=\{lang === "vi"\}/);
+  assert.match(preferences, /aria-pressed=\{lang === "en"\}/);
+  assert.match(preferences, /document\.documentElement\.lang = next/);
+  assert.match(preferences, /document\.title = LANGUAGE_TITLES\[next\]/);
+  assert.match(preferences, /addEventListener\("storage"/);
+  assert.match(preferences, /addEventListener\("pageshow"/);
+  assert.match(layout, /document\.title=l==='en'/);
+  assert.match(css, /\.lang-toggle \.lang-option\{[^}]*border:0;[^}]*box-shadow:none/);
+  assert.match(css, /\.lang-gear\{[^}]*border:0;[^}]*box-shadow:none/);
+  assert.match(css, /html\[data-lang="en"\] \.lang-gear\{transform:translateX\(calc\(100% \+ 6px\)\) rotate\(180deg\)\}/);
+  assert.match(preferences, /view-transition-name", "kata-lang-gear"/);
+  assert.match(css, /::view-transition-image-pair\(kata-lang-gear\)/);
+});
