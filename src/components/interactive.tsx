@@ -315,14 +315,14 @@ export function RobotMascot() {
         <span className="bill-side"><b className="bill-logo">K</b><i /><i /><i className="on" /><i /><i /><i /></span>
         <span className="bill-main">
           <span className="bill-head"><b>Gói dịch vụ</b><em>Chuyên nghiệp</em></span>
-          <span className="bill-cards"><i className="bill-card"><small>Cơ bản</small><b>$19</b><u /></i><i className="bill-card current"><small>Chuyên nghiệp</small><b>$39</b><u /></i><i className="bill-card"><small>Doanh nghiệp</small><b>$69</b><u /></i></span>
+          <span className="bill-cards"><i className="bill-card"><small>Cơ bản</small><b>$19<small>/tháng</small></b><u /></i><i className="bill-card current"><small>Chuyên nghiệp</small><b>$39<small>/tháng</small></b><u /></i><i className="bill-card"><small>Doanh nghiệp</small><b>$69<small>/tháng</small></b><u /></i></span>
           <span className="bill-table"><i className="bill-row head"><b>Lịch sử thanh toán</b><b>Kỳ</b><b>Trạng thái</b></i><i className="bill-row"><b>Chuyên nghiệp</b><b>Tháng này</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>Chuyên nghiệp</b><b>Tháng trước</b><em className="paid">Đã thanh toán</em></i></span>
         </span>
       </span></span>
       <span className="ws-item ws-monitor-vertical" aria-hidden="true"><MonitorVerticalProp /><span className="screen screen-billing-v">
         <span className="billv-head"><b className="bill-logo">K</b><b>Gói dịch vụ</b></span>
-        <i className="billv-plan"><small>Gói hiện tại</small><b>Chuyên nghiệp</b><strong>$39</strong><u /></i>
-        <span className="billv-prices"><i><b>Cơ bản</b><em>$19</em></i><i className="current"><b>Chuyên nghiệp</b><em>$39</em></i><i><b>Doanh nghiệp</b><em>$69</em></i></span>
+        <i className="billv-plan"><small>Gói hiện tại</small><b>Chuyên nghiệp</b><strong>$39<small>/tháng</small></strong><u /></i>
+        <span className="billv-prices"><i><b>Cơ bản</b><em>$19/tháng</em></i><i className="current"><b>Chuyên nghiệp</b><em>$39/tháng</em></i><i><b>Doanh nghiệp</b><em>$69/tháng</em></i></span>
         <span className="billv-list"><i><b>Lịch sử thanh toán</b><em className="paid">Đã thanh toán</em></i><i><b>Kỳ tiếp theo</b><em className="due">Sắp tới</em></i></span>
         <i className="billv-btn">Quản lý gói</i>
       </span></span>

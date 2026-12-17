@@ -1984,3 +1984,54 @@ html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;r
 .eyelid-left{left:37.2%}.eyelid-right{left:55.9%}
 .hero-robot.is-facing.eyes-half .robot-eyelid{transform:scaleY(.52)}
 .hero-robot.is-facing.eyes-happy .robot-eyelid{background:transparent;box-shadow:none}
+
+/* === Perspective + floor contact: one floor line, one desk plane ===
+   Desk 68% wide at left:15% ends at 83%; drawer side face ends ~77.4%,
+   so the PC stands on the floor right of the desk and the plant sits
+   behind it at the window corner. Desk feet, drawer plinth, PC feet,
+   plant pot and robot casters all land on the ~1-2% floor line with
+   contact shadows. Anglepoise lamp base sits on the right end of the
+   desktop, shade clear of the vertical billing monitor. */
+.ws-scene::after{content:"";position:absolute;left:12%;right:0;bottom:0;height:6%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#1e293b40,transparent 72%);filter:blur(9px)}
+.ws-desk{left:15%;bottom:.8%;width:68%;z-index:2}
+.ws-desk::after{display:block;left:3%;right:3%;bottom:-.5%;height:3.5%}
+.ws-macbook{left:20%;bottom:29.6%;width:12.5%;z-index:4}
+.ws-monitor-main{left:32%;bottom:29.5%;width:36%;z-index:3}
+.ws-monitor-vertical{left:70%;bottom:29.5%;width:11.5%;z-index:4}
+.ws-phone{left:66.8%;bottom:29.6%;width:3.4%;z-index:5}
+.ws-lamp{display:block !important;left:74%;bottom:29.3%;width:11%;aspect-ratio:260/440;z-index:5}
+.ws-keyboard{left:42%;bottom:24.7%;width:19%;z-index:4;transform:perspective(700px) rotateX(42deg);transform-origin:50% 100%}
+.ws-mouse{left:62%;bottom:24.6%;width:4.6%;z-index:4;transform:perspective(500px) rotateX(30deg);transform-origin:50% 100%}
+.ws-cpu{left:79.5%;bottom:1%;width:9%;z-index:3}
+.ws-cpu::after{display:block;left:2%;right:2%;bottom:-2%;height:5.5%}
+.ws-plant{left:84%;bottom:1.2%;width:16%;z-index:1}
+.ws-plant::after{display:block;left:18%;right:18%;bottom:-1.5%;height:5%}
+.ws-scene .hero-robot{left:39%;width:27% !important;bottom:.8% !important;z-index:6}
+/* Lamp light: on only in dark theme, off in light theme. */
+html[data-theme="light"] .lamp-cone{opacity:0 !important}
+html[data-theme="dark"] .lamp-cone{opacity:.42 !important}
+.lamp-svg{transition:filter .65s ease}
+html[data-theme="light"] .lamp-svg{filter:saturate(.82) brightness(.97)}
+html[data-theme="dark"] .lamp-svg{filter:drop-shadow(0 0 16px #f59e0b66)}
+/* Billing: price cycle shown, text never cut */
+.bill-card{padding:3.5% 4%;min-width:0}
+.bill-card small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bill-card b{font-size:clamp(6px,.78vw,12px);letter-spacing:-.03em;white-space:nowrap}
+.bill-card b small{font-size:.62em;font-weight:600;color:#64748b;letter-spacing:0;text-transform:none}
+.bill-head b,.bill-head em{white-space:nowrap}
+.bill-row b,.bill-row em{white-space:nowrap}
+.billv-plan strong small{font-size:.6em;font-weight:600;color:#64748b}
+.billv-prices i{flex-direction:column;align-items:flex-start;gap:.12em}
+.billv-prices b,.billv-prices em{white-space:nowrap}
+.billv-list b{font-size:.96em;letter-spacing:-.02em;white-space:nowrap;overflow:visible;text-overflow:clip}
+/* Laptop code fits inside the MacBook screen at every size */
+.screen-laptop-code{left:18.5%;top:12.5%;width:63%;height:51%;padding:3% 4%;font-size:clamp(3px,.34vw,5px);line-height:1.55;letter-spacing:-.04em}
+.screen-laptop-code i{max-width:100%}
+@media(max-width:900px){
+ .ws-lamp,.ws-cpu,.ws-monitor-vertical,.ws-macbook,.ws-phone,.ws-mouse{display:none !important}
+ .ws-desk{left:4%;bottom:0;width:92%}
+ .ws-monitor-main{left:27%;bottom:36.7%;width:46%}
+ .ws-keyboard{left:39%;bottom:29.8%;width:24%}
+ .ws-plant{left:80%;bottom:1%;width:17%}
+ .ws-scene .hero-robot{left:40%;width:30% !important;bottom:0 !important}
+}

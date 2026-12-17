@@ -6,11 +6,16 @@ export function DeskProp() {
   return (<svg className="prop-svg" viewBox="0 0 700 320" aria-hidden="true">
     <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stopColor="#b57943"/><stop offset=".5" stopColor="#d29a5b"/><stop offset="1" stopColor="#9c6535"/></linearGradient>
     <linearGradient id="woodEdge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8a552c"/><stop offset="1" stopColor="#65401f"/></linearGradient></defs>
-    <ellipse cx="350" cy="306" rx="320" ry="14" fill="#000" opacity=".18"/>
-    <path d="M70 132 L92 300 h24 L104 146Z" fill="#26303d"/><path d="M600 132 L584 300 h24 L630 146Z" fill="#1d2632"/>
-    <rect x="82" y="290" width="58" height="10" rx="5" fill="#111827"/><rect x="562" y="290" width="58" height="10" rx="5" fill="#111827"/>
-    <rect x="470" y="150" width="150" height="140" rx="8" fill="#7c4f2a"/>
-    {[0,1,2].map(i=><g key={i}><rect x="484" y={162+i*44} width="122" height="36" rx="6" fill="#96633a" stroke="#5f3c1e" strokeWidth="2"/><rect x="526" y={176+i*44} width="38" height="7" rx="3.5" fill="#e7c27d"/></g>)}
+    <ellipse cx="350" cy="311" rx="326" ry="10" fill="#000" opacity=".22"/>
+    <path d="M70 132 L90 306 h26 L104 146Z" fill="#26303d"/><path d="M104 146 L116 306 h-14 L92 150Z" fill="#141c28"/>
+    <rect x="78" y="300" width="62" height="11" rx="5" fill="#111827"/>
+    {/* Drawer cabinet: front face plus a darker right side face so it
+        reads in the same perspective as the trapezoid desktop, and its
+        plinth lands on the same floor line as the desk feet. */}
+    <path d="M620 156 L644 142 L644 292 L620 306Z" fill="#5f3c1e"/>
+    <rect x="470" y="148" width="150" height="158" rx="8" fill="#7c4f2a"/>
+    {[0,1,2].map(i=><g key={i}><rect x="484" y={160+i*48} width="122" height="40" rx="6" fill="#96633a" stroke="#5f3c1e" strokeWidth="2"/><rect x="526" y={176+i*48} width="38" height="7" rx="3.5" fill="#e7c27d"/></g>)}
+    <rect x="470" y="298" width="150" height="8" rx="3" fill="#4a2e15"/>
     <rect x="118" y="154" width="330" height="18" rx="5" fill="#3b4656"/><circle cx="150" cy="163" r="4" fill="#fbbf24"/><circle cx="170" cy="163" r="4" fill="#38bdf8"/>
     <path d="M18 104 L682 104 L650 144 L48 144Z" fill="url(#wood)"/><path d="M18 104 L682 104 L668 122 L34 122Z" fill="#f3c98b" opacity=".38"/>
     <path d="M48 144 L650 144 L642 162 L56 162Z" fill="url(#woodEdge)"/>
@@ -41,17 +46,34 @@ export function MonitorVerticalProp() {
   </svg>);
 }
 export function LampProp() {
+  /* Anglepoise desk lamp (CodePen CSS-art technique, original drawing):
+     heavy round base on the desk, twin parallel arms with exposed
+     springs and disc joints, conical shade tilted down over the desk. */
   return (<svg className="prop-svg lamp-svg" viewBox="0 0 260 440" aria-hidden="true">
     <defs><radialGradient id="bulb"><stop offset="0" stopColor="#fff7cc"/><stop offset=".55" stopColor="#fde68a"/><stop offset="1" stopColor="#f59e0b" stopOpacity="0"/></radialGradient>
-    <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stopColor="#f59e0b"/><stop offset=".55" stopColor="#b45309"/><stop offset="1" stopColor="#78350f"/></linearGradient></defs>
-    <path className="lamp-cone" d="M150 92 L252 330 L92 330Z" fill="#fde68a" opacity=".16"/>
-    <ellipse cx="62" cy="420" rx="56" ry="12" fill="#111827"/><rect x="28" y="402" width="68" height="16" rx="8" fill="#26303d"/>
-    <path d="M62 404 L96 236" stroke="#1f2937" strokeWidth="15" strokeLinecap="round"/><path d="M96 236 L158 112" stroke="#26303d" strokeWidth="13" strokeLinecap="round"/>
-    <path d="M72 382 L104 252" stroke="#fbbf24" strokeWidth="3" strokeDasharray="5 7" opacity=".8"/>
-    <circle cx="62" cy="404" r="14" fill="#374151" stroke="#fbbf24" strokeWidth="3"/><circle cx="96" cy="236" r="16" fill="#374151" stroke="#fbbf24" strokeWidth="3"/><circle cx="158" cy="112" r="13" fill="#374151" stroke="#fbbf24" strokeWidth="3"/>
-    <path d="M132 70 L214 118 L176 176 L104 124Z" fill="url(#shade)" stroke="#451a03" strokeWidth="3" strokeLinejoin="round"/>
-    <ellipse cx="158" cy="148" rx="42" ry="20" fill="url(#bulb)" transform="rotate(34 158 148)"/>
-    <circle cx="158" cy="146" r="17" fill="#fff7cc"/>
+    <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stopColor="#fbbf24"/><stop offset=".5" stopColor="#d97706"/><stop offset="1" stopColor="#92400e"/></linearGradient></defs>
+    <path className="lamp-cone" d="M196 150 L116 356 L252 356Z" fill="#fde68a" opacity=".16"/>
+    <ellipse cx="205" cy="428" rx="52" ry="9" fill="#000" opacity=".25"/>
+    <path d="M158 424 Q205 404 252 424 L246 436 Q205 446 164 436Z" fill="#1f2937"/>
+    <ellipse cx="205" cy="418" rx="46" ry="11" fill="#374151"/><ellipse cx="205" cy="414" rx="34" ry="8" fill="#4b5563"/>
+    {/* lower twin arms: base joint up-left to elbow */}
+    <path d="M196 408 L142 258" stroke="#1f2937" strokeWidth="9" strokeLinecap="round"/>
+    <path d="M214 408 L160 258" stroke="#26303d" strokeWidth="9" strokeLinecap="round"/>
+    {/* upper twin arms: elbow up-right to shade joint */}
+    <path d="M142 248 L188 116" stroke="#1f2937" strokeWidth="9" strokeLinecap="round"/>
+    <path d="M160 248 L206 116" stroke="#26303d" strokeWidth="9" strokeLinecap="round"/>
+    {/* exposed springs alongside each arm pair */}
+    <path d="M222 396 L176 268" stroke="#fbbf24" strokeWidth="3" strokeDasharray="5 6" opacity=".85"/>
+    <path d="M128 240 L176 128" stroke="#fbbf24" strokeWidth="3" strokeDasharray="5 6" opacity=".85"/>
+    {/* disc joints with brass pivots */}
+    <circle cx="205" cy="408" r="15" fill="#374151" stroke="#fbbf24" strokeWidth="3"/><circle cx="205" cy="408" r="5" fill="#fbbf24"/>
+    <circle cx="151" cy="253" r="16" fill="#374151" stroke="#fbbf24" strokeWidth="3"/><circle cx="151" cy="253" r="5" fill="#fbbf24"/>
+    <circle cx="197" cy="112" r="13" fill="#374151" stroke="#fbbf24" strokeWidth="3"/><circle cx="197" cy="112" r="4.5" fill="#fbbf24"/>
+    {/* conical shade tilted down-left, warm bulb inside */}
+    <path d="M197 92 L252 128 L214 188 L142 140Z" fill="url(#shade)" stroke="#451a03" strokeWidth="3" strokeLinejoin="round"/>
+    <path d="M197 92 L252 128 L240 142 L188 108Z" fill="#fde68a" opacity=".45"/>
+    <ellipse cx="196" cy="162" rx="40" ry="17" fill="url(#bulb)" transform="rotate(38 196 162)"/>
+    <circle cx="198" cy="158" r="15" fill="#fff7cc"/>
   </svg>);
 }
 export function PcProp() {
