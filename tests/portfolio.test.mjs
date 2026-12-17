@@ -334,12 +334,12 @@ test("project cards use flat per-card neon hover without tilt", () => {
 
 test("philosophy aside is visited by the single guide robo, not copy", () => {
   const page = read("src/app/page.tsx");
-  const css = read("src/app/globals.css");
+  const interactions = read("src/components/interactions.tsx");
   assert.doesNotMatch(page, /DraftingCompass|philosophy-mark|Đủ đơn giản|Simple enough/);
   assert.match(page, /className="philosophy-robo-scene"/);
   assert.match(page, /data-guide-anchor="philosophy"/);
   assert.doesNotMatch(page, /philosophy-robo-figure/);
-  assert.match(css, /\.guide-robo\[data-action="push"\] \.guide-robo-sprite\{background-position-y:100%/);
+  assert.match(interactions, /playSprite\(id === "contact" \? 1 : 2, 2600\)/);
 });
 
 test("remaining sections use compact copy and spacing", () => {
@@ -541,7 +541,7 @@ test("Connect robo slots the final puzzle piece on scroll into view", () => {
   // and plays the solve-the-puzzle sprite row on landing.
   assert.match(page, /data-guide-anchor="contact"/);
   assert.doesNotMatch(page, /contact-robo-figure/);
-  assert.match(css, /\.guide-robo\[data-action="solve"\] \.guide-robo-sprite\{background-position-y:50%/);
+  assert.match(css, /guide-robo-sprite-b/);
   assert.match(css, /\.contact-puzzle-final\{animation:kata-contact-piece linear both;animation-timeline:view\(\);animation-range:entry 25% entry 85%\}/);
   assert.match(css, /@keyframes kata-contact-piece\{0%\{opacity:0;transform:translate\(-128px,96px\) rotate\(-16deg\)/);
   assert.match(css, /\.contact-robo-beam\{animation:kata-contact-beam linear both;animation-timeline:view\(\)/);
@@ -559,22 +559,20 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(css, /background-size:800% 300%/);
   assert.match(interactions, /data-guide-anchor/);
   assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "push"/);
-  // Transition path: document-space seam lane (hop to the boundary,
-  // traverse it shrunk with feet on the seam, settle), never the old
-  // viewport parabola that drifted over copy while scrolling.
-  assert.doesNotMatch(interactions, /peakY|guide\.animate/);
-  assert.match(interactions, /const seamY = section/);
-  assert.match(interactions, /const laneScale = \.58/);
-  assert.match(interactions, /feetY = seamY - Math\.abs\(Math\.sin\(p \* Math\.PI \* 2\)\) \* 22/);
-  assert.match(interactions, /guide\.style\.clipPath = id === "philosophy"/);
-  // While jumping the robo is behind section copy and clipped by the
-  // Philosophy boundary; feet-origin scaling keeps it on the seam.
-  assert.match(css, /\.guide-robo\[data-state="jumping"\]\{z-index:1\}/);
+  // Transition path: one document-space parabola, constant size, no
+  // seam lane / shrink / clip (that version jumped chaotically), with
+  // overlap hysteresis so the target cannot flip-flop between sections.
+  assert.doesNotMatch(interactions, /seamY|laneScale|clipPath/);
+  assert.match(interactions, /best\.overlap > \(mine\?\.overlap \?\? 0\) \+ 90/);
+  assert.match(interactions, /Math\.pow\(Math\.sin\(air \* Math\.PI\), 1\.5\)/);
+  assert.doesNotMatch(css, /\.guide-robo\[data-state="jumping"\]\{z-index:1\}/);
+  // Smooth sprite timing: dual-layer crossfade interpolation between
+  // frames, never steps() frame cuts.
+  assert.equal((page.match(/guide-robo-sprite-[ab]/g) || []).length, 2);
+  assert.match(interactions, /const playSprite = \(row: number, duration: number\)/);
+  assert.match(interactions, /blendRaw \* blendRaw \* \(3 - 2 \* blendRaw\)/);
+  assert.doesNotMatch(css, /steps\(7,jump-none\)/);
   assert.match(css, /\.guide-robo\{[^}]*transform-origin:50% 100%\}/);
-  // Polished sprite: 256x300 cells, anchors keep that ratio (no stretch),
-  // jump-none holds all 8 frames equally incl. the final pose.
   assert.match(css, /\.guide-robo-anchor-philosophy\{left:54px;bottom:18px;width:256px;height:300px\}/);
-  assert.equal((css.match(/steps\(7,jump-none\)/g) || []).length, 3);
   assert.doesNotMatch(css, /data-facing/);
-  assert.doesNotMatch(interactions, /dataset\.action = "idle"; \}, 2600/);
 });

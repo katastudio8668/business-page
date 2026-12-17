@@ -44,13 +44,17 @@ export function Interactions() {
     // the module); scrolling to one makes the same robo jump there with the
     // sprite jump cycle, land, then play that section's action. Scrolling
     // back reverses the trip. No second guide figure exists in the DOM.
-    // The trip follows the seam between the two sections in document
-    // coordinates (so it moves with the page while scrolling instead of
-    // drifting over copy in viewport coordinates): hop to the boundary
-    // lane, traverse it shrunk with feet on the seam, then settle into the
-    // anchor. While jumping the robo sits behind section copy (CSS
-    // z-index) and is clipped at the boundary, so it never covers text;
-    // only the landed action pose rises above the scene.
+    //
+    // Alignment rules (the previous seam-lane version jumped chaotically):
+    // - ONE plain parabola in document coordinates, constant size, no
+    //   shrink/clip/z-index tricks, so the robo never pops, sinks behind a
+    //   section, or changes scale mid-flight.
+    // - The path is phase-locked to the sprite: feet stay planted while
+    //   the sprite crouches (first ~28%), travel only while it is airborne,
+    //   and are planted again for the landing crouch (last ~18%).
+    // - Switching sections uses overlap hysteresis, so when both anchors
+    //   are on screen at once the target cannot flip back and forth and
+    //   re-trigger jumps while the user is still scrolling.
     const guide = document.querySelector<HTMLElement>(".guide-robo");
     const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-guide-anchor]"));
     if (guide && anchors.length) {
@@ -58,92 +62,108 @@ export function Interactions() {
       let jumping = false;
       let raf = 0;
       let jumpRaf = 0;
+      let spriteRaf = 0;
+      const layerA = guide.querySelector<HTMLElement>(".guide-robo-sprite-a");
+      const layerB = guide.querySelector<HTMLElement>(".guide-robo-sprite-b");
+      // Smooth sprite timing: steps() frame cuts read as jerky, so two
+      // stacked layers crossfade between adjacent frames. Each frame is
+      // held clean for the first part of its interval, then blends into
+      // the next with a smoothstep, giving continuous motion at any
+      // duration without ghosting through the whole pose.
+      const setFrame = (row: number, frame: number) => {
+        if (!layerA || !layerB) return;
+        const clamped = Math.max(0, Math.min(7, frame));
+        const index = Math.min(6, Math.floor(clamped));
+        const frac = clamped - index;
+        const blendRaw = Math.max(0, Math.min(1, (frac - .45) / .55));
+        const blend = blendRaw * blendRaw * (3 - 2 * blendRaw);
+        layerA.style.backgroundPosition = `${index / 7 * 100}% ${row * 50}%`;
+        layerB.style.backgroundPosition = `${Math.min(7, index + 1) / 7 * 100}% ${row * 50}%`;
+        layerB.style.opacity = clamped >= 7 ? "0" : String(blend);
+        if (clamped >= 7) layerA.style.backgroundPosition = `100% ${row * 50}%`;
+      };
+      const playSprite = (row: number, duration: number) => {
+        if (spriteRaf) cancelAnimationFrame(spriteRaf);
+        if (reduced) { setFrame(row, 7); return; }
+        let start: number | undefined;
+        const tick = (now: number) => {
+          start ??= now;
+          const t = Math.min(1, (now - start) / duration);
+          // Ease frame time slightly so poses settle instead of snapping:
+          // continuous frame position, crossfaded by setFrame.
+          setFrame(row, t * 7);
+          if (t < 1) { spriteRaf = requestAnimationFrame(tick); return; }
+          spriteRaf = 0;
+          setFrame(row, 7);
+        };
+        spriteRaf = requestAnimationFrame(tick);
+      };
       const place = (rect: DOMRect) => {
         guide.style.width = `${rect.width}px`;
         guide.style.height = `${rect.height}px`;
-        guide.style.clipPath = "";
-        guide.style.opacity = "";
         guide.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
       };
-      const visibleAnchors = () => anchors
-        .map(el => ({ id: el.dataset.guideAnchor || "", rect: el.getBoundingClientRect() }))
-        .filter(({ rect }) => rect.width > 0 && rect.bottom > 70 && rect.top < innerHeight - 70);
+      // How much of each anchor's section overlaps the middle band of the
+      // viewport. The robo belongs to whichever section owns the middle.
+      const overlaps = () => anchors.map(el => {
+        const section = el.closest("section")?.getBoundingClientRect();
+        const rect = el.getBoundingClientRect();
+        const bandTop = innerHeight * .32;
+        const bandBottom = innerHeight * .68;
+        const overlap = section
+          ? Math.max(0, Math.min(section.bottom, bandBottom) - Math.max(section.top, bandTop))
+          : 0;
+        return { id: el.dataset.guideAnchor || "", rect, overlap };
+      }).filter(({ rect }) => rect.width > 0);
       const playAction = (id: string) => {
         guide.dataset.state = "landed";
         guide.dataset.action = id === "contact" ? "solve" : "push";
+        playSprite(id === "contact" ? 1 : 2, 2600);
         // Animation fill holds the solved/pushed final frame as the idle pose.
       };
       const jumpTo = (id: string, rect: DOMRect) => {
-        const from = guide.getBoundingClientRect();
         const wasHidden = current === null;
+        const from = guide.getBoundingClientRect();
         current = id;
-        guide.dataset.state = "jumping";
-        guide.dataset.action = "jump";
         if (reduced) { place(rect); playAction(id); return; }
         jumping = true;
-        // Document-space feet points: the path is glued to the page, so
-        // continued scrolling cannot drag the robo across the copy and the
-        // landing needs no corrective snap.
-        const scrollX = window.scrollX;
-        const scrollY = window.scrollY;
-        const targetFeet = { x: rect.left + scrollX + rect.width / 2, y: rect.bottom + scrollY };
-        const targetEl = anchors.find(el => el.dataset.guideAnchor === id);
-        const section = targetEl?.closest("section")?.getBoundingClientRect();
-        // The shared Connect/Philosophy boundary: Connect's bottom edge is
-        // Philosophy's top edge, whichever side the robo is heading to.
-        const seamY = section
-          ? (id === "contact" ? section.bottom : section.top) + scrollY
-          : targetFeet.y;
-        const laneScale = .58;
+        guide.dataset.state = "jumping";
+        guide.dataset.action = "jump";
+        // Document-space feet points: glued to the page, so scrolling
+        // during the jump cannot drag the robo off its landing spot.
+        const sx = window.scrollX;
+        const sy = window.scrollY;
+        const endFeet = { x: rect.left + sx + rect.width / 2, y: rect.bottom + sy };
+        // From hidden: hop in place at the anchor (no long flight in from
+        // off-screen, which read as coming from nowhere).
         const startFeet = wasHidden
-          ? { x: targetFeet.x - 190, y: seamY }
-          : { x: from.left + scrollX + from.width / 2, y: from.bottom + scrollY };
-        const startScale = wasHidden ? laneScale : from.width / rect.width;
-        guide.style.width = `${rect.width}px`;
-        guide.style.height = `${rect.height}px`;
-        const easeInOut = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          ? { ...endFeet }
+          : { x: from.left + sx + from.width / 2, y: from.bottom + sy };
+        const startW = wasHidden ? rect.width : from.width;
+        const startH = wasHidden ? rect.height : from.height;
+        const dist = Math.hypot(endFeet.x - startFeet.x, endFeet.y - startFeet.y);
+        const duration = Math.round(Math.max(720, Math.min(1150, 680 + dist * .45)));
+        const peak = Math.max(110, Math.min(190, 90 + dist * .12));
+        guide.style.setProperty("--guide-jump-ms", `${duration}ms`);
+        playSprite(0, duration);
         const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-        const duration = 980;
         let start: number | undefined;
         const frame = (now: number) => {
           start ??= now;
           const t = Math.min(1, (now - start) / duration);
-          // Three clear phases: hop onto the seam lane, traverse it with
-          // two small hops (feet returning to the boundary line), settle.
-          let feetX: number;
-          let feetY: number;
-          let scale: number;
-          if (t < .18) {
-            const p = easeInOut(t / .18);
-            feetX = startFeet.x;
-            feetY = lerp(startFeet.y, seamY, p) - Math.sin(p * Math.PI) * 54;
-            scale = lerp(startScale, laneScale, p);
-          } else if (t < .75) {
-            const p = easeInOut((t - .18) / .57);
-            feetX = lerp(startFeet.x, targetFeet.x, p);
-            feetY = seamY - Math.abs(Math.sin(p * Math.PI * 2)) * 22;
-            scale = laneScale;
-          } else {
-            const p = easeInOut((t - .75) / .25);
-            feetX = targetFeet.x;
-            feetY = lerp(seamY, targetFeet.y, p) - Math.sin(p * Math.PI) * 64;
-            scale = lerp(laneScale, 1, p);
-          }
-          const viewFeetX = feetX - window.scrollX;
-          const viewFeetY = feetY - window.scrollY;
-          // transform-origin is the feet (50% 100%), so scaling shrinks the
-          // robo onto the seam instead of floating it off the boundary.
-          guide.style.transform = `translate3d(${viewFeetX - rect.width / 2}px, ${viewFeetY - rect.height}px, 0) scale(${scale})`;
-          guide.style.opacity = wasHidden ? String(Math.min(1, t / .15)) : "1";
-          // Boundary clip: heading down into Philosophy, nothing of the
-          // robo (shadow included) spills below the seam while travelling;
-          // it sinks behind the boundary and reappears landed in the scene.
-          // Heading up, the Philosophy section itself (z-index above the
-          // jumping robo) clips the part still below the seam.
-          const seamViewY = seamY - window.scrollY;
-          guide.style.clipPath = id === "philosophy"
-            ? `inset(0 0 ${Math.max(0, viewFeetY - seamViewY)}px 0)`
-            : "";
+          // Phase-locked to the sprite: crouch planted, airborne travel,
+          // landing planted. Only the airborne window moves the feet.
+          const air = Math.max(0, Math.min(1, (t - .28) / .54));
+          const eased = air < .5 ? 2 * air * air : 1 - Math.pow(-2 * air + 2, 2) / 2;
+          const feetX = lerp(startFeet.x, endFeet.x, eased);
+          // sin^1.5: vertical velocity is zero at take-off and landing,
+          // so the robo eases off the ground instead of jerking upward.
+          const feetY = lerp(startFeet.y, endFeet.y, eased) - Math.pow(Math.sin(air * Math.PI), 1.5) * peak;
+          const w = lerp(startW, rect.width, eased);
+          const h = lerp(startH, rect.height, eased);
+          guide.style.width = `${w}px`;
+          guide.style.height = `${h}px`;
+          guide.style.transform = `translate3d(${feetX - window.scrollX - w / 2}px, ${feetY - window.scrollY - h}px, 0)`;
           if (t < 1) { jumpRaf = requestAnimationFrame(frame); return; }
           jumpRaf = 0;
           jumping = false;
@@ -156,22 +176,38 @@ export function Interactions() {
       };
       const update = () => {
         raf = 0;
-        const candidates = visibleAnchors();
-        if (!candidates.length) {
-          if (current !== null && !jumping) {
+        if (jumping) return;
+        const list = overlaps();
+        const ranked = [...list].sort((a, b) => b.overlap - a.overlap);
+        const best = ranked[0];
+        const mine = list.find(item => item.id === current);
+        // Hide only when neither section owns any of the middle band and
+        // the landed anchor has scrolled out of view entirely.
+        if (!best || best.overlap <= 0) {
+          if (current !== null && mine && (mine.rect.bottom < 0 || mine.rect.top > innerHeight)) {
             current = null;
+            if (spriteRaf) cancelAnimationFrame(spriteRaf);
+            spriteRaf = 0;
+            setFrame(0, 0);
             guide.dataset.state = "hidden";
             guide.dataset.action = "idle";
-            guide.style.clipPath = "";
-            guide.style.opacity = "";
+          } else if (current !== null && mine) {
+            place(mine.rect);
           }
           return;
         }
-        const centre = innerHeight / 2;
-        candidates.sort((a, b) => Math.abs(a.rect.top + a.rect.height / 2 - centre) - Math.abs(b.rect.top + b.rect.height / 2 - centre));
-        const next = candidates[0];
-        if (next.id !== current) { if (!jumping) jumpTo(next.id, next.rect); return; }
-        if (!jumping) place(next.rect);
+        if (best.id !== current) {
+          // Hysteresis: a challenger must clearly own more of the middle
+          // band than the current section before the robo jumps, so the
+          // boundary zone cannot flip the target every scroll frame.
+          if (current === null || best.overlap > (mine?.overlap ?? 0) + 90) {
+            jumpTo(best.id, best.rect);
+          } else if (mine) {
+            place(mine.rect);
+          }
+          return;
+        }
+        place(best.rect);
       };
       const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
       update();
@@ -182,6 +218,7 @@ export function Interactions() {
         window.removeEventListener("resize", schedule);
         if (raf) cancelAnimationFrame(raf);
         if (jumpRaf) cancelAnimationFrame(jumpRaf);
+        if (spriteRaf) cancelAnimationFrame(spriteRaf);
       });
     }
 

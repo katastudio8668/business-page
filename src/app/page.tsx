@@ -37,7 +37,7 @@ export default async function Home() {
       <a className="skip-link" href="#main"><T vi="Bỏ qua đến nội dung" en="Skip to content" /></a>
       <div className="scroll-progress" aria-hidden="true" />
       <Interactions />
-      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><span className="guide-robo-sprite" /></div>
+      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><span className="guide-robo-sprite guide-robo-sprite-a" /><span className="guide-robo-sprite guide-robo-sprite-b" /></div>
       <SiteHeader />
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
