@@ -95,17 +95,23 @@ export function LangToggle() {
       if (event.key === "kata-lang" || event.key === null) syncFromStorage();
     };
     syncFromStorage();
+    // Next can reconcile its server-rendered <title> after the pre-paint
+    // script, and hydration starts from the VI snapshot. Re-sync on the
+    // next frame so EN reloads keep the English title and aria-pressed.
+    const frame = window.requestAnimationFrame(syncFromStorage);
     window.addEventListener("storage", onStorage);
     window.addEventListener("pageshow", syncFromStorage);
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("storage", onStorage);
       window.removeEventListener("pageshow", syncFromStorage);
     };
   }, []);
-  const choose = (next: Lang) => (event: React.MouseEvent<HTMLButtonElement>) => {
-    // Clicking the already-active language is deliberately a no-op: it must
-    // not toggle to the other language or replay the text morph.
-    if (switching.current || next === currentLang()) return;
+  const choose = (event: React.MouseEvent<HTMLElement>) => {
+    // The whole pill is one toggle: clicking either label, the gear, or
+    // the padding switches to the other language.
+    if (switching.current) return;
+    const next: Lang = currentLang() === "en" ? "vi" : "en";
     const toggleEl = event.currentTarget.closest<HTMLElement>(".lang-toggle");
     if (!toggleEl) return;
     const gearEl = toggleEl.querySelector<HTMLElement>(".lang-gear");
@@ -170,22 +176,22 @@ export function LangToggle() {
     }, 380);
   };
   return (
-    <div className="pref-toggle lang-toggle" role="group" aria-busy={busy}
+    <div className="pref-toggle lang-toggle" role="group" aria-busy={busy} onClick={choose}
       aria-label={lang === "en" ? "Language" : "Ngôn ngữ"}
       title={lang === "en" ? "Language" : "Ngôn ngữ"}>
       <span className="lang-gear" aria-hidden="true" />
-      <button type="button" lang="vi" onClick={choose("vi")}
+      <button type="button" lang="vi"
         className={`lang-option${lang === "vi" ? " is-on" : ""}`}
         aria-pressed={lang === "vi"}
         aria-label={lang === "en" ? "Vietnamese" : "Tiếng Việt"}
-        title={lang === "vi" ? "Đang dùng tiếng Việt" : "Switch to Vietnamese"}>
+        title={lang === "vi" ? "Chuyển sang tiếng Anh" : "Switch to Vietnamese"}>
         VI
       </button>
-      <button type="button" lang="en" onClick={choose("en")}
+      <button type="button" lang="en"
         className={`lang-option${lang === "en" ? " is-on" : ""}`}
         aria-pressed={lang === "en"}
         aria-label={lang === "en" ? "English" : "Tiếng Anh"}
-        title={lang === "en" ? "Current language: English" : "Chuyển sang tiếng Anh"}>
+        title={lang === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh"}>
         EN
       </button>
     </div>

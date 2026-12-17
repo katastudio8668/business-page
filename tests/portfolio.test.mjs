@@ -134,11 +134,12 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   assert.match(page, /revalidate: 3600/);
 });
 
-test("language options do not toggle when active and stay synced on reload", () => {
+test("whole language pill toggles and stays synced on reload", () => {
   const preferences = read("src/components/preferences.tsx");
   const layout = read("src/app/layout.tsx");
   const css = read("src/app/globals.css");
-  assert.match(preferences, /next === currentLang\(\)/);
+  assert.match(preferences, /currentLang\(\) === "en" \? "vi" : "en"/);
+  assert.match(preferences, /lang-toggle" role="group" aria-busy=\{busy\} onClick=\{choose\}/);
   assert.match(preferences, /aria-pressed=\{lang === "vi"\}/);
   assert.match(preferences, /aria-pressed=\{lang === "en"\}/);
   assert.match(preferences, /document\.documentElement\.lang = next/);
@@ -146,6 +147,8 @@ test("language options do not toggle when active and stay synced on reload", () 
   assert.match(preferences, /addEventListener\("storage"/);
   assert.match(preferences, /addEventListener\("pageshow"/);
   assert.match(layout, /document\.title=l==='en'/);
+  assert.match(layout, /addEventListener\('DOMContentLoaded',syncTitle/);
+  assert.match(preferences, /requestAnimationFrame\(syncFromStorage\)/);
   assert.match(css, /\.lang-toggle \.lang-option\{[^}]*border:0;[^}]*box-shadow:none/);
   assert.match(css, /\.lang-gear\{[^}]*border:0;[^}]*box-shadow:none/);
   assert.match(css, /html\[data-lang="en"\] \.lang-gear\{transform:translateX\(calc\(100% \+ 6px\)\) rotate\(180deg\)\}/);

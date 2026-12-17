@@ -2361,3 +2361,39 @@ html.lang-transitioning .site-header-bg{view-transition-name:kata-header-bg}
 html.lang-transitioning::view-transition-group(kata-header-bg){animation:none}
 html.lang-transitioning::view-transition-old(kata-header-bg),
 html.lang-transitioning::view-transition-new(kata-header-bg){animation:none;opacity:1;mix-blend-mode:normal}
+
+/* === Back-to-top: mini robo on an underline platform ===
+   Slides in from the right as the page scrolls down and slides back out
+   the same way near the top (scroll-driven, so disappearance reverses
+   the entrance). Hover/focus makes the robo hop as if trying to fly. */
+.to-top{right:18px;bottom:16px;width:64px;height:82px;display:block;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--accent);overflow:visible}
+html[data-theme="light"] .to-top{background:transparent;border-color:transparent;color:#7a5a12}
+.to-top:hover{background:transparent;color:var(--accent);transform:none}
+.to-top-robo{position:absolute;left:50%;bottom:8px;width:52px;height:58px;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 5px 7px #0007);will-change:transform}
+.to-top-robo svg{display:block;width:100%;height:100%;overflow:visible}
+.mini-robo-head,.mini-robo-body{fill:#e3c078;stroke:#7a5a1e;stroke-width:2}
+.mini-robo-face{fill:#141923;stroke:#f6d98c;stroke-width:1.4}
+.mini-robo-eye,.mini-robo-core,.mini-robo-hand,.mini-robo-antenna-dot{fill:#ffe9b8}
+.mini-robo-core{stroke:#7a5a1e;stroke-width:1.4}
+.mini-robo-arm,.mini-robo-leg,.mini-robo-foot,.mini-robo-antenna{fill:none;stroke:#c9a45c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.mini-robo-leg,.mini-robo-antenna{stroke-width:3.5}
+.mini-robo-foot{stroke-width:4}
+.mini-robo-mouth{fill:none;stroke:#ffe9b8;stroke-width:1.8;stroke-linecap:round}
+.mini-robo-arm-up{stroke:#f0cd82}
+.to-top-platform{position:absolute;left:4px;right:4px;bottom:3px;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,#e3c078 18%,#ffe9b8 50%,#e3c078 82%,transparent);box-shadow:0 0 10px #e3c07888,0 3px 8px #0006;transform-origin:50% 50%}
+html[data-theme="light"] .to-top-platform{background:linear-gradient(90deg,transparent,#b98c34 18%,#d9ad4d 50%,#b98c34 82%,transparent);box-shadow:0 0 8px #d9ad4d66,0 3px 7px #7a5a1233}
+.to-top:hover .to-top-robo,.to-top:focus-visible .to-top-robo{animation:kata-mini-robo-hop .58s cubic-bezier(.34,1.4,.64,1) infinite}
+.to-top:hover .to-top-platform,.to-top:focus-visible .to-top-platform{animation:kata-mini-platform .58s ease-in-out infinite}
+@keyframes kata-mini-robo-hop{0%,100%{transform:translateX(-50%) translateY(0) scale(1,1)}18%{transform:translateX(-50%) translateY(2px) scale(1.06,.9)}45%{transform:translateX(-50%) translateY(-13px) scale(.96,1.05) rotate(-2deg)}68%{transform:translateX(-50%) translateY(-4px) scale(1,1) rotate(2deg)}82%{transform:translateX(-50%) translateY(1px) scale(1.04,.94)}}
+@keyframes kata-mini-platform{0%,100%{transform:scaleX(1);opacity:1}45%{transform:scaleX(.72);opacity:.65}82%{transform:scaleX(1.08);opacity:1}}
+@supports (animation-timeline: scroll()) {
+  .to-top{visibility:hidden;opacity:0;transform:translateX(calc(100% + 34px));animation:kata-to-top-slide linear both;animation-timeline:scroll(root);animation-range:520px 860px}
+  @keyframes kata-to-top-slide{to{visibility:visible;opacity:1;transform:translateX(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .to-top{animation:none;visibility:visible;opacity:1;transform:none}
+  .to-top:hover .to-top-robo,.to-top:focus-visible .to-top-robo,.to-top:hover .to-top-platform,.to-top:focus-visible .to-top-platform{animation:none}
+}
+/* Whole language pill toggles, including the active label. */
+.lang-toggle{cursor:pointer}
+.lang-toggle .lang-option.is-on{cursor:pointer}
