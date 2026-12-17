@@ -40,7 +40,9 @@ export function Estimator() {
   const type = projectTypes.find(item => item.id === typeId) ?? projectTypes[0];
   const scale = scales.find(item => item.id === scaleId) ?? scales[1];
   const chosen = featureOptions.filter(item => selected.has(item.id));
-  const rawWeeks = (type.weeks + chosen.reduce((sum, item) => sum + item.weeks, 0)) * scale.factor;
+  // Calibrated elapsed time: the default SaaS + auth/dashboard,
+  // production-ready scope lands at 4–6 weeks.
+  const rawWeeks = (type.weeks + chosen.reduce((sum, item) => sum + item.weeks, 0)) * scale.factor * 0.55;
   const low = Math.max(2, Math.round(rawWeeks * 0.85));
   const high = Math.max(low + 1, Math.round(rawWeeks * 1.2));
   const complexity = Math.min(100, Math.round((chosen.length / featureOptions.length) * 70 + scale.factor * 20));

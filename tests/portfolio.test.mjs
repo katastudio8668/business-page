@@ -127,6 +127,11 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   const interactive = read("src/components/interactive.tsx");
   const page = read("src/app/page.tsx");
   assert.match(interactive, /Estimator/);
+  // Default scope: (6 + 1 + 2) * 1 * 0.55 = 4.95, displayed as 4–6 weeks.
+  assert.match(interactive, /scale\.factor \* 0\.55/);
+  assert.match(interactive, /useState<string>\("saas"\)/);
+  assert.match(interactive, /useState<string>\("standard"\)/);
+  assert.match(interactive, /new Set\(\["auth", "dashboard"\]\)/);
   assert.doesNotMatch(interactive, /ProductExplorer|remote/i);
   assert.match(interactive, /FaqSearch/);
   assert.match(interactive, /aria-live="polite"/);
