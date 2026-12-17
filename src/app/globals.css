@@ -2289,14 +2289,14 @@ html[data-theme="light"] .theme-gear-btn .theme-icon-moon{color:#7a5a12}
    words out top-to-bottom, swaps at zero opacity, settles them back in.
    The active VI/EN circle is a toothed gold gear that slides across and
    turns a half revolution, matching the theme gear button. */
-.lang-toggle{padding:3px;gap:6px}
+.lang-toggle{display:grid;grid-template-columns:36px 36px;width:fit-content;padding:3px;gap:6px}
 .lang-toggle .lang-option{position:relative;z-index:1;width:36px;height:36px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;box-shadow:none;color:#a7b0ba;font:inherit;font-size:12px;font-weight:900;letter-spacing:.06em;cursor:pointer;transition:color .35s}
 html[data-theme="light"] .lang-toggle .lang-option{color:#5d5747}
-.lang-toggle .lang-option:hover{color:var(--text)}
-.lang-toggle .lang-option.is-on,html[data-theme="light"] .lang-toggle .lang-option.is-on{border:0;box-shadow:none;color:#241d0d;cursor:default}
+.lang-toggle .lang-option:not(.is-on):hover{color:var(--text)}
+.lang-toggle .lang-option.is-on,html[data-theme="light"] .lang-toggle .lang-option.is-on{border:0;box-shadow:none;color:#171208;cursor:default;text-shadow:0 1px 0 #fff8}
 .lang-toggle .lang-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lang-toggle::before{content:none;display:none}
-.lang-gear{position:absolute;z-index:0;top:50%;left:3px;width:36px;height:36px;margin-top:-18px;border:0;border-radius:0;box-shadow:none;pointer-events:none;
+.lang-toggle .lang-gear{position:absolute;z-index:0;top:50%;left:3px;width:36px;height:36px;margin:-18px 0 0;padding:0;border:0;border-radius:0;box-shadow:none;pointer-events:none;
   background:radial-gradient(circle,#f6e3bb 0 48%,transparent 49%),conic-gradient(from 20deg,#fff3c4 0 14%,#b98c34 14% 36%,#e3c078 36% 50%,#fff3c4 50% 64%,#b98c34 64% 86%,#e3c078 86% 100%);
   clip-path:polygon(90.5% 43.6%,99.8% 45.6%,99.8% 54.4%,90.5% 56.4%,88.3% 64.7%,95.3% 71.1%,91.0% 78.7%,81.9% 75.8%,75.8% 81.9%,78.7% 91.0%,71.1% 95.3%,64.7% 88.3%,56.4% 90.5%,54.4% 99.8%,45.6% 99.8%,43.6% 90.5%,35.3% 88.3%,28.9% 95.3%,21.3% 91.0%,24.2% 81.9%,18.1% 75.8%,9.0% 78.7%,4.7% 71.1%,11.7% 64.7%,9.5% 56.4%,0.2% 54.4%,0.2% 45.6%,9.5% 43.6%,11.7% 35.3%,4.7% 28.9%,9.0% 21.3%,18.1% 24.2%,24.2% 18.1%,21.3% 9.0%,28.9% 4.7%,35.3% 11.7%,43.6% 9.5%,45.6% 0.2%,54.4% 0.2%,56.4% 9.5%,64.7% 11.7%,71.1% 4.7%,78.7% 9.0%,75.8% 18.1%,81.9% 24.2%,91.0% 21.3%,95.3% 28.9%,88.3% 35.3%);
   transition:transform .6s cubic-bezier(.34,1.25,.4,1),filter .3s}
