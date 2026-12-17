@@ -408,3 +408,14 @@ test("technology section is an official brand-icon wall, not text cells", () => 
   assert.match(css, /html\[data-theme="light"\] \.tech-brand-next\{filter:invert\(1\)/);
   assert.match(css, /@media\(max-width:620px\)\{[\s\S]*?\.tech-wall\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });
+
+test("desk scene stays anchored to the room floor on wide screens", () => {
+  const css = read("src/app/globals.css");
+  // Cover-cropped 4:3 room plate: vertical position near the plate's
+  // 86% floor line keeps that line inside the hero at any aspect ratio
+  // (the old 54% pushed it below the viewport when maximised).
+  assert.match(css, /@media\(min-width:901px\)\{[\s\S]*?\.hero-bg\{background-position:58% 82% !important\}[\s\S]*?\.ws-scene\{right:clamp\(20px,4\.5vw,88px\);bottom:clamp\(10px,2\.2svh,24px\)\}/);
+  assert.match(css, /@media\(min-width:901px\) and \(min-aspect-ratio:2\/1\)\{[\s\S]*?background-position:58% 84% !important[\s\S]*?\.ws-scene\{right:clamp\(32px,5vw,120px\);bottom:clamp\(14px,3svh,30px\)/);
+  assert.match(css, /@media\(min-width:901px\) and \(min-aspect-ratio:21\/9\)\{[\s\S]*?background-position:58% 85% !important/);
+  assert.match(css, /@media\(max-width:900px\) and \(min-aspect-ratio:4\/3\)\{[\s\S]*?background-position:66% 82% !important/);
+});

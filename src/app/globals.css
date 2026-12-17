@@ -3184,3 +3184,33 @@ html[data-theme="light"] .tech-brand-next{filter:invert(1) drop-shadow(0 5px 12p
   .tech-tile{transition:none}
   .tech-tile:hover{transform:none}
 }
+
+/* === Desk scene anchored to the room floor at every aspect ratio ===
+   The room plate is 4:3 with the glass sill / floor line at ~86% of
+   its height. With background-size:cover and the old 54% vertical
+   position, widening the window scales the plate by width and pushes
+   that floor line below the viewport (at 1920x840 it sat at ~109% of
+   hero height), so the desk and robot appeared to stand on the glass.
+   Percentage background positioning aligns the same point of image
+   and container, so positioning at 82-85% vertically pins the floor
+   line at ~87-91% of hero height no matter how wide the screen gets.
+   The scene bottom/right are then tied to viewport units with caps
+   instead of hero percentages, so maximising the window moves the
+   desk with the floor instead of leaving it floating. */
+@media(min-width:901px){
+  html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:58% 82% !important}
+  .ws-scene{right:clamp(20px,4.5vw,88px);bottom:clamp(10px,2.2svh,24px)}
+}
+@media(min-width:901px) and (min-aspect-ratio:2/1){
+  html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:58% 84% !important}
+  .ws-scene{right:clamp(32px,5vw,120px);bottom:clamp(14px,3svh,30px);width:min(52vw,920px,calc((100svh - 96px)*1.36))}
+}
+@media(min-width:901px) and (min-aspect-ratio:21/9){
+  html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:58% 85% !important}
+  .ws-scene{bottom:clamp(16px,3.5svh,36px)}
+}
+/* Landscape phones/tablets hit the same cover-crop geometry. */
+@media(max-width:900px) and (min-aspect-ratio:4/3){
+  html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:66% 82% !important}
+  .ws-scene{bottom:clamp(8px,2svh,18px)}
+}
