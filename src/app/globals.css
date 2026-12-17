@@ -3420,3 +3420,40 @@ html[data-theme="light"] .capabilities-section,html[data-theme="light"] .faq-sec
   .intro-stats>li:hover{transform:none}
   .section-heading:hover .index-dot{transform:rotate(45deg)}
 }
+
+/* Step 5: estimator brief collapses to summary chips; full brief on demand */
+.estimator-brief-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none;min-width:0}
+.estimator-brief-chips li{max-width:100%;padding:7px 12px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:999px;background:#ffffff10;color:#f3ead2;font-size:12.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.estimator-brief-details{margin:12px 0 16px;min-width:0}
+.estimator-brief-details summary{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 4px;color:var(--accent);font-size:13.5px;font-weight:800;cursor:pointer;list-style:none;border-radius:10px}
+.estimator-brief-details summary::-webkit-details-marker{display:none}
+.estimator-brief-details summary:hover{text-decoration:underline;text-underline-offset:4px}
+.estimator-brief-details summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.estimator-brief-details summary svg{flex:none;transition:transform .3s var(--ease)}
+.estimator-brief-details[open] summary svg{transform:rotate(45deg)}
+.estimator-brief-details .brief-hide-label{display:none}
+.estimator-brief-details[open] .brief-show-label{display:none}
+.estimator-brief-details[open] .brief-hide-label{display:inline}
+.estimator-brief-details .estimator-brief{margin:4px 0 0;max-width:100%}
+.estimator-brief-details[open] .estimator-brief{animation:kata-brief-in .32s var(--ease) both}
+@keyframes kata-brief-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+html[data-theme="light"] .estimator-brief-chips li{background:#fffdf6;border-color:#c9964a88;color:#3d2c10}
+html[data-theme="light"] .estimator-brief-details summary{color:#7c4a12}
+@media(max-width:620px){
+  .estimator-brief-chips{gap:6px}
+  .estimator-brief-chips li{padding:6px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .estimator-brief-details summary svg{transition:none}
+  .estimator-brief-details[open] .estimator-brief{animation:none}
+}
+
+/* Connect: editorial block pushed to the right side of the page.
+   The BUILD watermark moves to the empty left side for balance;
+   small screens keep the readable left-aligned layout. */
+@media(min-width:701px){
+  .contact-inner{text-align:right}
+  .contact-eyebrow{justify-content:flex-end}
+  .contact-actions,.contact-direct{justify-content:flex-end}
+  .parallax-word-contact{right:auto;left:-1%}
+}

@@ -521,3 +521,8 @@ test("Connect and Products sections swapped places with matching numbering and n
   assert.match(header, /const mobileLinks = \[\s*links\[0\],\s*links\[1\],\s*\{ href: "#lien-he", label: "Kết nối", labelEn: "Connect" \},\s*links\[2\],\s*links\[3\],\s*links\[4\],\s*\];/);
   assert.match(header, /mobileLinks\.map/);
 });
+
+test("Connect text sits on the right side of the page on desktop", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /@media\(min-width:701px\)\{\s*\.contact-inner\{text-align:right\}\s*\.contact-eyebrow\{justify-content:flex-end\}\s*\.contact-actions,\.contact-direct\{justify-content:flex-end\}\s*\.parallax-word-contact\{right:auto;left:-1%\}/);
+});
