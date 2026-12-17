@@ -186,3 +186,19 @@ test("ISOFH card carries supplied logo", () => {
   assert.match(card, /company-logo-\$\{project\.visual\}/);
   assert.match(css, /\.company-logo-isofh\{/);
 });
+
+test("company logos occupy the robot corner and those projects have no robot", () => {
+  const card = read("src/components/project-card.tsx");
+  const css = read("src/app/globals.css");
+  // Logo renders as a card-level corner element, not centred in the art.
+  assert.match(card, /project\.companyLogo \? " project-has-company-logo"/);
+  assert.ok(card.indexOf("company-logo-${project.visual}") > card.indexOf('visual === "novel"'));
+  // Robots remain exclusive to Rental/NovelOS.
+  assert.equal((card.match(/<CardRobot/g) ?? []).length, 2);
+  assert.match(card, /visual === "rental" && <CardRobot/);
+  assert.match(card, /visual === "novel" && <CardRobot/);
+  // Same corner footprint as .card-robot, contained at native ratio.
+  assert.match(css, /\.company-logo\{left:auto;right:14px;top:auto;bottom:14px;z-index:5;width:92px;aspect-ratio:360\/342;[^}]*background-size:contain;background-position:center;[^}]*background-origin:content-box\}/);
+  assert.match(css, /\.company-logo-isofh\{width:92px;aspect-ratio:317\/295;[^}]*background-size:contain/);
+  assert.match(css, /\.project-card\.project-has-company-logo \.project-info\{padding-right:118px\}/);
+});

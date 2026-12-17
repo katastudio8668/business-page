@@ -2438,3 +2438,15 @@ html[data-theme="light"] .button::after,html[data-theme="light"] .choice::after{
 /* ISOFH supplied logo + standing mini robo (no chair, feet on platform). */
 .company-logo-isofh{width:min(176px,54%);aspect-ratio:317/295;background-size:calc(100% - 28px) auto}
 .to-top-robo{bottom:6px;width:52px;height:82px;background-image:url("/images/mini-robo-standing.svg");background-size:contain;background-position:center bottom;background-repeat:no-repeat}
+
+/* Company logos sit in the bottom-right corner where card robots stand;
+   those company projects carry no robot. Same footprint/alignment as
+   .card-robot (right/bottom 14px, 92px wide), logo contained and centred
+   on its plate at its native aspect ratio — never cropped or stretched. */
+.company-logo{left:auto;right:14px;top:auto;bottom:14px;z-index:5;width:92px;aspect-ratio:360/342;padding:9px;border-radius:18px;transform:none;background-size:contain;background-position:center;background-repeat:no-repeat;background-origin:content-box}
+.company-logo-isofh{width:92px;aspect-ratio:317/295;padding:7px 8px;background-size:contain;background-position:center}
+.project-static:hover .company-logo{transform:none}
+.project-card.project-has-company-logo .project-info{padding-right:118px}
+@media(max-width:900px){.project-card.project-has-company-logo .project-info{padding-right:104px}}
+@media(max-width:760px){.company-logo{right:10px;width:72px;padding:7px;border-radius:14px}.company-logo-isofh{width:72px;padding:6px}}
+@media(max-width:620px){.project-card.project-has-company-logo .project-info{padding-right:96px}}

@@ -8,10 +8,10 @@ export function ProjectCard({ project }: { project: Project }) {
     <>
       <div className={"project-art art-" + project.visual} aria-hidden="true">
         <span className="art-number">{project.number}</span>
-        {project.companyLogo && <span className={`company-logo company-logo-${project.visual}`} style={{ backgroundImage: `url(${project.companyLogo})` }} />}
       </div>
       {project.visual === "rental" && <CardRobot sprite="/images/rental-robo-sprite.svg" label="KATA Rental Robo" />}
       {project.visual === "novel" && <CardRobot sprite="/images/novelos-robo-sprite.svg" label="NovelOS Robo" mode="transform72" />}
+      {project.companyLogo && <span className={`company-logo company-logo-${project.visual}`} style={{ backgroundImage: `url(${project.companyLogo})` }} aria-hidden="true" />}
       <div className="project-info">
         <div className="project-meta"><T vi={project.eyebrow} en={project.eyebrowEn} /></div>
         <div className="project-title-row">
@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
     </>
   );
-  const cls = "project-card " + (project.featured ? "project-featured " : "") + (project.href ? "project-linked" : "project-static") + (["rental", "novel"].includes(project.visual) ? " project-has-robot" : "");
+  const cls = "project-card " + (project.featured ? "project-featured " : "") + (project.href ? "project-linked" : "project-static") + (["rental", "novel"].includes(project.visual) ? " project-has-robot" : "") + (project.companyLogo ? " project-has-company-logo" : "");
   return project.href ? (
     <a className={cls} href={project.href} target="_blank" rel="noopener noreferrer">
       {content}
