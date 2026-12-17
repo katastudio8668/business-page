@@ -1486,3 +1486,34 @@ html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
 .ws-lamp,.ws-plant{display:none}
 .hero-robot{right:20.5% !important;bottom:1.2% !important;filter:saturate(1.12) contrast(1.04) drop-shadow(-8px 12px 10px #7c3f0d55)}
 @media(max-width:900px){.hero-bg{background-position:66% 48% !important}.ws-scene{transform:translateX(-22%) scale(1.3)}.hero-robot{right:22% !important}}
+
+/* === 2D anime room, ergonomic scale (desk 160cm = reference) === */
+.hero-bg{background-image:url("/images/room-2d-anime.svg") !important;background-position:58% 52% !important;filter:none !important;opacity:1 !important}
+.hero::before{background:linear-gradient(90deg,#ffffffb8 0%,#ffffff80 34%,transparent 58%) !important}
+.hero h1{color:#17233b !important}.hero .eyebrow{color:#8a5a12 !important}.hero-foot p{color:#334155 !important}.hero-foot p strong{color:#17233b !important}
+.hero .gradient-text{background:linear-gradient(104deg,#b45309,#d97706 45%,#2563eb);-webkit-background-clip:text;background-clip:text}
+/* desk 160x75; monitor 81cm=.51 desk; vertical 34=.21; cpu 22=.14; macbook 31=.19; phone 7=.04; keyboard 36=.23; mouse 6=.04 */
+.ws-desk{left:52%;bottom:2.2%;width:46vw}
+.ws-monitor-main{left:57%;bottom:24.2%;width:23.5vw}
+.ws-monitor-vertical{left:80.8%;bottom:24.2%;width:9.7vw}
+.ws-cpu{left:91%;bottom:24%;width:6.4vw}
+.ws-macbook{left:52.6%;bottom:23.8%;width:8.7vw}
+.ws-phone{left:79.2%;bottom:23.8%;width:2.1vw}
+.ws-keyboard{left:63.2%;bottom:21.6%;width:10.4vw}
+.ws-mouse{left:74.6%;bottom:21.2%;width:1.9vw}
+.ws-item{filter:saturate(1.08) contrast(1.03) drop-shadow(-5px 7px 6px #33415533)}
+/* seated robot+chair ~70cm wide=.44 desk, eye level near monitor top */
+.hero-robot{width:min(300px,20vw) !important;right:20% !important;bottom:1% !important}
+@media(max-width:900px){
+ .hero-bg{background-position:72% 52% !important}
+ .hero::before{background:linear-gradient(180deg,#ffffffcc 0%,#ffffff99 46%,transparent 72%) !important}
+ .ws-scene{transform:none}
+ .ws-desk{left:8%;bottom:1%;width:88vw}
+ .ws-monitor-main{left:18%;bottom:43vw;width:45vw}
+ .ws-keyboard{left:30%;bottom:39vw;width:20vw}
+ .ws-monitor-vertical,.ws-cpu,.ws-macbook,.ws-phone,.ws-mouse,.ws-lamp,.ws-plant{display:none !important}
+ .ws-item{filter:none}
+ .hero-robot{width:min(190px,42vw) !important;right:29% !important;bottom:0 !important;filter:none}
+ .hero-atmosphere,.theme-cord{display:none !important}
+}
+@media(max-width:480px){.ws-desk{left:2%;width:96vw}.ws-monitor-main{left:13%;bottom:47vw;width:50vw}.ws-keyboard{left:27%;bottom:42.5vw;width:22vw}.hero-robot{width:46vw !important;right:27% !important}}
