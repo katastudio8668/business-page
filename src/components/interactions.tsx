@@ -126,10 +126,11 @@ export function Interactions() {
         const rect = el.getBoundingClientRect();
         const dx = event.clientX - (rect.left + rect.width / 2);
         const dy = event.clientY - (rect.top + rect.height / 2);
-        const gentle = el.classList.contains("header-cta");
-        const pullX = gentle ? 0.045 : 0.18;
-        const pullY = gentle ? 0.07 : 0.28;
-        const limit = gentle ? 3 : Number.POSITIVE_INFINITY;
+        // Same gentle pull as the header consultation CTA for every
+        // neon-hover button, so the glow reads instead of a strong jitter.
+        const pullX = 0.045;
+        const pullY = 0.07;
+        const limit = 3;
         const x = Math.max(-limit, Math.min(limit, dx * pullX));
         const y = Math.max(-limit, Math.min(limit, dy * pullY));
         el.style.transform = `translate(${x}px, ${y}px)`;
