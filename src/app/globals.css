@@ -3513,6 +3513,14 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 @keyframes kata-contact-piece{0%{opacity:0;transform:translate(-128px,96px) rotate(-16deg) scale(.82)}22%{opacity:1}72%{transform:translate(4px,-6px) rotate(3deg) scale(1.04)}88%{transform:translate(0,2px) rotate(0) scale(.98)}100%{opacity:1;transform:none}}
 @keyframes kata-contact-spark{0%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(45deg)}}
 @keyframes kata-contact-beam{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+/* Landing-driven puzzle: when the guide robo lands in Connect, JS sets
+   data-puzzle="solving" so the final piece slots in on the same 2.6s
+   clock as the solve sprite row, then "solved" holds the completed
+   puzzle. Without this the piece depended only on the scroll-timeline
+   above and stayed out of its slot when scrolling stopped early. */
+.contact-robo[data-puzzle="solving"] .contact-puzzle-final{animation:kata-contact-piece 2.6s cubic-bezier(.22,1,.36,1) both}
+.contact-robo[data-puzzle="solved"] .contact-puzzle-final{animation:none;opacity:1;transform:none}
+.contact-robo[data-puzzle="solved"] .contact-robo-beam{animation:none;opacity:1;transform:scaleX(1)}
 
 /* Philosophy: no aside copy and no cubes. The single guide robo lands in
    this scene and presses one simple button; the tangled complexity folds
@@ -3528,23 +3536,37 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
    A single fixed robo travels between section anchors. Sprite sheet rows:
    0 = jump cycle (crouch -> launch -> tuck -> land), 1 = Connect solve
    (think -> calculate -> idea -> hold piece -> slot it -> solved),
-   2 = Philosophy core (one button -> clutter folds -> solid core).
+   2 = Philosophy core (one button -> clutter folds -> solid core),
+   3 = Process companion sit (climb down, sit on the card top border,
+   legs dangling inside the card, leg-swing idle).
    The old per-section figures are gone; only invisible anchors remain. */
 .guide-robo-anchor{position:absolute;display:block;pointer-events:none}
 .guide-robo-anchor-contact{left:0;bottom:14px;width:288px;height:300px}
 .guide-robo-anchor-philosophy{left:38px;bottom:18px;width:288px;height:300px}
+/* Companion card: anchor straddles the top border — seat line (58% of
+   the sprite cell) sits exactly on the border, upper body above the
+   card, dangling legs inside it. Text keeps clear of the legs. */
+.guide-robo-anchor-process{right:8px;top:-97px;width:160px;height:167px}
+.process-card-companion{overflow:visible}
+.process-card-companion .process-ico{right:auto;left:20px;top:46px}
+.process-card-companion h3,.process-card-companion p{padding-right:92px}
+@media(max-width:620px){.guide-robo-anchor-process{width:144px;height:150px;top:-87px}}
 @media(max-width:1100px){.guide-robo-anchor-contact{width:242px;height:252px}}
 @media(max-width:900px){.guide-robo-anchor-philosophy{left:8px;width:min(88vw,288px);height:min(92vw,300px)}}
-.guide-robo{position:fixed;left:0;top:0;z-index:60;width:288px;height:300px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform;transform-origin:50% 100%}
+.guide-robo{position:fixed;left:0;top:0;z-index:55;width:288px;height:300px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform;transform-origin:50% 100%}
+/* Sprite frames move by transform on a full-sheet <img> strip (GPU
+   composited), never background-position: repainting a 2304x900 sheet
+   plus a drop-shadow filter every rAF dropped frames, and the
+   wall-clock timeline then skipped poses — the visible frame jumping. */
+.guide-robo-sprite{position:absolute;left:0;top:0;width:800%;height:400%;max-width:none;pointer-events:none;user-select:none;will-change:transform,opacity;backface-visibility:hidden}
 .guide-robo[data-state="jumping"],.guide-robo[data-state="landed"]{opacity:1;visibility:visible}
-.guide-robo-sprite{position:absolute;inset:0;background-image:url("/images/guide-robo-actions-sprite.svg");background-size:800% 300%;background-position:0% 0%;background-repeat:no-repeat;filter:drop-shadow(0 18px 22px #00000055)}
 .guide-robo-shadow{position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#00000066,transparent 70%)}
 .guide-robo-sprite-b{opacity:0}
-.guide-robo[data-action="idle"] .guide-robo-sprite-a{background-position:0% 0%}
+.guide-robo[data-action="sit"] .guide-robo-shadow,.guide-robo[data-action="climb"] .guide-robo-shadow{opacity:0}
 .guide-robo[data-state="jumping"] .guide-robo-shadow{animation:kata-guide-shadow var(--guide-jump-ms,.98s) ease-in-out both}
 @keyframes kata-guide-shadow{0%,18%{transform:scaleX(1);opacity:1}55%{transform:scaleX(.45);opacity:.35}88%{transform:scaleX(1.12);opacity:1}100%{transform:scaleX(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){
   .guide-robo{transition:none}
   .guide-robo-sprite,.guide-robo-shadow{animation:none!important}
-  .guide-robo[data-action="solve"] .guide-robo-sprite-a{background-position:100% 50%}.guide-robo[data-action="core"] .guide-robo-sprite-a{background-position:100% 100%}.guide-robo-sprite-b{opacity:0!important}
+  .guide-robo-sprite-b{opacity:0!important}
 }

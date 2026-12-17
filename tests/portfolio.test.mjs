@@ -345,7 +345,7 @@ test("philosophy aside is visited by the single guide robo, not copy", () => {
   const css = read("src/app/globals.css");
   assert.doesNotMatch(css, /philosophy-block|philosophy-foundation|kata-philosophy-blocks/);
   assert.match(css, /Philosophy core \(one button -> clutter folds -> solid core\)/);
-  assert.match(interactions, /playSprite\(id === "contact" \? 1 : 2, 2600\)/);
+  assert.match(interactions, /const row = id === "contact" \? 1 : 2;/);
 });
 
 test("remaining sections use compact copy and spacing", () => {
@@ -560,9 +560,9 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   const css = read("src/app/globals.css");
   const interactions = read("src/components/interactions.tsx");
   assert.equal((page.match(/className="guide-robo"/g) || []).length, 1);
-  assert.equal((page.match(/data-guide-anchor=/g) || []).length, 2);
-  assert.match(css, /guide-robo-actions-sprite\.svg/);
-  assert.match(css, /background-size:800% 300%/);
+  assert.equal((page.match(/data-guide-anchor=/g) || []).length, 3);
+  assert.match(page, /guide-robo-actions-sprite\.svg/);
+  assert.match(css, /\.guide-robo-sprite\{[^}]*width:800%;height:400%/);
   assert.match(interactions, /data-guide-anchor/);
   assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "core"/);
   // Transition path: one document-space parabola, constant size, no
@@ -575,10 +575,26 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   // Smooth sprite timing: dual-layer crossfade interpolation between
   // frames, never steps() frame cuts.
   assert.equal((page.match(/guide-robo-sprite-[ab]/g) || []).length, 2);
-  assert.match(interactions, /const playSprite = \(row: number, duration: number\)/);
-  assert.match(interactions, /blendRaw \* blendRaw \* \(3 - 2 \* blendRaw\)/);
+  assert.match(interactions, /const playSprite = \(row: number, duration: number/);
+  assert.match(interactions, /smooth\(blendRaw\)/);
+  // Frames move by GPU transform on the strip, never background-position
+  // repaint + drop-shadow (dropped frames read as frame jumping).
+  assert.doesNotMatch(css, /\.guide-robo-sprite\{[^}]*background-image/);
+  assert.doesNotMatch(css, /\.guide-robo-sprite\{[^}]*drop-shadow/);
+  assert.match(interactions, /translate3d\(\$\{-frame \/ 8 \* 100\}%, \$\{-row \/ 4 \* 100\}%/);
+  // Facing follows travel direction, mirrored smoothly through scaleX 0.
+  assert.match(interactions, /const facingTarget = dx > 24 \? -1 : 1/);
+  assert.match(interactions, /facing = Math\.cos\(lerp\(turnFrom, turnTo, smooth\(air\)\)\)/);
+  // Process companion card: robo climbs down aligned to the top border
+  // (no parabola), sits with legs inside, climbs back up to leave.
+  assert.match(page, /process-card-companion/);
+  assert.match(page, /data-guide-anchor="process"/);
+  assert.match(css, /\.guide-robo-anchor-process\{right:8px;top:-97px;width:160px;height:167px\}/);
+  assert.match(interactions, /const climbDown = id === "process"/);
+  assert.match(interactions, /const climbUp = prevId === "process"/);
+  assert.match(interactions, /guide\.dataset\.action = "sit"/);
   assert.doesNotMatch(css, /steps\(7,jump-none\)/);
-  assert.match(css, /\.guide-robo\{[^}]*transform-origin:50% 100%\}/);
+  assert.match(css, /\.guide-robo\{[^}]*z-index:55[^}]*transform-origin:50% 100%\}/);
   assert.match(css, /\.guide-robo-anchor-philosophy\{left:38px;bottom:18px;width:288px;height:300px\}/);
   assert.doesNotMatch(css, /data-facing/);
 });

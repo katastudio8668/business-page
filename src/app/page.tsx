@@ -37,7 +37,8 @@ export default async function Home() {
       <a className="skip-link" href="#main"><T vi="Bỏ qua đến nội dung" en="Skip to content" /></a>
       <div className="scroll-progress" aria-hidden="true" />
       <Interactions />
-      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><span className="guide-robo-sprite guide-robo-sprite-a" /><span className="guide-robo-sprite guide-robo-sprite-b" /></div>
+      {/* eslint-disable-next-line @next/next/no-img-element -- sprite strip moved by transform for GPU compositing */}
+      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><img className="guide-robo-sprite guide-robo-sprite-a" src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" /><img className="guide-robo-sprite guide-robo-sprite-b" src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" /></div>
       <SiteHeader />
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
@@ -146,8 +147,9 @@ export default async function Home() {
           <div className="shell">
             <SectionHeading id="process-title" index="07" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} />
             <div className="process-grid">
-              {process.map((item, index) => { const Icon = processIcons[index]; return <article className="process-card" key={item.id}>
+              {process.map((item, index) => { const Icon = processIcons[index]; const companion = index === process.length - 1; return <article className={companion ? "process-card process-card-companion" : "process-card"} key={item.id}>
                 <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p>
+                {companion ? <span className="guide-robo-anchor guide-robo-anchor-process" data-guide-anchor="process" aria-hidden="true" /> : null}
               </article>; })}
             </div>
           </div>
