@@ -27,6 +27,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
+      <span className="site-header-bg" aria-hidden="true" />
       <div className="shell header-inner">
         <a className="brand" href="#top" aria-label={lang === "en" ? "KATA Studio - back to top" : "KATA Studio - về đầu trang"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

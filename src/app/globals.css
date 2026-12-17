@@ -2347,3 +2347,17 @@ html[data-theme="light"] .header-cta::after{background:radial-gradient(ellipse a
 @keyframes cta-orbit{to{--cta-angle:360deg}}
 html[data-theme="light"] .header-cta:hover,html[data-theme="light"] .header-cta:focus-visible{color:#7c5a12;text-shadow:0 0 5px #d9ad4d66;box-shadow:0 0 4px #d9ad4d88,0 0 12px #d9ad4d66,0 0 26px #d9ad4d38,inset 0 0 12px #d9ad4d26}
 @media(prefers-reduced-motion:reduce){.header-cta::before{animation:none!important}}
+
+/* Header backdrop during the language morph: the header's text blocks are
+   lifted into their own view-transition snapshots, which can leave the
+   header bar itself transparent in the root snapshot while the words morph.
+   A dedicated backdrop layer gets its own named snapshot for the duration,
+   held perfectly still and opaque, so the bar never disappears. It is only
+   named while lang-transitioning, so the theme wave is unaffected. */
+.site-header-bg{position:absolute;inset:0;background:#090b10;pointer-events:none}
+html[data-theme="light"] .site-header-bg{background:#fbf8f0}
+.header-inner{position:relative;z-index:1}
+html.lang-transitioning .site-header-bg{view-transition-name:kata-header-bg}
+html.lang-transitioning::view-transition-group(kata-header-bg){animation:none}
+html.lang-transitioning::view-transition-old(kata-header-bg),
+html.lang-transitioning::view-transition-new(kata-header-bg){animation:none;opacity:1;mix-blend-mode:normal}
