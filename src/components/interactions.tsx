@@ -50,7 +50,6 @@ export function Interactions() {
       let current: string | null = null;
       let jumping = false;
       let raf = 0;
-      let actionTimer = 0;
       const place = (rect: DOMRect) => {
         guide.style.width = `${rect.width}px`;
         guide.style.height = `${rect.height}px`;
@@ -62,8 +61,7 @@ export function Interactions() {
       const playAction = (id: string) => {
         guide.dataset.state = "landed";
         guide.dataset.action = id === "contact" ? "solve" : "push";
-        window.clearTimeout(actionTimer);
-        actionTimer = window.setTimeout(() => { guide.dataset.action = "idle"; }, 2600);
+        // Animation fill holds the solved/pushed final frame as the idle pose.
       };
       const jumpTo = (id: string, rect: DOMRect) => {
         const from = guide.getBoundingClientRect();
@@ -71,7 +69,6 @@ export function Interactions() {
         current = id;
         guide.dataset.state = "jumping";
         guide.dataset.action = "jump";
-        guide.dataset.facing = rect.left >= from.left ? "right" : "left";
         place(rect);
         if (reduced || typeof guide.animate !== "function") { playAction(id); return; }
         jumping = true;
@@ -120,7 +117,6 @@ export function Interactions() {
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
         if (raf) cancelAnimationFrame(raf);
-        window.clearTimeout(actionTimer);
       });
     }
 

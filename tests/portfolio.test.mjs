@@ -560,4 +560,10 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(interactions, /data-guide-anchor/);
   assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "push"/);
   assert.match(interactions, /guide\.animate/);
+  // Polished sprite: 256x300 cells, anchors keep that ratio (no stretch),
+  // jump-none holds all 8 frames equally incl. the final pose.
+  assert.match(css, /\.guide-robo-anchor-philosophy\{left:54px;bottom:18px;width:256px;height:300px\}/);
+  assert.equal((css.match(/steps\(7,jump-none\)/g) || []).length, 3);
+  assert.doesNotMatch(css, /data-facing/);
+  assert.doesNotMatch(interactions, /dataset\.action = "idle"; \}, 2600/);
 });
