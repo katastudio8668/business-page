@@ -309,10 +309,22 @@ export function RobotMascot() {
       <span className="ws-item ws-plant" aria-hidden="true" />
       <span className="ws-item ws-desk" aria-hidden="true"><DeskProp /></span>
       <span className="ws-item ws-lamp" aria-hidden="true"><LampProp /></span>
-      <span className="ws-item ws-monitor-main" aria-hidden="true"><MonitorMainProp /><span className="screen screen-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
-      <span className="ws-item ws-monitor-vertical" aria-hidden="true"><MonitorVerticalProp /><span className="screen screen-matrix"><i>アイウエオカキクケコサシスセソタチツテトナニヌネノ</i><i>0123456789ABCDEF0123456789ABCDEF</i><i>カタカナマトリックスレインコード</i></span></span>
+      <span className="ws-item ws-monitor-main" aria-hidden="true"><MonitorMainProp /><span className="screen screen-billing">
+        <span className="bill-side"><b className="bill-logo">K</b><i /><i /><i className="on" /><i /><i /></span>
+        <span className="bill-main">
+          <span className="bill-head"><b>Thanh toán</b><em>Gói dịch vụ</em></span>
+          <span className="bill-cards"><i className="bill-card gold"><small>Gói hiện tại</small><b>KATA Rental</b><u /></i><i className="bill-card"><small>Kỳ thanh toán</small><b>Hàng tháng</b><u /></i><i className="bill-card"><small>Trạng thái</small><b className="ok">Đang hoạt động</b><u /></i></span>
+          <span className="bill-table"><i className="bill-row head"><b>Hóa đơn</b><b>Ngày</b><b>Trạng thái</b></i><i className="bill-row"><b>#INV-…</b><b>—</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>#INV-…</b><b>—</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>#INV-…</b><b>—</b><em className="due">Sắp tới</em></i></span>
+        </span>
+      </span></span>
+      <span className="ws-item ws-monitor-vertical" aria-hidden="true"><MonitorVerticalProp /><span className="screen screen-billing-v">
+        <span className="billv-head"><b className="bill-logo">K</b><b>Thanh toán</b></span>
+        <i className="billv-plan"><small>Gói hiện tại</small><b>KATA Rental</b><u /></i>
+        <span className="billv-list"><i><b>Hóa đơn gần đây</b><em className="paid">Đã thanh toán</em></i><i><b>Phương thức</b><em>Thẻ / Chuyển khoản</em></i><i><b>Kỳ tiếp theo</b><em className="due">Sắp tới</em></i><i><b>Lịch sử</b><em>Xem tất cả</em></i></span>
+        <i className="billv-btn">Quản lý gói</i>
+      </span></span>
       <span className="ws-item ws-cpu" aria-hidden="true"><PcProp /></span>
-      <span className="ws-item ws-macbook" aria-hidden="true"><MacbookProp /><span className="screen screen-terminal"><i>$ build</i><i>✓ compiled</i><i>$ deploy</i></span></span>
+      <span className="ws-item ws-macbook" aria-hidden="true"><MacbookProp /><span className="screen screen-terminal screen-laptop-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
       <span className="ws-item ws-phone" aria-hidden="true"><PhoneProp /><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
       <span className="ws-item ws-keyboard" aria-hidden="true"><KeyboardProp /></span>
       <span className="ws-item ws-mouse" aria-hidden="true"><MouseProp /></span>
