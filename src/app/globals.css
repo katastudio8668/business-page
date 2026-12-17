@@ -1914,3 +1914,39 @@ html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;r
 .screen-laptop-code i:nth-child(3){color:#fcd34d}
 .screen-laptop-code i:nth-child(4){color:#f0abfc;animation-delay:2.4s}
 @media(prefers-reduced-motion:reduce){.screen-laptop-code i{animation:none !important;width:100%}}
+
+/* Real billing UI: gray-blue admin. No sparkles around robot head. */
+.robot-button::before,.robot-button::after,.ws-scene .hero-robot::before{content:none !important;display:none !important}
+.screen-billing,.screen-billing-v{background:#eef2f7;color:#1e293b}
+.bill-side{background:#334155;border-right-color:#475569}
+.bill-logo{background:#2563eb;border-radius:22%}
+.bill-side i{background:#64748b}.bill-side i.on{background:#60a5fa}
+.bill-head em{color:#1d4ed8;background:#dbeafe;border-color:#bfdbfe}
+.bill-card,.bill-table,.billv-list i{background:#fff;border-color:#cbd5e1;box-shadow:0 2px 6px #33415514}
+.bill-card.current,.billv-plan{background:linear-gradient(150deg,#eff6ff,#dbeafe);border-color:#93c5fd;outline:1px solid #60a5fa}
+.bill-card small,.billv-plan small,.bill-row.head{color:#64748b}
+.bill-card b{font-size:clamp(7px,1vw,16px);color:#0f172a}.bill-card.current b{color:#1d4ed8}
+.bill-card u{background:linear-gradient(90deg,#3b82f6 72%,#dbeafe 72%)}
+.bill-row{border-top-color:#e2e8f0}.bill-row.head{background:#f1f5f9}
+.billv-plan{border-color:#93c5fd}.billv-plan b{color:#1e3a8a}.billv-plan strong{font-size:clamp(8px,1.05vw,16px);color:#1d4ed8}.billv-plan u{background:linear-gradient(90deg,#2563eb 68%,#bfdbfe 68%)}
+.billv-prices{display:flex;flex-direction:column;gap:3%}
+.billv-prices i{font-style:normal;display:flex;justify-content:space-between;background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:4% 6%;font-size:clamp(4px,.52vw,8px)}
+.billv-prices i.current{border-color:#60a5fa;background:#eff6ff;color:#1d4ed8}
+.billv-prices em{font-style:normal;font-weight:800}
+.billv-btn{background:#2563eb}
+/* Animated RGB CPU fans */
+.pc-fan-blades{transform-box:fill-box;transform-origin:center;animation:kata-fan-spin 1.15s linear infinite}
+.pc-fan:nth-child(2) .pc-fan-blades{animation-duration:.9s;animation-direction:reverse}
+.pc-fan:nth-child(3) .pc-fan-blades{animation-duration:1.35s}
+.pc-fan-ring{animation:kata-fan-rgb 3.6s linear infinite}
+@keyframes kata-fan-spin{to{transform:rotate(360deg)}}
+@keyframes kata-fan-rgb{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+/* Remote hand alignment + press/signal timing */
+.robot-remote{right:-10%;top:7%;width:36%;transform:rotate(12deg) translate(8px,12px) scale(.86);transform-origin:18% 88%}
+.hero-robot.is-remote-aim .robot-remote,.hero-robot.is-remote-press .robot-remote{transform:rotate(4deg) translate(0,0) scale(1)}
+.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press2 .65s cubic-bezier(.22,1,.36,1)}
+@keyframes kata-remote-press2{0%{transform:rotate(4deg) translate(0,0) scale(1)}28%{transform:rotate(1deg) translate(3px,-5px) scale(.97)}52%{transform:rotate(3deg) translate(1px,-2px) scale(.99)}100%{transform:rotate(4deg) translate(0,0) scale(1)}}
+.remote-signal{right:-4%;top:-12%}
+.hero-robot.is-remote-press .remote-signal{animation:kata-signal2 .5s ease-out .18s both}
+@keyframes kata-signal2{0%{opacity:0;transform:rotate(-18deg) scale(.55)}35%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.pc-fan-blades,.pc-fan-ring,.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}}

@@ -258,7 +258,7 @@ export function RobotMascot() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
     const from = frameRef.current;
     if (from === target) return;
-    const duration = 1900 * (Math.abs(target - from) / last);
+    const duration = 1150 * (Math.abs(target - from) / last);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
@@ -310,17 +310,18 @@ export function RobotMascot() {
       <span className="ws-item ws-desk" aria-hidden="true"><DeskProp /></span>
       <span className="ws-item ws-lamp" aria-hidden="true"><LampProp /></span>
       <span className="ws-item ws-monitor-main" aria-hidden="true"><MonitorMainProp /><span className="screen screen-billing">
-        <span className="bill-side"><b className="bill-logo">K</b><i /><i /><i className="on" /><i /><i /></span>
+        <span className="bill-side"><b className="bill-logo">K</b><i /><i /><i className="on" /><i /><i /><i /></span>
         <span className="bill-main">
-          <span className="bill-head"><b>Thanh toán</b><em>Gói dịch vụ</em></span>
-          <span className="bill-cards"><i className="bill-card gold"><small>Gói hiện tại</small><b>KATA Rental</b><u /></i><i className="bill-card"><small>Kỳ thanh toán</small><b>Hàng tháng</b><u /></i><i className="bill-card"><small>Trạng thái</small><b className="ok">Đang hoạt động</b><u /></i></span>
-          <span className="bill-table"><i className="bill-row head"><b>Hóa đơn</b><b>Ngày</b><b>Trạng thái</b></i><i className="bill-row"><b>#INV-…</b><b>—</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>#INV-…</b><b>—</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>#INV-…</b><b>—</b><em className="due">Sắp tới</em></i></span>
+          <span className="bill-head"><b>Gói dịch vụ</b><em>Chuyên nghiệp</em></span>
+          <span className="bill-cards"><i className="bill-card"><small>Cơ bản</small><b>$19</b><u /></i><i className="bill-card current"><small>Chuyên nghiệp</small><b>$39</b><u /></i><i className="bill-card"><small>Doanh nghiệp</small><b>$69</b><u /></i></span>
+          <span className="bill-table"><i className="bill-row head"><b>Lịch sử thanh toán</b><b>Kỳ</b><b>Trạng thái</b></i><i className="bill-row"><b>Chuyên nghiệp</b><b>Tháng này</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>Chuyên nghiệp</b><b>Tháng trước</b><em className="paid">Đã thanh toán</em></i></span>
         </span>
       </span></span>
       <span className="ws-item ws-monitor-vertical" aria-hidden="true"><MonitorVerticalProp /><span className="screen screen-billing-v">
-        <span className="billv-head"><b className="bill-logo">K</b><b>Thanh toán</b></span>
-        <i className="billv-plan"><small>Gói hiện tại</small><b>KATA Rental</b><u /></i>
-        <span className="billv-list"><i><b>Hóa đơn gần đây</b><em className="paid">Đã thanh toán</em></i><i><b>Phương thức</b><em>Thẻ / Chuyển khoản</em></i><i><b>Kỳ tiếp theo</b><em className="due">Sắp tới</em></i><i><b>Lịch sử</b><em>Xem tất cả</em></i></span>
+        <span className="billv-head"><b className="bill-logo">K</b><b>Gói dịch vụ</b></span>
+        <i className="billv-plan"><small>Gói hiện tại</small><b>Chuyên nghiệp</b><strong>$39</strong><u /></i>
+        <span className="billv-prices"><i><b>Cơ bản</b><em>$19</em></i><i className="current"><b>Chuyên nghiệp</b><em>$39</em></i><i><b>Doanh nghiệp</b><em>$69</em></i></span>
+        <span className="billv-list"><i><b>Lịch sử thanh toán</b><em className="paid">Đã thanh toán</em></i><i><b>Kỳ tiếp theo</b><em className="due">Sắp tới</em></i></span>
         <i className="billv-btn">Quản lý gói</i>
       </span></span>
       <span className="ws-item ws-cpu" aria-hidden="true"><PcProp /></span>

@@ -60,8 +60,8 @@ export function PcProp() {
     <ellipse cx="140" cy="426" rx="112" ry="11" fill="#000" opacity=".25"/>
     <rect x="34" y="24" width="212" height="392" rx="18" fill="#111827" stroke="#475569" strokeWidth="3"/>
     <rect x="48" y="40" width="184" height="330" rx="12" fill="url(#glass)" stroke="#38bdf8" strokeOpacity=".35"/>
-    {[92,178,264].map((cy,i)=>(<g key={cy}><circle cx="96" cy={cy} r="34" fill="#0f172a" stroke={["#38bdf8","#a78bfa","#f472b6"][i]} strokeWidth="7"/>
-      {[0,60,120,180,240,300].map(a=><path key={a} d={`M96 ${cy} q18-8 24-24`} stroke="#cbd5e1" strokeWidth="6" fill="none" transform={`rotate(${a} 96 ${cy})`} opacity=".75"/>)}
+    {[92,178,264].map((cy,i)=>(<g key={cy} className="pc-fan"><circle className="pc-fan-ring" cx="96" cy={cy} r="34" fill="#0f172a" stroke={["#38bdf8","#a78bfa","#f472b6"][i]} strokeWidth="7"/>
+      <g className="pc-fan-blades">{[0,60,120,180,240,300].map(a=><path key={a} d={`M96 ${cy} q18-8 24-24`} stroke="#cbd5e1" strokeWidth="6" fill="none" transform={`rotate(${a} 96 ${cy})`} opacity=".75"/>)}</g>
       <circle cx="96" cy={cy} r="9" fill="#e2e8f0"/></g>))}
     <rect x="148" y="66" width="62" height="92" rx="8" fill="#1f2937" stroke="#64748b"/><rect x="158" y="78" width="42" height="10" fill="#38bdf8"/><rect x="158" y="98" width="42" height="10" fill="#a78bfa"/>
     {[0,1,2,3].map(i=><rect key={i} x={154+i*14} y="176" width="8" height="76" rx="3" fill={i%2?"#f472b6":"#38bdf8"} opacity=".9"/>)}
