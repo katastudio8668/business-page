@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export type Lang = "vi" | "en";
@@ -82,6 +82,7 @@ export function toggleTheme(origin?: { x: number; y: number }) {
 
 export function ThemeToggle() {
   const lang = useLang();
+  const [gearTurns, setGearTurns] = useState(0);
   useEffect(() => { window.dispatchEvent(new Event("kata-theme")); }, []);
   useSyncExternalStore(
     callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
@@ -90,12 +91,27 @@ export function ThemeToggle() {
   );
   const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
+    setGearTurns(turns => turns + 1);
     toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
   };
   return (
-    <button type="button" className="pref-toggle theme-toggle-btn" onClick={toggle}
+    <button type="button" className="pref-toggle theme-toggle-btn theme-gear-btn" onClick={toggle}
       aria-label={lang === "en" ? "Toggle light / dark theme" : "Đổi giao diện sáng / tối"}>
-      <Sun className="theme-icon-sun" size={18} aria-hidden="true" /><Moon className="theme-icon-moon" size={18} aria-hidden="true" />
+      <svg className="theme-gear" viewBox="0 0 48 48" aria-hidden="true" focusable="false"
+        style={{ transform: `rotate(${gearTurns * 180}deg)` }}>
+        <defs>
+          <radialGradient id="theme-gear-face" cx="35%" cy="30%" r="80%">
+            <stop offset="0%" stopColor="#f6d98c" />
+            <stop offset="45%" stopColor="#c9a45c" />
+            <stop offset="100%" stopColor="#7a5a1e" />
+          </radialGradient>
+        </defs>
+        <polygon className="theme-gear-teeth" fill="url(#theme-gear-face)"
+          points="42.20,24.00 42.00,26.66 46.01,28.68 45.32,31.18 40.85,30.88 39.76,33.10 38.26,35.30 40.72,39.06 38.88,40.88 35.15,38.38 33.10,39.76 30.70,40.92 30.95,45.40 28.45,46.06 26.47,42.03 24.00,42.20 21.34,42.00 19.32,46.01 16.82,45.32 17.12,40.85 14.90,39.76 12.70,38.26 8.94,40.72 7.12,38.88 9.62,35.15 8.24,33.10 7.08,30.70 2.60,30.95 1.94,28.45 5.97,26.47 5.80,24.00 6.00,21.34 1.99,19.32 2.68,16.82 7.15,17.12 8.24,14.90 9.74,12.70 7.28,8.94 9.12,7.12 12.85,9.62 14.90,8.24 17.30,7.08 17.05,2.60 19.55,1.94 21.53,5.97 24.00,5.80 26.66,6.00 28.68,1.99 31.18,2.68 30.88,7.15 33.10,8.24 35.30,9.74 39.06,7.28 40.88,9.12 38.38,12.85 39.76,14.90 40.92,17.30 45.40,17.05 46.06,19.55 42.03,21.53" />
+        <circle className="theme-gear-ring" cx="24" cy="24" r="15.6" />
+        <circle className="theme-gear-hub" cx="24" cy="24" r="11.4" />
+      </svg>
+      <Sun className="theme-icon-sun" size={17} aria-hidden="true" /><Moon className="theme-icon-moon" size={17} aria-hidden="true" />
     </button>
   );
 }
