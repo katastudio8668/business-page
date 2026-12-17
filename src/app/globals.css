@@ -1689,7 +1689,7 @@ html[data-theme="light"] .hero .gradient-text{background:linear-gradient(104deg,
 .ws-keyboard{left:41%;bottom:26%;width:17.5%;z-index:4}
 .ws-mouse{left:60.5%;bottom:25.5%;width:4.6%;z-index:4}
 .ws-scene .hero-robot{left:29%;width:43% !important;bottom:1.2% !important;z-index:6}
-.ws-scene .hero-robot .desk-sprite{background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 500% !important;aspect-ratio:192/240 !important;animation:none !important;transition:none;transform:none;image-rendering:auto}
+.ws-scene .hero-robot .desk-sprite{background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:500% 300% !important;aspect-ratio:192/240 !important;animation:none !important;transition:none;transform:none;image-rendering:auto}
 .robot-button{position:relative}
 /* animated screens, lightweight CSS only */
 .ws-item .screen{position:absolute;overflow:hidden;border-radius:4px;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -1821,7 +1821,7 @@ html[data-theme="light"] .lamp-cone{opacity:.10}
 .ws-cpu::after{display:block;left:2%;right:2%;bottom:-2.5%;height:6%;background:radial-gradient(ellipse,#02061780,transparent 72%)}
 .ws-scene .hero-robot{left:40%;width:28% !important;bottom:.8% !important;z-index:6;opacity:1 !important;visibility:visible !important;filter:saturate(1.05) contrast(1.03) drop-shadow(-6px 10px 9px #0f172a44)}
 .ws-scene .hero-robot .robot-button{display:block;width:100% !important;opacity:1 !important;visibility:visible !important}
-.ws-scene .hero-robot .desk-sprite{display:block;width:100% !important;height:auto !important;aspect-ratio:192/240 !important;background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 500% !important;background-repeat:no-repeat !important;opacity:1 !important;visibility:visible !important}
+.ws-scene .hero-robot .desk-sprite{display:block;width:100% !important;height:auto !important;aspect-ratio:192/240 !important;background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:500% 300% !important;background-repeat:no-repeat !important;opacity:1 !important;visibility:visible !important}
 /* theme icon follows html[data-theme] from first paint, no JS snapshot */
 .theme-icon-sun,.theme-icon-moon{display:none}
 html[data-theme="dark"] .theme-icon-sun{display:block}
@@ -2103,31 +2103,14 @@ html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;
    feet rest on the wood floor foreground instead of straddling the
    window mullions/sill; chair stays inside one glass pane. */
 .ws-scene{right:5.5%;bottom:.8%;width:min(56vw,900px,calc((100svh - 100px)*1.32))}
-/* Turn: 30 morph frames (6x5 sheet) shown discretely in order;
-   no crossfade layer (that only added a double-image ghost). */
-.ws-scene .hero-robot .robot-sprite-stack .desk-sprite{opacity:1 !important;transition:none !important;animation:none !important;background-size:600% 500% !important}
-/* Remote in the robot's right hand (sprite includes the gripping
-   forearm). Grip point (54%,57% of the sprite) lands on the front
-   frame's right hand (~79%,49% of the robot box); the forearm exits
-   down-left across the armrest, the power button points up-right
-   toward the header theme button. It fades in as the chair nears
-   front and is gone before the chair turns back. Press: dip .35s,
-   signal arcs from ~.18s peaking near .62s, theme wave at ~.62s
-   (JS timer in interactive.tsx). */
-.robot-remote{position:absolute;left:56.5%;top:27%;width:41%;aspect-ratio:257/300;background:url("/images/sprite-remote.svg") center/contain no-repeat;z-index:5;pointer-events:none;opacity:0;transform:translate(7%,12%) rotate(5deg) scale(.92);transform-origin:54% 57%;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1);filter:drop-shadow(-4px 7px 7px #0f172a59)}
-.hero-robot.is-facing .robot-remote{opacity:1;transform:none;transition-delay:.5s}
-.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press .35s ease-out}
-@keyframes kata-remote-press{0%{transform:none}35%{transform:translateY(2.5%) rotate(2.5deg) scale(.97)}65%{transform:translateY(-1.2%) rotate(-1deg)}100%{transform:none}}
-.remote-signal{position:absolute;left:63%;top:9%;width:52%;aspect-ratio:1;border:3px solid transparent;border-top-color:#fbbf24;border-right-color:#fbbf24;border-radius:50%;opacity:0;transform:rotate(-24deg) scale(.35);pointer-events:none}
-.remote-signal-b{left:70%;top:2%;width:66%}
-.hero-robot.is-remote-press .remote-signal-a{animation:kata-signal .55s ease-out .18s both}
-.hero-robot.is-remote-press .remote-signal-b{animation:kata-signal .55s ease-out .3s both}
-@keyframes kata-signal{0%{opacity:0;transform:rotate(-24deg) scale(.35)}30%{opacity:1}100%{opacity:0;transform:rotate(-24deg) translate(14%,-14%) scale(1.3)}}
-.remote-beam{position:absolute;left:66%;top:14%;width:7%;aspect-ratio:1;border-radius:50%;background:#fde68a;box-shadow:0 0 10px 3px #f59e0bcc;opacity:0;pointer-events:none}
-.hero-robot.is-remote-press .remote-beam{animation:kata-beam .5s ease-out .22s both}
-@keyframes kata-beam{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(340%,-420%) scale(1.15)}}
-@media(prefers-reduced-motion:reduce){.robot-remote{transition:none}.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal-a,.hero-robot.is-remote-press .remote-signal-b,.hero-robot.is-remote-press .remote-beam{animation:none !important}}
+/* Turn: 15 deduped distinct poses (5x3 sheet) shown discretely in
+   order at a constant 64ms/frame; no crossfade layer (that only
+   added a double-image ghost) and no easing dwell. */
+.ws-scene .hero-robot .robot-sprite-stack .desk-sprite{opacity:1 !important;transition:none !important;animation:none !important;background-size:500% 300% !important}
 @media(max-width:900px){
+ /* Scene lives inside .hero-atmosphere; an older mobile rule hid
+    the whole atmosphere, taking the room and robot with it. */
+ .hero-atmosphere{display:block !important}
  .ws-scene{right:-2%;bottom:1.5%;width:min(104vw,calc(56svh*1.35))}
  .ws-monitor-main{bottom:36.7%}
  .ws-keyboard{bottom:29.8%}

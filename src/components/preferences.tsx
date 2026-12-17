@@ -47,15 +47,9 @@ export function LangToggle() {
   );
 }
 
-export function ThemeToggle() {
-  const lang = useLang();
-  useEffect(() => { window.dispatchEvent(new Event("kata-theme")); }, []);
-  useSyncExternalStore(
-    callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
-    () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
-    () => "dark" as const,
-  );
-  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+/** Toggle the theme with the wave spreading from `origin` (viewport
+ *  coordinates), used by the classic header theme button. */
+function toggleTheme(origin?: { x: number; y: number }) {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     const apply = () => {
       document.documentElement.dataset.theme = next; document.documentElement.style.colorScheme = next;
@@ -65,9 +59,8 @@ export function ThemeToggle() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (reduced) { apply(); return; }
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = rect.left + rect.width / 2;
-    const y = rect.top + rect.height / 2;
+    const x = origin?.x ?? window.innerWidth - 48;
+    const y = origin?.y ?? 48;
     if (!doc.startViewTransition) { apply(); return; }
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const ring = document.createElement("div");
@@ -86,6 +79,19 @@ export function ThemeToggle() {
         { duration: 900, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
       );
     });
+}
+
+export function ThemeToggle() {
+  const lang = useLang();
+  useEffect(() => { window.dispatchEvent(new Event("kata-theme")); }, []);
+  useSyncExternalStore(
+    callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
+    () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
+    () => "dark" as const,
+  );
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
   };
   return (
     <button type="button" className="pref-toggle theme-toggle-btn" onClick={toggle}

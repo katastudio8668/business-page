@@ -226,33 +226,36 @@ export function RobotMascot() {
   //   profile-face, front-3/4, front-3/4+, front-tilt, front, front
   // (dropped wobble duplicates 3, 5, 6, 7, 9, 13, 15, 18, 20, 22 and
   // outliers 16, 17), then optical-flow morph in-betweens between
-  // those keyframes, subdivided in proportion to pose change, baked
-  // into a 6x5 sheet of 30 frames played in plain order 0..29.
-  // Adjacent-frame diff is now even (5.4-10.8, was up to 32.6), so
-  // frames are shown discretely: crossfading morph frames on top of
-  // each other only added a double-image ghost. Leaving reverses.
+  // those keyframes. That first morph sheet still held long runs of
+  // near-identical poses (side cluster, front-3/4 cluster), and the
+  // cosine easing + frame rounding held the end poses longest, so
+  // the turn dwelled, rushed, then dwelled again. The sheet is now
+  // deduped to the 15 visually distinct poses (5x3, played 0..14)
+  // and every frame gets exactly the same display interval: no
+  // easing, no rounding dwell. Full turn = 14 steps x 64ms.
+  // Leaving reverses at the same constant rate.
   useEffect(() => {
-    const last = 29;
+    const last = 14;
+    const frameMs = 64;
     const target = facing ? last : 0;
-    const show = (value: number) => {
-      frameRef.current = value;
-      const frame = Math.max(0, Math.min(last, Math.round(value)));
+    const show = (frame: number) => {
+      frameRef.current = frame;
       if (spriteRef.current) {
         spriteRef.current.style.backgroundPosition =
-          `${(frame % 6) * 20}% ${Math.floor(frame / 6) * 25}%`;
+          `${(frame % 5) * 25}% ${Math.floor(frame / 5) * 50}%`;
       }
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
     const from = frameRef.current;
     if (from === target) return;
-    const duration = 1400 * (Math.abs(target - from) / last);
+    const direction = target > from ? 1 : -1;
+    const steps = Math.abs(target - from);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = -(Math.cos(Math.PI * t) - 1) / 2;
-      show(from + (target - from) * eased);
-      if (t < 1) raf = requestAnimationFrame(tick);
+      const step = Math.min(steps, Math.floor((now - start) / frameMs));
+      show(from + direction * step);
+      if (step < steps) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -317,7 +320,7 @@ export function RobotMascot() {
       <span className="ws-item ws-mouse" aria-hidden="true"><MouseProp /></span>
       <span className={`hero-robot${facing ? " is-facing" : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
         <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
-          aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
+          aria-label={lang === "en" ? "KATA Robo seated at its desk, hover or focus to turn the chair toward you" : "KATA Robo ngồi làm việc, di chuột hoặc focus để robo quay ghế ra nhìn bạn"}>
           <span className="robot-sprite-stack">
             <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
           </span>
