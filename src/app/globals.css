@@ -1846,3 +1846,29 @@ html[data-theme="light"] .theme-icon-moon{display:block}
  .ws-plant{left:78%;width:19%}
  .ws-scene .hero-robot{left:40%;width:30% !important;bottom:0 !important}
 }
+
+/* === Night grade + interpolated chair turn + CPU under desk ===
+   Dark room is blue/warm-lamp lit, so the setup items are graded down
+   to the same night light instead of staying daylight-bright. */
+.hero-bg,.ws-item,.ws-scene .hero-robot{transition:filter .65s ease}
+html[data-theme="dark"] .hero-bg{filter:brightness(.93) saturate(.92) contrast(1.04) !important}
+html[data-theme="dark"] .ws-item{filter:brightness(.79) saturate(.84) contrast(1.06) hue-rotate(-5deg) drop-shadow(-7px 11px 10px #02061788)}
+html[data-theme="dark"] .ws-desk{filter:brightness(.84) saturate(.9) contrast(1.05) sepia(.16) drop-shadow(-9px 13px 13px #02061780)}
+html[data-theme="dark"] .ws-plant{filter:brightness(.7) saturate(.78) contrast(1.05) hue-rotate(-8deg) drop-shadow(-7px 11px 10px #02061788)}
+html[data-theme="dark"] .ws-cpu{filter:brightness(.92) saturate(1.08) contrast(1.05) drop-shadow(-8px 12px 14px #02061799) drop-shadow(0 0 14px #2563eb44)}
+html[data-theme="dark"] .ws-scene .hero-robot{filter:brightness(.9) saturate(.93) contrast(1.04) sepia(.08) drop-shadow(-8px 13px 12px #02061788) !important}
+html[data-theme="dark"] .lamp-cone{opacity:.5}
+html[data-theme="dark"] .ws-item .screen{box-shadow:0 0 18px #38bdf855,0 0 42px #2563eb33}
+html[data-theme="dark"] .ws-scene::before{content:"";position:absolute;inset:-6% -4% 0;z-index:8;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 42% at 24% 38%,#fbbf2433,transparent 68%),radial-gradient(ellipse 46% 52% at 58% 34%,#38bdf81f,transparent 70%),linear-gradient(180deg,#1d4ed814,transparent 46%,#0206172e)}
+html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;right:2%;bottom:-1.5%;height:7%;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#020617b8,transparent 72%);filter:blur(10px)}
+/* CPU tower on the floor under the right side of the desk, inside the
+   desk footprint; plant stays behind it at the window corner. */
+.ws-plant{left:84.5%;bottom:1%;width:14.5%;z-index:1}
+.ws-cpu{left:77.2%;bottom:1%;width:9%;z-index:3}
+/* Two stacked sprite layers crossfaded per animation frame. */
+.robot-sprite-stack{position:relative;display:block;width:100%;aspect-ratio:192/240}
+.ws-scene .hero-robot .robot-sprite-stack .desk-sprite{position:absolute;inset:0;width:100% !important;height:100% !important;aspect-ratio:auto !important;will-change:opacity}
+.ws-scene .hero-robot .desk-sprite-next{pointer-events:none}
+.robot-eyelid{z-index:4}
+.robot-remote{z-index:5}
+@media(max-width:900px){.ws-plant{left:82%;width:16%}}

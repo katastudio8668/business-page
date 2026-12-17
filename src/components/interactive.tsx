@@ -211,6 +211,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 export function RobotMascot() {
   const lang = useLang();
   const spriteRef = useRef<HTMLSpanElement>(null);
+  const spriteNextRef = useRef<HTMLSpanElement>(null);
   const frameRef = useRef(0);
   const robotHoverRef = useRef(false);
   const [facing, setFacing] = useState(false);
@@ -232,45 +233,74 @@ export function RobotMascot() {
     window.addEventListener("kata-remote-press", onPress);
     return () => { window.removeEventListener("kata-remote-hover", onHover); window.removeEventListener("kata-remote-press", onPress); };
   }, []);
-  // 24-frame 2D anime turn (6x4): frame 0 back to viewer, face into the
-  // computer; frame 23 front, seated still. Leaving reverses the chain.
+  // 24-frame 2D anime turn (6x4), crossfaded continuously between
+  // adjacent frames so the chair turn has no visible frame steps:
+  // frame 0 back to viewer, face into the computer; frame 23 front,
+  // seated still. Leaving reverses the same interpolated chain.
   useEffect(() => {
     const last = 23;
     const target = facing ? last : 0;
-    const show = (frame: number) => {
-      frameRef.current = frame;
-      if (spriteRef.current) spriteRef.current.style.backgroundPosition = `${(frame % 6) * 20}% ${Math.floor(frame / 6) * (100 / 3)}%`;
+    const pos = (frame: number) => `${(frame % 6) * 20}% ${Math.floor(frame / 6) * (100 / 3)}%`;
+    const show = (value: number) => {
+      frameRef.current = value;
+      const base = Math.max(0, Math.min(last, Math.floor(value)));
+      const next = Math.max(0, Math.min(last, Math.ceil(value)));
+      const mix = next === base ? 0 : value - base;
+      if (spriteRef.current) {
+        spriteRef.current.style.backgroundPosition = pos(base);
+        spriteRef.current.style.opacity = "1";
+      }
+      if (spriteNextRef.current) {
+        spriteNextRef.current.style.backgroundPosition = pos(next);
+        spriteNextRef.current.style.opacity = String(mix);
+      }
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
     const from = frameRef.current;
     if (from === target) return;
-    const duration = 1500 * (Math.abs(target - from) / last);
+    const duration = 1900 * (Math.abs(target - from) / last);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      const eased = 0.5 - Math.cos(Math.PI * t) / 2;
-      show(Math.round(from + (target - from) * eased));
+      // Smootherstep: gentle chair acceleration and settle, no dwell-jump.
+      const eased = t * t * t * (t * (t * 6 - 15) + 10);
+      show(from + (target - from) * eased);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [facing]);
   // Random blink / half-open / happy eyes, only while facing front.
+  // Blinks repeat in occasional double/triple bursts, not a single blink.
   useEffect(() => {
     if (!facing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let alive = true; let timer = 0;
-    const loop = () => {
-      timer = window.setTimeout(() => {
-        if (!alive) return;
-        const roll = Math.random();
-        const mood = roll < 0.62 ? "blink" : roll < 0.85 ? "half" : "happy";
-        setEyes(mood);
-        timer = window.setTimeout(() => { if (alive) { setEyes(""); loop(); } }, mood === "blink" ? 260 : 900);
-      }, 1800 + Math.random() * 2400);
+    let alive = true;
+    const timers = new Set<number>();
+    const later = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(() => { timers.delete(id); if (alive) fn(); }, ms);
+      timers.add(id);
     };
-    const start = window.setTimeout(() => { if (alive) { setEyes("blink"); timer = window.setTimeout(() => { if (alive) { setEyes(""); loop(); } }, 260); } }, 1700);
-    return () => { alive = false; window.clearTimeout(timer); window.clearTimeout(start); };
+    const blinkBurst = (done: () => void) => {
+      const count = Math.random() < 0.42 ? (Math.random() < 0.35 ? 3 : 2) : 1;
+      let at = 0;
+      for (let i = 0; i < count; i++) {
+        later(() => setEyes("blink"), at);
+        later(() => setEyes(""), at + 150);
+        at += 300;
+      }
+      later(done, at + 120);
+    };
+    const loop = () => {
+      later(() => {
+        const roll = Math.random();
+        if (roll < 0.68) { blinkBurst(loop); return; }
+        setEyes(roll < 0.88 ? "half" : "happy");
+        later(() => { setEyes(""); loop(); }, 900);
+      }, 1500 + Math.random() * 2600);
+    };
+    later(() => blinkBurst(loop), 900);
+    return () => { alive = false; timers.forEach(id => window.clearTimeout(id)); };
   }, [facing]);
   const enter = () => { robotHoverRef.current = true; setFacing(true); };
   const leave = () => { robotHoverRef.current = false; if (remote === "idle") setFacing(false); };
@@ -289,7 +319,10 @@ export function RobotMascot() {
       <span className={`hero-robot${facing ? " is-facing" : ""}${remote !== "idle" ? ` is-remote-${remote}` : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
         <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
           aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
-          <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
+          <span className="robot-sprite-stack">
+            <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
+            <span ref={spriteNextRef} className="robot-sprite desk-sprite desk-sprite-next" aria-hidden="true" style={{ backgroundPosition: "0% 0%", opacity: 0 }} />
+          </span>
           <span className="robot-eyelid eyelid-left" aria-hidden="true" />
           <span className="robot-eyelid eyelid-right" aria-hidden="true" />
           <span className="robot-remote" aria-hidden="true"><span className="remote-signal" /></span>
