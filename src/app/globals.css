@@ -1199,20 +1199,9 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 @media(prefers-reduced-motion:reduce){.hero-robot.is-greeting .desk-sprite{animation:none !important}}
 
 /* Theme cord: portalled to <body> (fixed inside transformed hero ancestors was clipped) */
-.theme-cord{position:fixed;inset:0;width:100vw;height:100vh;z-index:10002;pointer-events:none;overflow:visible}
-.theme-cord path{fill:none;stroke:#f0cd82;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 2px 6px #000c)}
-.theme-cord .theme-cord-halo{stroke:#e3c07855;stroke-width:9;filter:none}
-.theme-cord.is-grab path,.theme-cord.is-pull path{stroke:#ffe9b0}
-.theme-cord circle{fill:#fff3d6;stroke:#9a741f;stroke-width:2.5}
-html[data-theme="light"] .theme-cord path{stroke:#8a6414}
-html[data-theme="light"] .theme-cord .theme-cord-halo{stroke:#9a741f44}
 /* whole button spins (icon-only spin was invisible under view transition) */
 .theme-toggle-btn.is-spinning{animation:kata-theme-spin 1.05s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 2px #e3c078,0 0 22px #e3c078aa}
 @keyframes kata-theme-spin{from{transform:rotate(0)}to{transform:rotate(720deg)}}
-.hero-robot.is-cord-grab .desk-sprite{transform:translateY(-22px) rotate(-8deg) scale(1.07)}
-.hero-robot.is-cord-pull .desk-sprite{animation:kata-cord-pull .9s cubic-bezier(.22,1.4,.36,1) !important}
-@keyframes kata-cord-pull{0%{transform:translateY(-22px) rotate(-8deg) scale(1.07)}35%{transform:translateY(20px) rotate(5deg) scale(1.04)}70%{transform:translateY(-8px) rotate(-3deg)}100%{transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.theme-toggle-btn.is-spinning,.hero-robot.is-cord-pull .desk-sprite{animation:none !important}}
 
 /* Full banner workspace background; robot sits on black swivel chair in image */
 .hero{background:#0b0a09 !important}
@@ -1272,16 +1261,6 @@ html[data-theme="light"] .hero::after{background:linear-gradient(96deg,#f8f3e6f2
 .hero-robot .desk-sprite{background-image:url("/images/robot-chair-sprite.svg") !important;background-size:400% 400% !important;aspect-ratio:1/1 !important;image-rendering:auto}
 .greeting-bubble{top:2%;right:-2%;z-index:6}
 /* elegant braided cord, below robot/bubble layer */
-.theme-cord{z-index:2}
-.theme-cord path{fill:none;stroke-linecap:round}
-.theme-cord .cord-shadow{stroke:#00000066;stroke-width:3.2;transform:translate(1.5px,2.5px);filter:blur(1.2px)}
-.theme-cord .cord-core{stroke:#a87f2e;stroke-width:1.7}
-.theme-cord .cord-braid-a{stroke:#f0cd82;stroke-width:1.15;stroke-dasharray:4.5 3.5}
-.theme-cord .cord-braid-b{stroke:#8a6414;stroke-width:1.15;stroke-dasharray:4.5 3.5;stroke-dashoffset:4}
-.theme-cord.is-grab .cord-core,.theme-cord.is-pull .cord-core{stroke:#c9964a}
-.cord-handle rect{fill:#17130c;stroke:#e3c078;stroke-width:1.2}
-.cord-handle circle{fill:#f0cd82;stroke:#8a6414;stroke-width:1}
-html[data-theme="light"] .theme-cord .cord-core{stroke:#8a6414}
 /* theme button: dark/gold workspace style, clean cord attach */
 .theme-toggle-btn{position:relative;width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;color:#f0cd82;background:radial-gradient(circle at 32% 28%,#3a2f1c,#14110b 68%);border:1px solid #e3c07888;box-shadow:inset 0 1px 0 #ffe9b055,0 8px 20px #00000066;transition:transform .35s var(--ease),box-shadow .35s,border-color .35s}
 .theme-toggle-btn::after{content:"";position:absolute;left:50%;bottom:-4px;width:7px;height:7px;translate:-50% 0;border-radius:50%;background:#17130c;border:1.5px solid #e3c078}
@@ -1291,7 +1270,6 @@ html[data-theme="light"] .theme-toggle-btn{color:#8a6414;background:radial-gradi
 @media(max-width:900px){.computer-desk{left:26%;bottom:7%;width:78vw}.hero-robot{width:min(260px,44vw) !important;right:8% !important;bottom:3% !important}.desk-screen{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.desk-screen-code i,.desk-screen-chart b{animation:none}.computer-desk,.hero-robot{transform:none !important}}
 
-.hero-robot:not(.is-greeting):not(.is-cord-grab):not(.is-cord-pull) .desk-sprite{animation:kata-typing-bob 1.15s ease-in-out infinite !important}
 @keyframes kata-typing-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-.6deg)}}
 @media(prefers-reduced-motion:reduce){.hero-robot .desk-sprite{animation:none !important}}
 
@@ -1307,7 +1285,6 @@ html[data-theme="light"] .theme-toggle-btn{color:#8a6414;background:radial-gradi
 .computer-desk{left:44%;bottom:8%;width:min(740px,50vw);container-type:inline-size}
 .hero-robot{width:min(330px,22.5vw) !important;right:13.5% !important;bottom:6% !important}
 .greeting-bubble{top:0;right:-4%;z-index:6}
-.theme-cord{z-index:1}
 /* Sharp screen content: real code text, no blur bars / screen blend */
 .desk-screen{mix-blend-mode:normal;opacity:1;background:#0a1424f2;box-shadow:inset 0 0 0 1px #7cc4ff33}
 .desk-screen code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.32cqw;line-height:1.5;color:#dbe7f5;white-space:pre;letter-spacing:0}
@@ -1375,21 +1352,9 @@ html[data-theme="light"] .greeting-bubble{box-shadow:0 10px 24px #5b430c44}
 .hero-robot{width:min(300px,20.5vw) !important;right:11% !important;bottom:4.6% !important}
 .hero-robot .desk-sprite{background-image:url("/images/robot-chair-perfect-sprite.svg") !important;background-size:500% 200% !important;aspect-ratio:1/1 !important}
 /* cord: barely-there, behind desk/robot layers, handle is the only accent */
-.theme-cord{z-index:1;opacity:.38;transition:opacity .35s}
-.theme-cord.is-grab,.theme-cord.is-pull{opacity:.72}
-.theme-cord .cord-shadow{stroke-width:1.6;opacity:.35}
-.theme-cord .cord-core{stroke:#c9a45c;stroke-width:.9}
-.theme-cord .cord-braid-a,.theme-cord .cord-braid-b{stroke-width:.65;stroke-dasharray:3 3}
-.cord-handle rect{fill:#241c10;stroke:#c9a45c;stroke-width:.9}
-.cord-handle circle{fill:#e8cf96;stroke:#8a6414;stroke-width:.8}
-html[data-theme="light"] .theme-cord{opacity:.3}
-html[data-theme="light"] .theme-cord.is-grab,html[data-theme="light"] .theme-cord.is-pull{opacity:.6}
 /* theme button as wall pull-cord switch fixture */
 .theme-toggle-btn{width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#2b2113,#120e08 70%);border:1px solid #c9a45c66;box-shadow:inset 0 1px 0 #ffe9b044,inset 0 -6px 12px #00000088,0 8px 18px #00000055}
 .theme-toggle-btn::after{display:none}
-.pull-fixture{position:relative;display:grid;place-items:center;width:100%;height:100%}
-.pull-rosette{position:absolute;inset:5px;border-radius:10px;border:1px solid #c9a45c44;box-shadow:inset 0 0 0 3px #00000033}
-.pull-eyelet{position:absolute;left:50%;bottom:-5px;width:8px;height:8px;translate:-50% 0;border-radius:50%;background:#171208;border:1.5px solid #c9a45c;box-shadow:0 2px 5px #0009}
 html[data-theme="light"] .theme-toggle-btn{background:linear-gradient(160deg,#fff8ea,#e3d2ab 75%);border-color:#b98c3466}
 @media(max-width:900px){.computer-desk{left:20%;bottom:11%;width:84vw}.hero-robot{width:min(205px,37vw) !important;right:2% !important;bottom:7.5% !important}}
 @media(prefers-reduced-motion:reduce){.pro-screen i{animation:none}}
@@ -1405,11 +1370,7 @@ html[data-theme="light"] .theme-toggle-btn{background:linear-gradient(160deg,#ff
 .hero-robot.is-facing .desk-sprite{animation:none !important;transform:none}
 .greeting-bubble{display:none !important}
 .pro-screen i{animation:none;opacity:0}
-.hero-robot.is-cord-grab .desk-sprite{transform:translateY(-3px)}
-.hero-robot.is-cord-pull .desk-sprite{animation:kata-cord-pull-calm .65s ease-out !important}
-@keyframes kata-cord-pull-calm{0%,100%{transform:translateY(0)}35%{transform:translateY(-4px)}65%{transform:translateY(3px)}}
 @media(max-width:900px){.computer-desk{left:18%;bottom:10%;width:84vw}.hero-robot{width:min(245px,42vw) !important;right:4% !important;bottom:6% !important}}
-@media(prefers-reduced-motion:reduce){.hero-robot.is-cord-pull .desk-sprite{animation:none !important}}
 
 /* === Live defect fixes: header seam, grounded desk in light theme === */
 .hero{margin-top:-83px;height:100svh}
@@ -1514,7 +1475,7 @@ html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
  .ws-monitor-vertical,.ws-cpu,.ws-macbook,.ws-phone,.ws-mouse,.ws-lamp,.ws-plant{display:none !important}
  .ws-item{filter:none}
  .hero-robot{width:min(190px,42vw) !important;right:29% !important;bottom:0 !important;filter:none}
- .hero-atmosphere,.theme-cord{display:none !important}
+ .hero-atmosphere{display:none !important}
 }
 @media(max-width:480px){.ws-desk{left:2%;width:96vw}.ws-monitor-main{left:13%;bottom:47vw;width:50vw}.ws-keyboard{left:27%;bottom:42.5vw;width:22vw}.hero-robot{width:46vw !important;right:27% !important}}
 
@@ -1537,11 +1498,6 @@ html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
 .ws-mouse{left:74.2%;bottom:20.9%;width:1.5vw}
 .ws-item{filter:saturate(1.05) contrast(1.02) drop-shadow(-4px 6px 5px #33415538)}
 .hero-robot{width:min(390px,26vw) !important;right:17% !important;bottom:.4% !important}
-.theme-cord{opacity:.22 !important}
-.theme-cord.is-grab,.theme-cord.is-pull{opacity:.55 !important}
-.theme-cord .cord-shadow{display:none}
-.theme-cord .cord-core{stroke:#92702f;stroke-width:1}
-.theme-cord .cord-braid-a,.theme-cord .cord-braid-b{stroke-dasharray:none;stroke-width:.45;opacity:.55}
 @media(max-width:900px){
  .hero h1{font-size:clamp(38px,10vw,56px) !important;max-width:92vw}
  .hero-foot{max-width:92vw !important}
@@ -1551,7 +1507,7 @@ html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
  .ws-keyboard{left:33%;bottom:38.5vw;width:18vw}
  .ws-monitor-vertical,.ws-cpu,.ws-macbook,.ws-phone,.ws-mouse,.ws-lamp,.ws-plant{display:none !important}
  .hero-robot{width:min(230px,52vw) !important;right:24% !important;bottom:0 !important}
- .theme-cord,.hero-atmosphere .glow-one,.hero-atmosphere .glow-two,.hero-lines,.hero-orbit,.parallax-orb,.particle-sphere,.chrono-clock,.depth-chip{display:none !important}
+.hero-atmosphere .glow-one,.hero-atmosphere .glow-two,.hero-lines,.hero-orbit,.parallax-orb,.particle-sphere,.chrono-clock,.depth-chip{display:none !important}
 }
 @media(max-width:480px){.ws-desk{left:1%;width:98vw}.ws-monitor-main{left:15%;bottom:46vw;width:48vw}.ws-keyboard{left:30%;bottom:42vw;width:21vw}.hero-robot{width:56vw !important;right:22% !important}}
 
@@ -1656,10 +1612,6 @@ html[data-theme="light"] .hero-bg{filter:none !important}
 .hero-foot p{color:#1e293b !important}
 .hero-foot p strong{color:#0f172a !important}
 .hero-bottom-bar{max-width:min(540px,42vw);padding:18px 0 0;border-bottom:0;color:#475569 !important}
-.theme-cord{z-index:2;opacity:.14 !important}
-.theme-cord.is-grab,.theme-cord.is-pull{opacity:.5 !important}
-.theme-cord .cord-core{stroke-width:.8}
-.theme-cord .cord-braid-a,.theme-cord .cord-braid-b{stroke-width:.35;opacity:.45}
 .section-pad{padding:clamp(64px,7vw,104px) 0}
 .section-heading{margin-bottom:clamp(36px,4.5vw,56px)}
 .intro-layout{gap:7%;padding-top:8px}
@@ -1708,3 +1660,96 @@ html[data-theme="light"] .hero-bg{filter:none !important}
  .footer-logo img{width:min(190px,64vw)}
  .footer-inner>div{gap:8px 16px}
 }
+
+/* === Remote robot + day/night rooms + animated screens (no cord) === */
+.theme-toggle-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:999px;background:#ffffff14;border:1px solid var(--line);color:#f6e3bb;box-shadow:none}
+.theme-toggle-btn::after{content:none !important;display:none !important}
+.theme-toggle-btn:hover{transform:translateY(-1px);border-color:#e3c07888;color:#fff}
+html[data-theme="light"] .theme-toggle-btn{background:#1c1a1412;color:#7a5a12;border-color:#7a5a1233}
+html[data-theme="light"] .theme-toggle-btn:hover{color:#5b430c}
+/* day / night city rooms, sharp, no blur */
+html[data-theme="light"] .hero-bg{background-image:url("/images/room-day.svg") !important;filter:none !important;background-position:62% 46% !important}
+html[data-theme="dark"] .hero-bg{background-image:url("/images/room-night.svg") !important;filter:none !important;background-position:62% 46% !important}
+html[data-theme="light"] .hero::before{background:linear-gradient(90deg,#fffffff8 0%,#fffffff2 30%,#ffffffb3 44%,transparent 60%) !important}
+html[data-theme="dark"] .hero::before{background:linear-gradient(90deg,#050a18f2 0%,#050a18d9 32%,#050a1873 46%,transparent 62%) !important}
+html[data-theme="dark"] .hero h1{color:#f8fafc !important}
+html[data-theme="dark"] .hero .gradient-text{background:linear-gradient(104deg,#fbbf24,#f59e0b 55%,#7dd3fc 120%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+html[data-theme="dark"] .hero .eyebrow{color:#fcd34d !important}
+html[data-theme="dark"] .hero-foot p{color:#e2e8f0 !important}
+html[data-theme="dark"] .hero-foot p strong{color:#fff !important}
+html[data-theme="dark"] .hero-bottom-bar{color:#cbd5e1 !important}
+html[data-theme="light"] .hero h1{color:#14213d !important}
+html[data-theme="light"] .hero .gradient-text{background:linear-gradient(104deg,#92400e,#b45309 55%,#1d4ed8 120%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+/* scene: one grid, devices on desk plane, plant kept at window corner */
+.ws-scene{z-index:3;width:min(62vw,980px,calc((100svh - 96px)*1.35));right:0;bottom:0;overflow:visible}
+.ws-plant{display:block !important;left:83%;bottom:2%;width:15%;aspect-ratio:632/475;background-image:url("/images/sprite-plant.svg");z-index:1}
+.ws-lamp{display:none !important}
+.ws-desk{left:17%;bottom:2%;width:73%;z-index:2}
+.ws-monitor-main{left:29%;bottom:33%;width:37%;z-index:3}
+.ws-monitor-vertical{left:71%;bottom:31.5%;width:13.5%;z-index:3}
+.ws-macbook{left:19.5%;bottom:32%;width:13%;z-index:4}
+.ws-phone{left:67.5%;bottom:32%;width:3.4%;z-index:4}
+.ws-cpu{left:89.5%;bottom:2%;width:8.5%;z-index:3}
+.ws-keyboard{left:41%;bottom:26%;width:17.5%;z-index:4}
+.ws-mouse{left:60.5%;bottom:25.5%;width:4.6%;z-index:4}
+.ws-scene .hero-robot{left:29%;width:43% !important;bottom:1.2% !important;z-index:6}
+.ws-scene .hero-robot .desk-sprite{background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 400% !important;aspect-ratio:192/240 !important;animation:none !important;transition:none;transform:none;image-rendering:auto}
+.robot-button{position:relative}
+/* animated screens, lightweight CSS only */
+.ws-item .screen{position:absolute;overflow:hidden;border-radius:4px;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.screen-code{left:17%;top:10%;width:66%;height:54%;background:#0b1220e8;color:#7dd3fc;padding:6% 7%;font-size:clamp(5px,.62vw,10px);line-height:1.75}
+.screen-code i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;width:0;animation:kata-type 4.8s steps(22) infinite}
+.screen-code i:nth-child(2){animation-delay:.7s;color:#a7f3d0}.screen-code i:nth-child(3){animation-delay:1.4s;color:#fcd34d}.screen-code i:nth-child(4){animation-delay:2.1s;color:#f0abfc}
+@keyframes kata-type{0%{width:0}35%,82%{width:100%}100%{width:0}}
+.screen-matrix{left:24%;top:7%;width:52%;height:72%;background:#020617e6;color:#4ade80;font-size:clamp(5px,.55vw,9px);line-height:1.5;display:flex;gap:12%;justify-content:center}
+.screen-matrix i{font-style:normal;writing-mode:vertical-rl;white-space:nowrap;animation:kata-matrix 3.6s linear infinite;text-shadow:0 0 6px #22c55e}
+.screen-matrix i:nth-child(2){animation-duration:2.7s;opacity:.75}.screen-matrix i:nth-child(3){animation-duration:4.4s;opacity:.55}
+@keyframes kata-matrix{from{transform:translateY(-46%)}to{transform:translateY(46%)}}
+.screen-terminal{left:14%;top:9%;width:72%;height:58%;background:#111827e8;color:#86efac;padding:7%;font-size:clamp(4px,.5vw,8px);line-height:1.8}
+.screen-terminal i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;animation:kata-term 4.2s steps(18) infinite}
+.screen-terminal i:nth-child(2){animation-delay:.8s;color:#fcd34d}.screen-terminal i:nth-child(3){animation-delay:1.6s}
+@keyframes kata-term{0%{width:0}40%,85%{width:100%}100%{width:0}}
+.screen-dash{left:12%;top:8%;width:76%;height:78%;background:#0f172ae8;padding:14% 12%;display:flex;align-items:flex-end;gap:10%}
+.screen-dash i{position:absolute;left:16%;top:10%;width:42%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#38bdf8 0 68%,#334155 68% 100%);animation:kata-dash-spin 7s linear infinite}
+.screen-dash b{flex:1;background:linear-gradient(180deg,#38bdf8,#2563eb);border-radius:2px 2px 0 0;animation:kata-dash-bar 2.6s ease-in-out infinite alternate}
+.screen-dash b:nth-child(2){height:34%}.screen-dash b:nth-child(3){height:58%;animation-delay:.4s}.screen-dash b:nth-child(4){height:46%;animation-delay:.8s}
+@keyframes kata-dash-bar{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+@keyframes kata-dash-spin{to{transform:rotate(360deg)}}
+/* remote in robot hand, pointing up toward the theme button */
+.robot-remote{position:absolute;right:-16%;top:2%;width:44%;aspect-ratio:257/300;background:url("/images/sprite-remote.svg") center/contain no-repeat;opacity:0;transform:rotate(16deg) translateY(14px) scale(.82);transform-origin:30% 85%;transition:opacity .35s,transform .45s cubic-bezier(.22,1.4,.36,1);pointer-events:none;filter:drop-shadow(-4px 8px 8px #00000055)}
+.hero-robot.is-remote-aim .robot-remote,.hero-robot.is-remote-press .robot-remote{opacity:1;transform:rotate(7deg) translateY(0) scale(1)}
+.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press .65s ease-out}
+@keyframes kata-remote-press{0%,100%{transform:rotate(7deg) scale(1)}35%{transform:rotate(2deg) translateY(5px) scale(.96)}65%{transform:rotate(10deg) translateY(-3px) scale(1.03)}}
+.remote-signal{position:absolute;right:2%;top:-7%;width:34%;aspect-ratio:1;border:3px solid transparent;border-top-color:#fbbf24;border-right-color:#fbbf24;border-radius:50%;opacity:0;transform:rotate(-18deg)}
+.hero-robot.is-remote-press .remote-signal{animation:kata-signal .65s ease-out}
+@keyframes kata-signal{0%{opacity:0;transform:rotate(-18deg) scale(.55)}45%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.35)}}
+/* eyelids over the front frame eyes: blink / half-open / happy */
+.robot-eyelid{position:absolute;top:30.2%;width:6.4%;height:5.6%;background:#f7e3ae;border-radius:50%;opacity:0;transform:scaleY(0);transform-origin:50% 0;transition:transform .12s ease-out,opacity .12s;pointer-events:none}
+.eyelid-left{left:42.6%}.eyelid-right{left:51.4%}
+.hero-robot.is-facing.eyes-blink .robot-eyelid{opacity:1;transform:scaleY(1)}
+.hero-robot.is-facing.eyes-half .robot-eyelid{opacity:1;transform:scaleY(.58)}
+.hero-robot.is-facing.eyes-happy .robot-eyelid{opacity:1;background:transparent;border-bottom:3px solid #7c4a03;border-radius:0 0 50% 50%;transform:scaleY(.8) translateY(38%)}
+@media(max-width:900px){
+ .ws-scene{width:min(104vw,calc(56svh*1.35));right:-2%}
+ .ws-monitor-vertical,.ws-cpu,.ws-macbook,.ws-phone,.ws-mouse{display:none !important}
+ .ws-plant{left:80%;width:17%}
+ html[data-theme="dark"] .hero::before{background:linear-gradient(180deg,#050a18f5 0%,#050a18d9 42%,transparent 74%) !important}
+ html[data-theme="light"] .hero::before{background:linear-gradient(180deg,#fffffff8 0%,#fffffff0 42%,transparent 74%) !important}
+}
+@media(prefers-reduced-motion:reduce){.screen-code i,.screen-matrix i,.screen-terminal i,.screen-dash i,.screen-dash b,.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}.screen-code i,.screen-terminal i{width:100%}}
+/* composite-QA scale corrections */
+.ws-desk{left:20%;width:68%}
+.ws-monitor-main{left:24%;bottom:34%;width:40%}
+.ws-monitor-vertical{left:70%;bottom:32%;width:13%}
+.ws-macbook{left:17%;bottom:32.5%;width:13.5%}
+.ws-phone{left:66%;bottom:32.5%;width:3.8%}
+.ws-keyboard{left:36%;bottom:26.5%;width:18%}
+.ws-mouse{left:56%;bottom:26%;width:4.6%}
+.ws-plant{left:77%;bottom:1%;width:21%}
+.ws-cpu{left:92%;width:7.5%}
+.ws-scene .hero-robot{left:35%;width:34% !important}
+.robot-remote{width:38%;right:-13%}
+.screen-code{left:9%;top:16%;width:42%;height:56%}
+.screen-matrix{left:38%;top:8%;width:36%;height:62%}
+.screen-terminal{left:20%;top:14%;width:36%;height:44%}
+.screen-dash{left:18%;top:10%;width:64%;height:80%}

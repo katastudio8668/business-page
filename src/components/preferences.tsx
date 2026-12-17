@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export type Lang = "vi" | "en";
@@ -9,7 +9,7 @@ export type Lang = "vi" | "en";
 export function T({ vi, en }: { vi: string; en: string }) {
   return (
     <>
-      <span className="lang-vi">{vi}</span>
+      <span className="lang-vi">{vi}</span>{" "}
       <span className="lang-en">{en}</span>
     </>
   );
@@ -28,12 +28,13 @@ export function LangToggle() {
   useEffect(() => {
     // Hydration: server snapshot is VI; re-sync client components to persisted EN on first load.
     window.dispatchEvent(new Event("kata-lang"));
-    if (document.documentElement.dataset.lang === "en") document.title = "KATA Studio | Software, AI & Digital Transformation";
+    document.title = document.documentElement.dataset.lang === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
   }, []);
   const toggle = () => {
     const next: Lang = lang === "vi" ? "en" : "vi";
     document.documentElement.dataset.lang = next;
     document.documentElement.lang = next;
+    document.title = next === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
     try { localStorage.setItem("kata-lang", next); } catch { /* private mode */ }
     window.dispatchEvent(new Event("kata-lang"));
   };
@@ -48,7 +49,6 @@ export function LangToggle() {
 
 export function ThemeToggle() {
   const lang = useLang();
-  const [spinning, setSpinning] = useState(false);
   const theme = useSyncExternalStore(
     callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
@@ -61,9 +61,8 @@ export function ThemeToggle() {
       try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
       window.dispatchEvent(new Event("kata-theme"));
     };
-    window.dispatchEvent(new CustomEvent("kata-cord-pull"));
+    window.dispatchEvent(new CustomEvent("kata-remote-press"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) { setSpinning(true); window.setTimeout(() => setSpinning(false), 1060); }
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (reduced || !doc.startViewTransition) { apply(); return; }
     const rect = event.currentTarget.getBoundingClientRect();
@@ -88,13 +87,13 @@ export function ThemeToggle() {
     });
   };
   return (
-    <button type="button" className={spinning ? "pref-toggle theme-toggle-btn is-spinning" : "pref-toggle theme-toggle-btn"} onClick={toggle}
-      onMouseEnter={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: true }))}
-      onMouseLeave={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: false }))}
-      onFocus={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: true }))}
-      onBlur={() => window.dispatchEvent(new CustomEvent("kata-cord-hover", { detail: false }))}
+    <button type="button" className="pref-toggle theme-toggle-btn" onClick={toggle}
+      onMouseEnter={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: true }))}
+      onMouseLeave={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: false }))}
+      onFocus={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: true }))}
+      onBlur={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: false }))}
       aria-label={lang === "en" ? (theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối")}>
-      <span className="pull-fixture" aria-hidden="true"><span className="pull-rosette" />{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}<span className="pull-eyelet" /></span>
+      {theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
     </button>
   );
 }

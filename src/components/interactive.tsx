@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState} from "react";
-import { createPortal } from "react-dom";
 import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
@@ -211,80 +210,89 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 export function RobotMascot() {
   const lang = useLang();
   const spriteRef = useRef<HTMLSpanElement>(null);
-  const turnIndexRef = useRef(0);
+  const frameRef = useRef(0);
+  const robotHoverRef = useRef(false);
   const [facing, setFacing] = useState(false);
-  const [cord, setCord] = useState<"idle" | "grab" | "pull">("idle");
-  const [cordPath, setCordPath] = useState("");
+  const [remote, setRemote] = useState<"idle" | "aim" | "press">("idle");
+  const [eyes, setEyes] = useState<"" | "blink" | "half" | "happy">("");
+  // Theme button hover/click: robot turns out, raises the remote toward
+  // the button and presses it. No cord.
   useEffect(() => {
-    const onHover = (e: Event) => setCord((e as CustomEvent<boolean>).detail ? "grab" : "idle");
-    const onPull = () => { setCord("pull"); window.setTimeout(() => setCord("idle"), 950); };
-    window.addEventListener("kata-cord-hover", onHover);
-    window.addEventListener("kata-cord-pull", onPull);
-    return () => { window.removeEventListener("kata-cord-hover", onHover); window.removeEventListener("kata-cord-pull", onPull); };
-  }, []);
-  useEffect(() => {
-    let raf = 0;
-    const draw = () => {
-      const btn = document.querySelector(".theme-toggle-btn")?.getBoundingClientRect();
-      const desk = document.querySelector(".hero-robot .robot-button")?.getBoundingClientRect();
-      if (btn && desk && desk.bottom > 0 && desk.top < innerHeight) {
-        const x1 = btn.left + btn.width / 2, y1 = btn.bottom - 2;
-        // Hand anchor per seated frame: back frame hand/armrest, front frame
-        // right hand on the armrest. Never the ankle/foot area.
-        const hx = facing ? 0.68 : 0.78;
-        const hy = (facing ? 0.60 : 0.52) + (cord === "pull" ? 0.02 : 0);
-        const x2 = desk.left + desk.width * hx, y2 = desk.top + desk.height * hy;
-        const bow = cord === "idle" ? 54 : 18;
-        setCordPath(`M ${x1} ${y1} C ${x1 + bow} ${y1 + 110}, ${x2 + bow + 34} ${y2 - 150}, ${x2} ${y2}`);
-      } else setCordPath("");
+    const onHover = (e: Event) => {
+      const on = (e as CustomEvent<boolean>).detail;
+      setRemote(prev => (prev === "press" ? prev : on ? "aim" : "idle"));
+      setFacing(on || robotHoverRef.current);
     };
-    const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
-    draw();
-    const settle = window.setTimeout(draw, 820);
-    window.addEventListener("resize", schedule); window.addEventListener("scroll", schedule, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.clearTimeout(settle); window.removeEventListener("resize", schedule); window.removeEventListener("scroll", schedule); };
-  }, [cord, facing]);
-  // Calm posture: frame 0 is back-to-viewer, face into the computer,
-  // hands on the keyboard. Hover plays all 16 seated turn frames
-  // (back -> side -> three-quarter -> front, still, no waving) with
-  // ease-in-out frame timing; leaving reverses the same sequence so the
-  // face returns into the computer before work resumes.
+    const onPress = () => {
+      setFacing(true); setRemote("press");
+      window.setTimeout(() => setRemote("aim"), 700);
+    };
+    window.addEventListener("kata-remote-hover", onHover);
+    window.addEventListener("kata-remote-press", onPress);
+    return () => { window.removeEventListener("kata-remote-hover", onHover); window.removeEventListener("kata-remote-press", onPress); };
+  }, []);
+  // 24-frame 2D anime turn (6x4): frame 0 back to viewer, face into the
+  // computer; frame 23 front, seated still. Leaving reverses the chain.
   useEffect(() => {
-    const last = 15;
+    const last = 23;
     const target = facing ? last : 0;
     const show = (frame: number) => {
-      turnIndexRef.current = frame;
-      if (spriteRef.current) spriteRef.current.style.backgroundPosition = `${(frame % 4) * (100 / 3)}% ${Math.floor(frame / 4) * (100 / 3)}%`;
+      frameRef.current = frame;
+      if (spriteRef.current) spriteRef.current.style.backgroundPosition = `${(frame % 6) * 20}% ${Math.floor(frame / 6) * (100 / 3)}%`;
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
-    const from = turnIndexRef.current;
+    const from = frameRef.current;
     if (from === target) return;
-    const duration = 1150 * (Math.abs(target - from) / last);
+    const duration = 1500 * (Math.abs(target - from) / last);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const eased = 0.5 - Math.cos(Math.PI * t) / 2;
       show(Math.round(from + (target - from) * eased));
       if (t < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [facing]);
-  return (<>
-    <span className="ws-scene" aria-hidden="true">
-      <span className="ws-item ws-desk" /><span className="ws-item ws-monitor-main" />
-      <span className="ws-item ws-monitor-vertical" /><span className="ws-item ws-cpu" />
-      <span className="ws-item ws-macbook" /><span className="ws-item ws-phone" />
-      <span className="ws-item ws-lamp" /><span className="ws-item ws-plant" />
-      <span className="ws-item ws-keyboard" /><span className="ws-item ws-mouse" />
-    <span className={`hero-robot${facing ? " is-facing" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`}>
-      {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="cord-shadow" d={cordPath} /><path className="cord-core" d={cordPath} /><path className="cord-braid-a" d={cordPath} /><path className="cord-braid-b" d={cordPath} /><g className="cord-handle" transform={`translate(${cordPath.split(" ").at(-2)} ${cordPath.split(" ").at(-1)}) rotate(24)`}><rect x="-3.5" y="-2" width="7" height="18" rx="3.5" /><circle cx="0" cy="0" r="3.2" /></g></svg>, document.body) : null}
-      <button type="button" className="robot-button" onMouseEnter={() => setFacing(true)} onMouseLeave={() => setFacing(false)} onFocus={() => setFacing(true)} onBlur={() => setFacing(false)}
-        aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
-        <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
-      </button>
+  // Random blink / half-open / happy eyes, only while facing front.
+  useEffect(() => {
+    if (!facing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let alive = true; let timer = 0;
+    const loop = () => {
+      timer = window.setTimeout(() => {
+        if (!alive) return;
+        const roll = Math.random();
+        const mood = roll < 0.62 ? "blink" : roll < 0.85 ? "half" : "happy";
+        setEyes(mood);
+        timer = window.setTimeout(() => { if (alive) { setEyes(""); loop(); } }, mood === "blink" ? 160 : 850);
+      }, 2200 + Math.random() * 2800);
+    };
+    const start = window.setTimeout(loop, 1600);
+    return () => { alive = false; window.clearTimeout(timer); window.clearTimeout(start); };
+  }, [facing]);
+  const enter = () => { robotHoverRef.current = true; setFacing(true); };
+  const leave = () => { robotHoverRef.current = false; if (remote === "idle") setFacing(false); };
+  return (
+    <span className="ws-scene">
+      <span className="ws-item ws-plant" aria-hidden="true" />
+      <span className="ws-item ws-desk" aria-hidden="true" />
+      <span className="ws-item ws-monitor-main" aria-hidden="true"><span className="screen screen-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
+      <span className="ws-item ws-monitor-vertical" aria-hidden="true"><span className="screen screen-matrix"><i>アイウエオカキクケコサシスセソタチツテトナニヌネノ</i><i>0123456789ABCDEF0123456789ABCDEF</i><i>カタカナマトリックスレインコード</i></span></span>
+      <span className="ws-item ws-cpu" aria-hidden="true" />
+      <span className="ws-item ws-macbook" aria-hidden="true"><span className="screen screen-terminal"><i>$ npm run build</i><i>✓ compiled</i><i>$ vercel --prod</i></span></span>
+      <span className="ws-item ws-phone" aria-hidden="true"><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
+      <span className="ws-item ws-keyboard" aria-hidden="true" />
+      <span className="ws-item ws-mouse" aria-hidden="true" />
+      <span className={`hero-robot${facing ? " is-facing" : ""}${remote !== "idle" ? ` is-remote-${remote}` : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
+        <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
+          aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
+          <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
+          <span className="robot-eyelid eyelid-left" aria-hidden="true" />
+          <span className="robot-eyelid eyelid-right" aria-hidden="true" />
+          <span className="robot-remote" aria-hidden="true"><span className="remote-signal" /></span>
+        </button>
+      </span>
     </span>
-    </span></>
   );
 }
