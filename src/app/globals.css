@@ -3262,3 +3262,33 @@ html[data-theme="light"] .marquee-separator{--separator-gold:#9a741f}
 @media(prefers-reduced-motion:reduce){
   .marquee-separator::before,.marquee-separator::after{animation:none}
 }
+
+/* Tinh Van Cac mobile app card (Google Play). Portrait phone preview
+   from the portfolio archive, contained so the device frame is not
+   cropped by the wide closing row. */
+.project-grid{grid-template-areas:
+  "rental rental rental rental tts tts"
+  "novel novel novel novel mcp mcp"
+  "isofh isofh isofh flymore flymore flymore"
+  "auvenir auvenir auvenir auvenir deloitte deloitte"
+  "xeleb xeleb xeleb makeup makeup makeup"
+  "seoleo seoleo fourward fourward nixus nixus"
+  "tinhvan tinhvan tinhvan tinhvan tinhvan tinhvan"}
+.project-card:nth-child(14){grid-area:tinhvan;--card-neon:#34d399;--card-neon-core:#ecfdf5}
+.project-card:nth-child(14) .project-art{min-height:260px}
+.art-tinhvan{background-image:url("https://thanhtai-tran.vercel.app/assets/vouucac-DZuMGUls.png") !important;background-size:contain !important;background-position:center !important;background-repeat:no-repeat !important}
+@media(max-width:1020px){
+  .project-grid{grid-template-areas:
+    "rental rental rental rental"
+    "tts tts novel novel"
+    "mcp mcp novel novel"
+    "isofh isofh flymore flymore"
+    "auvenir auvenir deloitte deloitte"
+    "xeleb xeleb makeup makeup"
+    "seoleo seoleo fourward fourward"
+    "nixus nixus tinhvan tinhvan"}
+}
+@media(max-width:620px){
+  .project-grid{grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte" "xeleb" "makeup" "seoleo" "fourward" "nixus" "tinhvan"}
+  .project-card:nth-child(14) .project-art{min-height:220px}
+}

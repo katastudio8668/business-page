@@ -286,7 +286,7 @@ test("project gallery grid uses named uneven areas without sibling dimming", () 
   assert.match(css, /\.project-card:nth-child\(3\)\{grid-area:tts\}/);
   assert.match(css, /\.project-card:nth-child\(4\)\{grid-area:mcp\}/);
   assert.match(css, /@media\(max-width:1020px\)\{[\s\S]*?"tts tts novel novel"\s*"mcp mcp novel novel"/);
-  assert.match(css, /grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte" "xeleb" "makeup" "seoleo" "fourward" "nixus"/);
+  assert.match(css, /grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte" "xeleb" "makeup" "seoleo" "fourward" "nixus" "tinhvan"/);
   // Focused-tile clip morph only; neighbours never dim like disabled cards.
   assert.match(css, /\.project-linked:hover \.project-art,[\s\S]*?clip-path:inset\(12px 12px 0 12px round 24px 24px 0 0\)/);
   assert.match(css, /\.project-grid:hover \.project-card:not\(:hover\)\{filter:none !important;opacity:1\}/);
@@ -303,11 +303,11 @@ test("project cards use flat per-card neon hover without tilt", () => {
   assert.match(css, /\.project-card:hover::before,\.project-linked:focus-visible::before\{opacity:1;animation:cta-orbit 1\.8s linear infinite\}/);
   assert.match(css, /\.project-card::after\{[^}]*radial-gradient\(ellipse at center,color-mix\(in srgb,var\(--card-neon\)/);
   assert.match(css, /\.project-card:hover,\.project-linked:focus-visible\{\s*transform:none;\s*border-color:var\(--card-neon\);/);
-  // Every one of the thirteen cards owns a distinct neon colour.
+  // Every one of the fourteen cards owns a distinct neon colour.
   const colours = [...css.matchAll(/\.project-card:nth-child\((\d+)\)\{(?:grid-area:\w+;)?--card-neon:(#[0-9a-f]{6});/gi)]
     .map(([, , colour]) => colour.toLowerCase());
-  assert.equal(colours.length, 13);
-  assert.equal(new Set(colours).size, 13);
+  assert.equal(colours.length, 14);
+  assert.equal(new Set(colours).size, 14);
 });
 
 test("philosophy mark is a professional drafting compass, not a sparkle", () => {
@@ -422,4 +422,16 @@ test("desk scene stays anchored to the room floor on wide screens", () => {
   assert.match(css, /@media\(min-width:901px\) and \(min-aspect-ratio:2\/1\)\{[\s\S]*?background-position:58% 84% !important[\s\S]*?\.ws-scene\{right:clamp\(32px,5vw,120px\);bottom:clamp\(14px,3svh,30px\)/);
   assert.match(css, /@media\(min-width:901px\) and \(min-aspect-ratio:21\/9\)\{[\s\S]*?background-position:58% 85% !important/);
   assert.match(css, /@media\(max-width:900px\) and \(min-aspect-ratio:4\/3\)\{[\s\S]*?background-position:66% 82% !important/);
+});
+
+test("Tinh Van Cac mobile app card links to Google Play with screenshot", () => {
+  const data = read("src/data/portfolio.ts");
+  const css = read("src/app/globals.css");
+  assert.match(data, /name: "Tinh Văn Các"/);
+  assert.match(data, /MOBILE APP · ANDROID · 2025/);
+  assert.match(data, /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.vouucac\.tinhvancac/);
+  assert.match(data, /visual: "tinhvan"/);
+  assert.match(css, /\.art-tinhvan\{background-image:url\("https:\/\/thanhtai-tran\.vercel\.app\/assets\/vouucac-/);
+  assert.match(css, /"tinhvan tinhvan tinhvan tinhvan tinhvan tinhvan"/);
+  assert.match(css, /"nixus nixus tinhvan tinhvan"/);
 });
