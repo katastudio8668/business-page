@@ -361,7 +361,7 @@ test("philosophy aside is visited by the single guide robo, not copy", () => {
   assert.doesNotMatch(page, /philosophy-block|philosophy-foundation/);
   const css = read("src/app/globals.css");
   assert.doesNotMatch(css, /philosophy-block|philosophy-foundation|kata-philosophy-blocks/);
-  assert.match(css, /build\/core/);
+  assert.match(css, /Philosophy core/);
   assert.match(interactions, /philosophy: \{ action: "core", row: 2, end: 7/);
 });
 
@@ -579,18 +579,23 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.equal((page.match(/className="guide-robo"/g) || []).length, 1);
   assert.equal((page.match(/data-guide-anchor=/g) || []).length, 10);
   assert.match(page, /guide-robo-actions-sprite\.svg/);
-  assert.match(css, /\.guide-robo-sprite\{[^}]*width:800%;height:500%/);
+  assert.match(css, /\.guide-robo-sprite\{[^}]*width:800%;height:1100%/);
   assert.match(interactions, /data-guide-anchor/);
   assert.match(page, /className="guide-ladder"/);
   for (const anchor of ["about", "solutions", "estimator", "contact", "philosophy", "process", "technology", "github", "faq", "products"]) {
     assert.match(page, new RegExp(`data-guide-anchor="${anchor}"`));
   }
-  assert.match(interactions, /about: \{ action: "count"/);
-  assert.match(interactions, /solutions: \{ action: "build"/);
-  assert.match(interactions, /estimator: \{ action: "calculate"/);
-  assert.match(interactions, /contact: \{ action: "solve"/);
-  assert.match(interactions, /github: \{ action: "ship"/);
-  assert.match(interactions, /faq: \{ action: "think"/);
+  // One dedicated sprite row per section, matched to its content:
+  // no action row is shared between two sections.
+  const sectionRows = {
+    about: ["timeline", 5], solutions: ["gateway", 6], estimator: ["estimate", 7],
+    contact: ["solve", 1], philosophy: ["core", 2], github: ["branch", 8],
+    faq: ["answer", 9], products: ["showcase", 10],
+  };
+  for (const [section, [action, row]] of Object.entries(sectionRows)) {
+    assert.match(interactions, new RegExp(`${section}: \\{ action: "${action}", row: ${row},`));
+  }
+  assert.equal(new Set(Object.values(sectionRows).map(([, row]) => row)).size, 8);
   // Transition path: one document-space parabola, constant size, no
   // seam lane / shrink / clip (that version jumped chaotically), with
   // overlap hysteresis so the target cannot flip-flop between sections.
@@ -607,7 +612,7 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   // repaint + drop-shadow (dropped frames read as frame jumping).
   assert.doesNotMatch(css, /\.guide-robo-sprite\{[^}]*background-image/);
   assert.doesNotMatch(css, /\.guide-robo-sprite\{[^}]*drop-shadow/);
-  assert.match(interactions, /translate3d\(\$\{-frame \/ 8 \* 100\}%, \$\{-row \/ 5 \* 100\}%/);
+  assert.match(interactions, /translate3d\(\$\{-frame \/ 8 \* 100\}%, \$\{-row \/ 11 \* 100\}%/);
   // Facing follows travel direction, mirrored smoothly through scaleX 0.
   assert.match(interactions, /const facingTarget = dx > 24 \? -1 : 1/);
   // Guide speed matches scroll speed via tracked scroll velocity.

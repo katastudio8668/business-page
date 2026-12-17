@@ -91,10 +91,10 @@ export function Interactions() {
       const layerB = guide.querySelector<HTMLElement>(".guide-robo-sprite-b");
       const smooth = (t: number) => t * t * (3 - 2 * t);
       // One pose on one strip layer, moved by transform only. Percent
-      // translates are relative to the strip itself (8 frames x 5 rows).
+      // translates are relative to the strip itself (8 frames x 11 rows).
       const setLayer = (layer: HTMLElement | null, row: number, frame: number) => {
         if (!layer) return;
-        layer.style.transform = `translate3d(${-frame / 8 * 100}%, ${-row / 5 * 100}%, 0)`;
+        layer.style.transform = `translate3d(${-frame / 8 * 100}%, ${-row / 11 * 100}%, 0)`;
       };
       // Continuous pose at fractional frame position. The blend window
       // is short (last 35% of each interval): holding two different AI
@@ -195,10 +195,10 @@ export function Interactions() {
         if (actionTimer) window.clearTimeout(actionTimer);
         actionTimer = 0;
         actionDone = false;
-        // Seated greetings: Process and Products wave exactly once and
-        // hold the wave; Technology gives one thumbs-up and holds it.
-        // Re-entering the band while still seated never repeats it.
-        if (id === "process" || id === "technology" || id === "products") {
+        // Seated greetings: Process waves exactly once and holds the
+        // wave; Technology gives one thumbs-up and holds it. Re-entering
+        // the band while still seated never repeats either greeting.
+        if (id === "process" || id === "technology") {
           const finalFrame = id === "technology" ? 7 : 5;
           const startFrame = id === "technology" ? 6 : 4;
           guide.dataset.action = id === "process" ? "sit" : id;
@@ -221,11 +221,7 @@ export function Interactions() {
             facing = 1;
             if (id === "technology") {
               renderPose(3, startFrame + smooth(t) * (finalFrame - startFrame));
-            } else if (t < .18) {
-              // Products arrives standing; morph into the seat first.
-              if (id === "products") renderPose(3, startFrame, { row: 0, frame: 7 }, t / .18);
-              else renderPose(3, startFrame);
-            } else if (t < .5) renderPose(3, startFrame + smooth((t - .18) / .32));
+            } else if (t < .18) renderPose(3, startFrame); else if (t < .5) renderPose(3, startFrame + smooth((t - .18) / .32));
             else if (t < .72) renderPose(3, finalFrame - .45 * smooth((t - .5) / .22));
             else if (t < 1) renderPose(3, finalFrame - .45 + .45 * smooth((t - .72) / .28));
             if (t < 1) { spriteRaf = requestAnimationFrame(tick); return; }
@@ -236,18 +232,25 @@ export function Interactions() {
           spriteRaf = requestAnimationFrame(tick);
           return;
         }
-        // Every other section gets its own action from the sprite rows:
-        // About counts/thinks, Solutions builds, Estimator calculates,
-        // Connect solves the puzzle, Philosophy reveals the core,
-        // GitHub hops and points, FAQ thinks to an idea.
+        // Every section gets its own dedicated sprite row, matched to
+        // its content, so no action repeats across sections: About
+        // unfurls the journey timeline, Solutions assembles four modules
+        // into a gateway, Estimator works the abacus/calendar into a
+        // schedule bar, Connect solves the puzzle, Philosophy reveals
+        // the core, GitHub pushes commits through a branch merge and
+        // plants a flag, FAQ sorts question bubbles into a checked
+        // answer, Products opens the showcase case and presents it.
+        // (Process/Technology above share only the ladder climb the
+        // user asked for; their seated finales differ: wave vs thumbs-up.)
         const actions: Record<string, { action: string; row: number; end: number; duration: number }> = {
-          about: { action: "count", row: 1, end: 3, duration: 2200 },
-          solutions: { action: "build", row: 2, end: 7, duration: 2400 },
-          estimator: { action: "calculate", row: 1, end: 3, duration: 2200 },
+          about: { action: "timeline", row: 5, end: 7, duration: 2600 },
+          solutions: { action: "gateway", row: 6, end: 7, duration: 2600 },
+          estimator: { action: "estimate", row: 7, end: 7, duration: 2600 },
           contact: { action: "solve", row: 1, end: 7, duration: 2600 },
           philosophy: { action: "core", row: 2, end: 7, duration: 2600 },
-          github: { action: "ship", row: 0, end: 7, duration: 1500 },
-          faq: { action: "think", row: 1, end: 3, duration: 2200 },
+          github: { action: "branch", row: 8, end: 7, duration: 2600 },
+          faq: { action: "answer", row: 9, end: 7, duration: 2600 },
+          products: { action: "showcase", row: 10, end: 7, duration: 2600 },
         };
         const spec = actions[id] ?? actions.about;
         guide.dataset.action = spec.action;
