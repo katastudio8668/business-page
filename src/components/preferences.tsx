@@ -65,10 +65,14 @@ export function ThemeToggle() {
     window.dispatchEvent(new CustomEvent("kata-remote-press"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
-    if (reduced || !doc.startViewTransition) { apply(); return; }
+    if (reduced) { apply(); return; }
+    // Choreography: robot turns/raises the remote and presses it first;
+    // the theme wave starts as the signal fires (~600ms), not instantly.
     const rect = event.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
+    window.setTimeout(() => {
+    if (!doc.startViewTransition) { apply(); return; }
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const ring = document.createElement("div");
     ring.className = "theme-wave";
@@ -86,6 +90,7 @@ export function ThemeToggle() {
         { duration: 900, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
       );
     });
+    }, 600);
   };
   return (
     <button type="button" className="pref-toggle theme-toggle-btn" onClick={toggle}

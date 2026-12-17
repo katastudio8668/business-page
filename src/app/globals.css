@@ -2092,3 +2092,44 @@ html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;
  html[data-theme="dark"] .hero::before{background:linear-gradient(180deg,#04091af8 0%,#04091ae0 34%,#04091a99 52%,#04091a40 66%,transparent 80%) !important}
  .ws-scene{width:min(104vw,calc(56svh*1.35))}
 }
+
+/* === Grounded props, scene inside room, smooth turn, remote press ===
+   Desktop surface geometry (scene aspect 1.35, desk left15% w68%
+   aspect700/320, bottom.8%): back edge at 29.1% scene height, front
+   edge 23.9%. Each prop bottom is set so its SVG contact point (not
+   its box bottom, which includes shadow padding) lands on that
+   surface: monitor base +1.2, vertical +0.9, phone +0.5, MacBook
+   base +1.3, lamp base +0. Previously all sat ~1.5% too high and
+   the lamp base centre (82.7%) was past the desk's right edge. */
+.ws-macbook{left:20%;bottom:26.6%}
+.ws-monitor-main{bottom:27.9%}
+.ws-monitor-vertical{left:68.5%;bottom:28.2%}
+.ws-phone{left:64.8%;bottom:27.9%}
+.ws-lamp{left:71%;bottom:28.4%;width:10.5%}
+.ws-keyboard{bottom:24.2%}
+.ws-mouse{bottom:24.1%}
+/* Scene pulled left/down and slightly smaller: chair casters and desk
+   feet rest on the wood floor foreground instead of straddling the
+   window mullions/sill; chair stays inside one glass pane. */
+.ws-scene{right:5.5%;bottom:.8%;width:min(56vw,900px,calc((100svh - 100px)*1.32))}
+/* Turn crossfade: opacity via --frame-opacity (JS) with enough
+   specificity + !important to beat the legacy opacity:1 !important
+   that froze both sprite layers fully opaque and made frames jump. */
+.ws-scene .hero-robot .robot-sprite-stack .desk-sprite{opacity:var(--frame-opacity,1) !important;transition:none !important;animation:none !important}
+/* Remote: wrist of the sprite forearm lands on the robot's right
+   elbow, grip beside the torso, power button aimed up-right toward
+   the theme button. Press dips around the wrist after the chair
+   turn, then the signal arcs out; theme wave starts at ~600ms. */
+.robot-remote{right:-1%;top:31%;width:30%;transform:rotate(10deg) translate(6px,10px) scale(.88);transform-origin:18% 96%}
+.hero-robot.is-remote-aim .robot-remote,.hero-robot.is-remote-press .robot-remote{opacity:1;transform:rotate(2deg) translate(0,0) scale(1)}
+.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press3 .65s cubic-bezier(.22,1,.36,1) .35s both}
+@keyframes kata-remote-press3{0%{transform:rotate(2deg) translate(0,0) scale(1)}30%{transform:rotate(-3deg) translate(2px,-4px) scale(.97)}55%{transform:rotate(1deg) translate(1px,-1px) scale(.99)}100%{transform:rotate(2deg) translate(0,0) scale(1)}}
+.remote-signal{right:-6%;top:-16%;width:38%}
+.hero-robot.is-remote-press .remote-signal{animation:kata-signal3 .55s ease-out .62s both}
+@keyframes kata-signal3{0%{opacity:0;transform:rotate(-18deg) scale(.5)}35%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.5)}}
+@media(max-width:900px){
+ .ws-scene{right:-2%;bottom:1.5%;width:min(104vw,calc(56svh*1.35))}
+ .ws-monitor-main{bottom:36.7%}
+ .ws-keyboard{bottom:29.8%}
+}
+@media(prefers-reduced-motion:reduce){.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}}

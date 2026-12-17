@@ -227,46 +227,54 @@ export function RobotMascot() {
     };
     const onPress = () => {
       setFacing(true); setRemote("press");
-      window.setTimeout(() => setRemote("aim"), 700);
+      window.setTimeout(() => setRemote("aim"), 1450);
     };
     window.addEventListener("kata-remote-hover", onHover);
     window.addEventListener("kata-remote-press", onPress);
     return () => { window.removeEventListener("kata-remote-hover", onHover); window.removeEventListener("kata-remote-press", onPress); };
   }, []);
-  // 24-frame 2D anime turn (6x4, row-major), crossfaded continuously
-  // between adjacent frames. The sheet is normalized to one turn
-  // direction (back -> left profile -> front-left -> front); mirrored
-  // source poses were flipped in the asset so it never spins chaotically.
-  // Frame 0 faces the computer, frame 23 faces the viewer, seated still.
+  // 2D anime turn (6x4 sheet), crossfaded continuously between poses.
+  // Curated monotonic sequence: duplicate profile poses (6, 7) and the
+  // chair-flipped poses (16, 17, chair back jumps to the other side)
+  // are skipped so the chair turns one way without dwell or flipping.
+  // First pose faces the computer, last faces the viewer, seated still.
   // Leaving reverses the same interpolated chain.
   useEffect(() => {
-    const last = 23;
+    const sequence = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23];
+    const last = sequence.length - 1;
     const target = facing ? last : 0;
-    const pos = (frame: number) => `${(frame % 6) * 20}% ${Math.floor(frame / 6) * (100 / 3)}%`;
+    const pos = (index: number) => {
+      const frame = sequence[Math.max(0, Math.min(last, index))];
+      return `${(frame % 6) * 20}% ${Math.floor(frame / 6) * (100 / 3)}%`;
+    };
     const show = (value: number) => {
       frameRef.current = value;
       const base = Math.max(0, Math.min(last, Math.floor(value)));
       const next = Math.max(0, Math.min(last, Math.ceil(value)));
       const mix = next === base ? 0 : value - base;
+      // Opacity goes through a CSS variable: a legacy
+      // `opacity:1 !important` rule would otherwise override inline
+      // opacity and kill the crossfade, making frames jump discretely.
       if (spriteRef.current) {
         spriteRef.current.style.backgroundPosition = pos(base);
-        spriteRef.current.style.opacity = String(1 - mix);
+        spriteRef.current.style.setProperty("--frame-opacity", String(1 - mix));
       }
       if (spriteNextRef.current) {
         spriteNextRef.current.style.backgroundPosition = pos(next);
-        spriteNextRef.current.style.opacity = String(mix);
+        spriteNextRef.current.style.setProperty("--frame-opacity", String(mix));
       }
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
     const from = frameRef.current;
     if (from === target) return;
-    const duration = 1150 * (Math.abs(target - from) / last);
+    const duration = 950 * (Math.abs(target - from) / last);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      // Smootherstep: gentle chair acceleration and settle, no dwell-jump.
-      const eased = t * t * t * (t * (t * 6 - 15) + 10);
+      // Smoothstep (peak speed 1.5x average): gentle settle without
+      // the mid-turn rush that made poses strobe past.
+      const eased = t * t * (3 - 2 * t);
       show(from + (target - from) * eased);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
