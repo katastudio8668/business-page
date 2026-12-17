@@ -103,6 +103,10 @@ test("animation system is rich but motion-safe", () => {
   }
   assert.match(css, /prefers-reduced-motion: no-preference/);
   assert.match(page, /marquee-track/);
+  assert.match(page, /className="marquee-separator"/);
+  assert.doesNotMatch(page, /Asterisk|marquee-icon/);
+  assert.match(css, /kata-separator-orbit/);
+  assert.match(css, /kata-separator-core/);
   assert.match(page, /data-count="10"/);
   assert.match(interactions, /prefers-reduced-motion: reduce/);
   assert.match(interactions, /pointer: fine/);

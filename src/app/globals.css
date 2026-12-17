@@ -317,7 +317,7 @@ html { scroll-padding-top: 84px; }
   .parallax-word { font-size: 104px; }
 }
 /* Lucide icon alignment */
-.btn-icon, .chip-icon, .marquee-icon, .scroll-icon { flex: none; }
+.btn-icon, .chip-icon, .scroll-icon { flex: none; }
 .hero-scroll { display: inline-flex; align-items: center; gap: 8px; }
 .scroll-icon { animation: kata-bob 1.8s ease-in-out infinite; }
 .marquee-group span { gap: 3.2rem; }
@@ -670,7 +670,6 @@ html { scrollbar-color: #c9964a #0a0c11; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(#e3c078, #9a741f); border-radius: 99px; border: 2px solid #0a0c11; }
 .scroll-progress { background: linear-gradient(90deg, #c9964a, #f6e3bb, #e3c078); box-shadow: 0 0 14px #e3c07888; }
 .marquee { border-block: 1px solid #e3c07833; }
-.marquee-icon { color: var(--accent); }
 .project-card { border-radius: 18px; overflow: hidden; }
 .process-card, .repo-card, .explorer, .estimator-result { border-radius: 18px; }
 .estimator-result { position: relative; }
@@ -756,7 +755,6 @@ html[data-theme="light"] .contact-section h2 em { background: linear-gradient(10
 /* Real light logo + light theme audit */
 html[data-theme="light"] .brand-logo, html[data-theme="light"] .footer-logo img { content: url("/images/logo-horizontal-light.svg"); filter: none; }
 html[data-theme="light"] .marquee, html[data-theme="light"] .marquee span { color: #4a4433; }
-html[data-theme="light"] .marquee-icon { color: #8a6414; }
 html[data-theme="light"] .depth-chip { color: #fdf6df; }
 html[data-theme="light"] .choice { color: #1c1a14; }
 html[data-theme="light"] .faq-search input::placeholder { color: #6b6450; }
@@ -3213,4 +3211,54 @@ html[data-theme="light"] .tech-brand-next{filter:invert(1) drop-shadow(0 5px 12p
 @media(max-width:900px) and (min-aspect-ratio:4/3){
   html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:66% 82% !important}
   .ws-scene{bottom:clamp(8px,2svh,18px)}
+}
+
+/* === Marquee separator: fine orbital spark ===
+   Replaces the crude asterisk glyph with a hairline orbit, a small
+   diamond core and one bright particle travelling around it. The
+   horizontal light trail keeps it reading as a divider while the
+   marquee moves; staggered phases stop every separator pulsing in
+   lockstep. Pure CSS, so it adds no client JavaScript. */
+.marquee-separator{
+  --separator-gold:#e3c078;
+  position:relative;display:inline-block;flex:none;width:34px;height:20px;
+  background:
+    radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--separator-gold) 34%,transparent) 0 2px,transparent 7px),
+    linear-gradient(90deg,transparent,color-mix(in srgb,var(--separator-gold) 42%,transparent) 38%,color-mix(in srgb,var(--separator-gold) 42%,transparent) 62%,transparent) center/100% 1px no-repeat;
+}
+.marquee-separator::before{
+  content:"";position:absolute;left:50%;top:50%;width:17px;height:17px;
+  border:1px solid color-mix(in srgb,var(--separator-gold) 48%,transparent);
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 0,#fff6dc 0 1.4px,color-mix(in srgb,var(--separator-gold) 88%,transparent) 2px,transparent 3.4px) no-repeat;
+  box-shadow:inset 0 0 8px color-mix(in srgb,var(--separator-gold) 12%,transparent);
+  transform:translate(-50%,-50%) rotate(-18deg) scaleY(.58);
+}
+.marquee-separator::after{
+  content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;
+  background:linear-gradient(135deg,#fff2cf,var(--separator-gold) 58%,#a97c2f);
+  box-shadow:0 0 7px color-mix(in srgb,var(--separator-gold) 78%,transparent),0 0 16px color-mix(in srgb,var(--separator-gold) 38%,transparent);
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+@media(prefers-reduced-motion:no-preference){
+  .marquee-separator::before{animation:kata-separator-orbit 4.8s linear infinite}
+  .marquee-separator::after{animation:kata-separator-core 2.4s ease-in-out infinite}
+  .marquee-group>span:nth-child(2n) .marquee-separator::before{animation-delay:-1.6s}
+  .marquee-group>span:nth-child(3n) .marquee-separator::before{animation-delay:-3.2s}
+  .marquee-group>span:nth-child(2n) .marquee-separator::after{animation-delay:-.8s}
+  .marquee-group>span:nth-child(3n) .marquee-separator::after{animation-delay:-1.6s}
+  .marquee:hover .marquee-separator::before,
+  .marquee:hover .marquee-separator::after{animation-play-state:paused}
+}
+@keyframes kata-separator-orbit{
+  from{transform:translate(-50%,-50%) rotate(-18deg) scaleY(.58)}
+  to{transform:translate(-50%,-50%) rotate(342deg) scaleY(.58)}
+}
+@keyframes kata-separator-core{
+  0%,100%{transform:translate(-50%,-50%) rotate(45deg) scale(.82);opacity:.78}
+  50%{transform:translate(-50%,-50%) rotate(45deg) scale(1.12);opacity:1}
+}
+html[data-theme="light"] .marquee-separator{--separator-gold:#9a741f}
+@media(prefers-reduced-motion:reduce){
+  .marquee-separator::before,.marquee-separator::after{animation:none}
 }

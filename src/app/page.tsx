@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Asterisk, Bot, CodeXml, DraftingCompass, HeartHandshake, Mail, Network, PenTool, Phone, Search, Workflow } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Bot, CodeXml, DraftingCompass, HeartHandshake, Mail, Network, PenTool, Phone, Search, Workflow } from "lucide-react";
 import { Interactions } from "@/components/interactions";
 import { Estimator, FaqSearch, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
@@ -61,7 +61,7 @@ export default async function Home() {
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
             {[0, 1].map(copy => <div className="marquee-group" key={copy}>
-              {[["Phần mềm doanh nghiệp","Business software"],["AI ứng dụng","Applied AI"],["Số hóa quy trình","Digitized operations"],["SaaS","SaaS"],["Dashboard vận hành","Operations dashboards"],["Tích hợp MCP","MCP integration"],["Kiến trúc bền vững","Durable architecture"]].map(([vi,en]) => <span key={vi}><T vi={vi} en={en} /><Asterisk className="marquee-icon" size={16} aria-hidden="true" /></span>)}
+              {[["Phần mềm doanh nghiệp","Business software"],["AI ứng dụng","Applied AI"],["Số hóa quy trình","Digitized operations"],["SaaS","SaaS"],["Dashboard vận hành","Operations dashboards"],["Tích hợp MCP","MCP integration"],["Kiến trúc bền vững","Durable architecture"]].map(([vi,en]) => <span key={vi}><T vi={vi} en={en} /><i className="marquee-separator" aria-hidden="true" /></span>)}
             </div>)}
           </div>
         </div>
