@@ -370,3 +370,11 @@ test("FAQ question text never rotates diagonally", () => {
   assert.match(css, /\.faq-item\[open\] summary>\.faq-number,\.faq-item\[open\] summary>\.faq-question\{transform:none;transition:none\}/);
   assert.match(css, /\.faq-item\[open\] summary>\.faq-toggle\{transform:rotate\(45deg\)\}/);
 });
+
+test("Hospital Command Center uses the supplied command-wall photo", () => {
+  const css = read("src/app/globals.css");
+  const asset = read("public/images/hospital-command-center.svg");
+  assert.match(css, /\.art-isofh\{\s*background-image:url\("\/images\/hospital-command-center\.svg"\) !important;\s*background-size:cover !important;\s*background-position:58% 42% !important;/);
+  assert.match(asset, /^<svg[^>]+width="1400" height="931"[^>]*><image[^>]+href="data:image\/webp;base64,/);
+  assert.ok(asset.length < 300_000, "optimized card photo stays under 300KB");
+});
