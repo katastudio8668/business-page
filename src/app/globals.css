@@ -1658,7 +1658,6 @@ html[data-theme="light"] .hero-bg{filter:none !important}
  .footer-inner>div{gap:8px 16px}
 }
 
-/* === Remote robot + day/night rooms + animated screens (no cord) === */
 .theme-toggle-btn{width:44px;height:44px;padding:0;justify-content:center;border-radius:999px;background:#ffffff14;border:1px solid var(--line);color:#f6e3bb;box-shadow:none}
 .theme-toggle-btn::after{content:none !important;display:none !important}
 .theme-toggle-btn:hover{transform:translateY(-1px);border-color:#e3c07888;color:#fff}
@@ -1690,7 +1689,7 @@ html[data-theme="light"] .hero .gradient-text{background:linear-gradient(104deg,
 .ws-keyboard{left:41%;bottom:26%;width:17.5%;z-index:4}
 .ws-mouse{left:60.5%;bottom:25.5%;width:4.6%;z-index:4}
 .ws-scene .hero-robot{left:29%;width:43% !important;bottom:1.2% !important;z-index:6}
-.ws-scene .hero-robot .desk-sprite{background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 400% !important;aspect-ratio:192/240 !important;animation:none !important;transition:none;transform:none;image-rendering:auto}
+.ws-scene .hero-robot .desk-sprite{background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 500% !important;aspect-ratio:192/240 !important;animation:none !important;transition:none;transform:none;image-rendering:auto}
 .robot-button{position:relative}
 /* animated screens, lightweight CSS only */
 .ws-item .screen{position:absolute;overflow:hidden;border-radius:4px;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -1712,14 +1711,6 @@ html[data-theme="light"] .hero .gradient-text{background:linear-gradient(104deg,
 .screen-dash b:nth-child(2){height:34%}.screen-dash b:nth-child(3){height:58%;animation-delay:.4s}.screen-dash b:nth-child(4){height:46%;animation-delay:.8s}
 @keyframes kata-dash-bar{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
 @keyframes kata-dash-spin{to{transform:rotate(360deg)}}
-/* remote in robot hand, pointing up toward the theme button */
-.robot-remote{position:absolute;right:-16%;top:2%;width:44%;aspect-ratio:257/300;background:url("/images/sprite-remote.svg") center/contain no-repeat;opacity:0;transform:rotate(16deg) translateY(14px) scale(.82);transform-origin:30% 85%;transition:opacity .35s,transform .45s cubic-bezier(.22,1.4,.36,1);pointer-events:none;filter:drop-shadow(-4px 8px 8px #00000055)}
-.hero-robot.is-remote-aim .robot-remote,.hero-robot.is-remote-press .robot-remote{opacity:1;transform:rotate(7deg) translateY(0) scale(1)}
-.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press .65s ease-out}
-@keyframes kata-remote-press{0%,100%{transform:rotate(7deg) scale(1)}35%{transform:rotate(2deg) translateY(5px) scale(.96)}65%{transform:rotate(10deg) translateY(-3px) scale(1.03)}}
-.remote-signal{position:absolute;right:2%;top:-7%;width:34%;aspect-ratio:1;border:3px solid transparent;border-top-color:#fbbf24;border-right-color:#fbbf24;border-radius:50%;opacity:0;transform:rotate(-18deg)}
-.hero-robot.is-remote-press .remote-signal{animation:kata-signal .65s ease-out}
-@keyframes kata-signal{0%{opacity:0;transform:rotate(-18deg) scale(.55)}45%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.35)}}
 /* eyelids over the front frame eyes: blink / half-open / happy */
 .robot-eyelid{position:absolute;top:30.2%;width:6.4%;height:5.6%;background:#f7e3ae;border-radius:50%;opacity:0;transform:scaleY(0);transform-origin:50% 0;transition:transform .12s ease-out,opacity .12s;pointer-events:none}
 .eyelid-left{left:42.6%}.eyelid-right{left:51.4%}
@@ -1733,7 +1724,7 @@ html[data-theme="light"] .hero .gradient-text{background:linear-gradient(104deg,
  html[data-theme="dark"] .hero::before{background:linear-gradient(180deg,#050a18f5 0%,#050a18d9 42%,transparent 74%) !important}
  html[data-theme="light"] .hero::before{background:linear-gradient(180deg,#fffffff8 0%,#fffffff0 42%,transparent 74%) !important}
 }
-@media(prefers-reduced-motion:reduce){.screen-code i,.screen-matrix i,.screen-terminal i,.screen-dash i,.screen-dash b,.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}.screen-code i,.screen-terminal i{width:100%}}
+@media(prefers-reduced-motion:reduce){.screen-code i,.screen-matrix i,.screen-terminal i,.screen-dash i,.screen-dash b{animation:none !important}.screen-code i,.screen-terminal i{width:100%}}
 /* composite-QA scale corrections */
 .ws-desk{left:20%;width:68%}
 .ws-monitor-main{left:24%;bottom:34%;width:40%}
@@ -1745,7 +1736,6 @@ html[data-theme="light"] .hero .gradient-text{background:linear-gradient(104deg,
 .ws-plant{left:77%;bottom:1%;width:21%}
 .ws-cpu{left:92%;width:7.5%}
 .ws-scene .hero-robot{left:35%;width:34% !important}
-.robot-remote{width:38%;right:-13%}
 .screen-code{left:9%;top:16%;width:42%;height:56%}
 .screen-matrix{left:38%;top:8%;width:36%;height:62%}
 .screen-terminal{left:20%;top:14%;width:36%;height:44%}
@@ -1831,7 +1821,7 @@ html[data-theme="light"] .lamp-cone{opacity:.10}
 .ws-cpu::after{display:block;left:2%;right:2%;bottom:-2.5%;height:6%;background:radial-gradient(ellipse,#02061780,transparent 72%)}
 .ws-scene .hero-robot{left:40%;width:28% !important;bottom:.8% !important;z-index:6;opacity:1 !important;visibility:visible !important;filter:saturate(1.05) contrast(1.03) drop-shadow(-6px 10px 9px #0f172a44)}
 .ws-scene .hero-robot .robot-button{display:block;width:100% !important;opacity:1 !important;visibility:visible !important}
-.ws-scene .hero-robot .desk-sprite{display:block;width:100% !important;height:auto !important;aspect-ratio:192/240 !important;background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 400% !important;background-repeat:no-repeat !important;opacity:1 !important;visibility:visible !important}
+.ws-scene .hero-robot .desk-sprite{display:block;width:100% !important;height:auto !important;aspect-ratio:192/240 !important;background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 500% !important;background-repeat:no-repeat !important;opacity:1 !important;visibility:visible !important}
 /* theme icon follows html[data-theme] from first paint, no JS snapshot */
 .theme-icon-sun,.theme-icon-moon{display:none}
 html[data-theme="dark"] .theme-icon-sun{display:block}
@@ -1867,7 +1857,6 @@ html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;r
 .ws-scene .hero-robot .robot-sprite-stack .desk-sprite{position:absolute;inset:0;width:100% !important;height:100% !important;aspect-ratio:auto !important;will-change:opacity}
 .ws-scene .hero-robot .desk-sprite-next{pointer-events:none}
 .robot-eyelid{z-index:4}
-.robot-remote{z-index:5}
 @media(max-width:900px){.ws-plant{left:82%;width:16%}}
 
 /* === Screens: laptop = code, both monitors = KATA Rental billing UI === */
@@ -1941,15 +1930,7 @@ html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;r
 .pc-fan-ring{animation:kata-fan-rgb 3.6s linear infinite}
 @keyframes kata-fan-spin{to{transform:rotate(360deg)}}
 @keyframes kata-fan-rgb{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
-/* Remote hand alignment + press/signal timing */
-.robot-remote{right:-10%;top:7%;width:36%;transform:rotate(12deg) translate(8px,12px) scale(.86);transform-origin:18% 88%}
-.hero-robot.is-remote-aim .robot-remote,.hero-robot.is-remote-press .robot-remote{transform:rotate(4deg) translate(0,0) scale(1)}
-.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press2 .65s cubic-bezier(.22,1,.36,1)}
-@keyframes kata-remote-press2{0%{transform:rotate(4deg) translate(0,0) scale(1)}28%{transform:rotate(1deg) translate(3px,-5px) scale(.97)}52%{transform:rotate(3deg) translate(1px,-2px) scale(.99)}100%{transform:rotate(4deg) translate(0,0) scale(1)}}
-.remote-signal{right:-4%;top:-12%}
-.hero-robot.is-remote-press .remote-signal{animation:kata-signal2 .5s ease-out .18s both}
-@keyframes kata-signal2{0%{opacity:0;transform:rotate(-18deg) scale(.55)}35%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.45)}}
-@media(prefers-reduced-motion:reduce){.pc-fan-blades,.pc-fan-ring,.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}}
+@media(prefers-reduced-motion:reduce){.pc-fan-blades,.pc-fan-ring{animation:none !important}}
 
 /* Billing screen text: never wrap (Lịch sử thanh toán / Đã thanh toán) */
 .screen-billing,.screen-billing-v{overflow:hidden}
@@ -2093,7 +2074,7 @@ html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;
  .ws-scene{width:min(104vw,calc(56svh*1.35))}
 }
 
-/* === Grounded props, scene inside room, smooth turn, remote press ===
+/* === Grounded props, scene inside room, smooth turn ===
    Desktop surface geometry (scene aspect 1.35, desk left15% w68%
    aspect700/320, bottom.8%): back edge at 29.1% scene height, front
    edge 23.9%. Each prop bottom is set so its SVG contact point (not
@@ -2112,24 +2093,11 @@ html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;
    feet rest on the wood floor foreground instead of straddling the
    window mullions/sill; chair stays inside one glass pane. */
 .ws-scene{right:5.5%;bottom:.8%;width:min(56vw,900px,calc((100svh - 100px)*1.32))}
-/* Turn crossfade: opacity via --frame-opacity (JS) with enough
-   specificity + !important to beat the legacy opacity:1 !important
-   that froze both sprite layers fully opaque and made frames jump. */
-.ws-scene .hero-robot .robot-sprite-stack .desk-sprite{opacity:var(--frame-opacity,1) !important;transition:none !important;animation:none !important}
-/* Remote: wrist of the sprite forearm lands on the robot's right
-   elbow, grip beside the torso, power button aimed up-right toward
-   the theme button. Press dips around the wrist after the chair
-   turn, then the signal arcs out; theme wave starts at ~600ms. */
-.robot-remote{right:-1%;top:31%;width:30%;transform:rotate(10deg) translate(6px,10px) scale(.88);transform-origin:18% 96%}
-.hero-robot.is-remote-aim .robot-remote,.hero-robot.is-remote-press .robot-remote{opacity:1;transform:rotate(2deg) translate(0,0) scale(1)}
-.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press3 .65s cubic-bezier(.22,1,.36,1) .35s both}
-@keyframes kata-remote-press3{0%{transform:rotate(2deg) translate(0,0) scale(1)}30%{transform:rotate(-3deg) translate(2px,-4px) scale(.97)}55%{transform:rotate(1deg) translate(1px,-1px) scale(.99)}100%{transform:rotate(2deg) translate(0,0) scale(1)}}
-.remote-signal{right:-6%;top:-16%;width:38%}
-.hero-robot.is-remote-press .remote-signal{animation:kata-signal3 .55s ease-out .62s both}
-@keyframes kata-signal3{0%{opacity:0;transform:rotate(-18deg) scale(.5)}35%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.5)}}
+/* Turn: 30 morph frames (6x5 sheet) shown discretely in order;
+   no crossfade layer (that only added a double-image ghost). */
+.ws-scene .hero-robot .robot-sprite-stack .desk-sprite{opacity:1 !important;transition:none !important;animation:none !important;background-size:600% 500% !important}
 @media(max-width:900px){
  .ws-scene{right:-2%;bottom:1.5%;width:min(104vw,calc(56svh*1.35))}
  .ws-monitor-main{bottom:36.7%}
  .ws-keyboard{bottom:29.8%}
 }
-@media(prefers-reduced-motion:reduce){.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}}

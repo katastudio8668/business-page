@@ -62,16 +62,12 @@ export function ThemeToggle() {
       try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
       window.dispatchEvent(new Event("kata-theme"));
     };
-    window.dispatchEvent(new CustomEvent("kata-remote-press"));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
     if (reduced) { apply(); return; }
-    // Choreography: robot turns/raises the remote and presses it first;
-    // the theme wave starts as the signal fires (~600ms), not instantly.
     const rect = event.currentTarget.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
-    window.setTimeout(() => {
     if (!doc.startViewTransition) { apply(); return; }
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const ring = document.createElement("div");
@@ -90,14 +86,9 @@ export function ThemeToggle() {
         { duration: 900, easing: "cubic-bezier(.22,1,.36,1)", pseudoElement: "::view-transition-new(root)" },
       );
     });
-    }, 600);
   };
   return (
     <button type="button" className="pref-toggle theme-toggle-btn" onClick={toggle}
-      onMouseEnter={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: true }))}
-      onMouseLeave={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: false }))}
-      onFocus={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: true }))}
-      onBlur={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: false }))}
       aria-label={lang === "en" ? "Toggle light / dark theme" : "Đổi giao diện sáng / tối"}>
       <Sun className="theme-icon-sun" size={18} aria-hidden="true" /><Moon className="theme-icon-moon" size={18} aria-hidden="true" />
     </button>

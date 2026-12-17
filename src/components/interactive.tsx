@@ -211,70 +211,46 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
 export function RobotMascot() {
   const lang = useLang();
   const spriteRef = useRef<HTMLSpanElement>(null);
-  const spriteNextRef = useRef<HTMLSpanElement>(null);
   const frameRef = useRef(0);
-  const robotHoverRef = useRef(false);
   const [facing, setFacing] = useState(false);
-  const [remote, setRemote] = useState<"idle" | "aim" | "press">("idle");
   const [eyes, setEyes] = useState<"" | "blink" | "half" | "happy">("");
-  // Theme button hover/click: robot turns out, raises the remote toward
-  // the button and presses it. No cord.
+  // Chair turn, back -> front via the robot's left side.
+  // The source AI sheet was NOT 24 progressive poses: it held ~6 yaw
+  // stages with 3-4 near-duplicate wobbling variants each, an outlier
+  // frame 16 (chair flipped to the other side, adjacent diff 32 vs the
+  // usual 8-14) and a non-monotonic front cluster (18-22). Playing it
+  // in sheet order dwelled/wobbled, then jumped (11->12, 22->23).
+  // Fix: one representative per yaw stage, in verified order
+  //   source poses [0, 1, 2, 4, 8, 10, 11, 12, 14, 19, 21, 23]
+  //   back, back-slight, back-3/4, side-back, side, profile,
+  //   profile-face, front-3/4, front-3/4+, front-tilt, front, front
+  // (dropped wobble duplicates 3, 5, 6, 7, 9, 13, 15, 18, 20, 22 and
+  // outliers 16, 17), then optical-flow morph in-betweens between
+  // those keyframes, subdivided in proportion to pose change, baked
+  // into a 6x5 sheet of 30 frames played in plain order 0..29.
+  // Adjacent-frame diff is now even (5.4-10.8, was up to 32.6), so
+  // frames are shown discretely: crossfading morph frames on top of
+  // each other only added a double-image ghost. Leaving reverses.
   useEffect(() => {
-    const onHover = (e: Event) => {
-      const on = (e as CustomEvent<boolean>).detail;
-      setRemote(prev => (prev === "press" ? prev : on ? "aim" : "idle"));
-      setFacing(on || robotHoverRef.current);
-    };
-    const onPress = () => {
-      setFacing(true); setRemote("press");
-      window.setTimeout(() => setRemote("aim"), 1450);
-    };
-    window.addEventListener("kata-remote-hover", onHover);
-    window.addEventListener("kata-remote-press", onPress);
-    return () => { window.removeEventListener("kata-remote-hover", onHover); window.removeEventListener("kata-remote-press", onPress); };
-  }, []);
-  // 2D anime turn (6x4 sheet), crossfaded continuously between poses.
-  // Curated monotonic sequence: duplicate profile poses (6, 7) and the
-  // chair-flipped poses (16, 17, chair back jumps to the other side)
-  // are skipped so the chair turns one way without dwell or flipping.
-  // First pose faces the computer, last faces the viewer, seated still.
-  // Leaving reverses the same interpolated chain.
-  useEffect(() => {
-    const sequence = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23];
-    const last = sequence.length - 1;
+    const last = 29;
     const target = facing ? last : 0;
-    const pos = (index: number) => {
-      const frame = sequence[Math.max(0, Math.min(last, index))];
-      return `${(frame % 6) * 20}% ${Math.floor(frame / 6) * (100 / 3)}%`;
-    };
     const show = (value: number) => {
       frameRef.current = value;
-      const base = Math.max(0, Math.min(last, Math.floor(value)));
-      const next = Math.max(0, Math.min(last, Math.ceil(value)));
-      const mix = next === base ? 0 : value - base;
-      // Opacity goes through a CSS variable: a legacy
-      // `opacity:1 !important` rule would otherwise override inline
-      // opacity and kill the crossfade, making frames jump discretely.
+      const frame = Math.max(0, Math.min(last, Math.round(value)));
       if (spriteRef.current) {
-        spriteRef.current.style.backgroundPosition = pos(base);
-        spriteRef.current.style.setProperty("--frame-opacity", String(1 - mix));
-      }
-      if (spriteNextRef.current) {
-        spriteNextRef.current.style.backgroundPosition = pos(next);
-        spriteNextRef.current.style.setProperty("--frame-opacity", String(mix));
+        spriteRef.current.style.backgroundPosition =
+          `${(frame % 6) * 20}% ${Math.floor(frame / 6) * 25}%`;
       }
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { show(target); return; }
     const from = frameRef.current;
     if (from === target) return;
-    const duration = 950 * (Math.abs(target - from) / last);
+    const duration = 1400 * (Math.abs(target - from) / last);
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
-      // Smoothstep (peak speed 1.5x average): gentle settle without
-      // the mid-turn rush that made poses strobe past.
-      const eased = t * t * (3 - 2 * t);
+      const eased = -(Math.cos(Math.PI * t) - 1) / 2;
       show(from + (target - from) * eased);
       if (t < 1) raf = requestAnimationFrame(tick);
     };
@@ -309,11 +285,11 @@ export function RobotMascot() {
         later(() => { setEyes(""); loop(); }, 900);
       }, 1500 + Math.random() * 2600);
     };
-    later(() => blinkBurst(loop), 1300);
+    later(() => blinkBurst(loop), 1700);
     return () => { alive = false; timers.forEach(id => window.clearTimeout(id)); };
   }, [facing]);
-  const enter = () => { robotHoverRef.current = true; setFacing(true); };
-  const leave = () => { robotHoverRef.current = false; if (remote === "idle") setFacing(false); };
+  const enter = () => setFacing(true);
+  const leave = () => setFacing(false);
   return (
     <span className="ws-scene">
       <span className="ws-item ws-plant" aria-hidden="true" />
@@ -339,16 +315,14 @@ export function RobotMascot() {
       <span className="ws-item ws-phone" aria-hidden="true"><PhoneProp /><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
       <span className="ws-item ws-keyboard" aria-hidden="true"><KeyboardProp /></span>
       <span className="ws-item ws-mouse" aria-hidden="true"><MouseProp /></span>
-      <span className={`hero-robot${facing ? " is-facing" : ""}${remote !== "idle" ? ` is-remote-${remote}` : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
+      <span className={`hero-robot${facing ? " is-facing" : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
         <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
           aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
           <span className="robot-sprite-stack">
             <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
-            <span ref={spriteNextRef} className="robot-sprite desk-sprite desk-sprite-next" aria-hidden="true" style={{ backgroundPosition: "0% 0%", opacity: 0 }} />
           </span>
           <span className="robot-eyelid eyelid-left" aria-hidden="true" />
           <span className="robot-eyelid eyelid-right" aria-hidden="true" />
-          <span className="robot-remote" aria-hidden="true"><span className="remote-signal" /></span>
         </button>
       </span>
     </span>
