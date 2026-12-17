@@ -168,12 +168,15 @@ test("Titan cards carry the supplied logo and robot stays above billing during l
   assert.match(css, /::view-transition-group\(kata-hero-robot\)\{z-index:3;animation:none\}/);
 });
 
-test("back-to-top uses standing banner-like robot and logos have no hover effect", () => {
+test("back-to-top robot crouches its legs before jumping and logos have no hover effect", () => {
   const page = read("src/app/page.tsx");
   const css = read("src/app/globals.css");
   assert.match(page, /className="to-top-robo" aria-hidden="true" \/>/);
   assert.doesNotMatch(page, /mini-robo-/);
-  assert.match(css, /\.to-top-robo\{[^}]*mini-robo-standing\.svg[^}]*background-size:contain[^}]*background-position:center bottom/);
+  assert.match(css, /\.to-top-robo\{[^}]*mini-robo-jump-sprite\.svg[^}]*background-size:800% 100%[^}]*background-position:0% 100%/);
+  // Crouch frames (14.2857% then deep 28.5714%) play before launch/airborne.
+  assert.match(css, /@keyframes kata-mini-robo-jump\{[\s\S]*8\.1%,24%\{background-position:14\.2857%[\s\S]*24\.1%,38%\{background-position:28\.5714%[\s\S]*38\.1%,47%\{background-position:42\.8571%[\s\S]*47\.1%,60%\{background-position:57\.1429%/);
+  assert.match(css, /\.to-top:hover \.to-top-robo,[^}]*animation:kata-mini-robo-jump \.92s/);
   assert.doesNotMatch(css, /\.brand:hover \.brand-mark, \.footer-logo:hover \{ transform: rotate/);
   assert.match(css, /\.brand:hover \.brand-mark,[^}]*\.company-logo\{transform:none;transition:none\}/);
 });
@@ -201,4 +204,22 @@ test("company logos occupy the robot corner and those projects have no robot", (
   assert.match(css, /\.company-logo\{left:auto;right:14px;top:auto;bottom:14px;z-index:5;width:92px;aspect-ratio:360\/342;[^}]*background-size:contain;background-position:center;[^}]*background-origin:content-box\}/);
   assert.match(css, /\.company-logo-isofh\{width:92px;aspect-ratio:317\/295;[^}]*background-size:contain/);
   assert.match(css, /\.project-card\.project-has-company-logo \.project-info\{padding-right:118px\}/);
+  // Final override: smaller 64px corner logos (56px on mobile).
+  assert.match(css, /\.company-logo\{width:64px;padding:7px;border-radius:14px\}/);
+  assert.match(css, /\.company-logo-isofh\{width:64px;padding:5px 6px\}/);
+  assert.match(css, /@media\(max-width:760px\)\{\.company-logo\{width:56px/);
+});
+
+test("scroll performance avoids per-frame layout reads and offscreen rendering", () => {
+  const css = read("src/app/globals.css");
+  const interactions = read("src/components/interactions.tsx");
+  assert.match(css, /main>section:not\(\.hero\)\{content-visibility:auto;contain-intrinsic-size:auto 900px\}/);
+  assert.match(css, /\.cursor-glow\{[^}]*mix-blend-mode:normal[^}]*contain:strict\}/);
+  assert.match(css, /\.lang-toggle,\.pref-toggle:not\(\.lang-toggle\)\{backdrop-filter:none/);
+  assert.match(interactions, /CSS\.supports\("animation-timeline: view\(\)"\)/);
+  assert.match(interactions, /if \(!supportsViewTimeline\)/);
+  // Fallback measures once; the scroll frame itself is arithmetic only.
+  const fallback = interactions.slice(interactions.indexOf("if (!supportsViewTimeline)"));
+  const render = fallback.slice(fallback.indexOf("const renderScroll"), fallback.indexOf("const schedule"));
+  assert.doesNotMatch(render, /querySelectorAll|getBoundingClientRect/);
 });

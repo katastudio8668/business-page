@@ -48,7 +48,7 @@ export function Interactions() {
       let y = -400;
       const render = () => {
         raf = 0;
-        glow.style.transform = `translate3d(${x - 260}px, ${y - 260}px, 0)`;
+        glow.style.transform = `translate3d(${x - 210}px, ${y - 210}px, 0)`;
         glow.style.opacity = "1";
       };
       const onMove = (event: PointerEvent) => {
@@ -100,24 +100,49 @@ export function Interactions() {
       });
     }
 
-    // Scroll parallax: layers move at different speeds while scrolling.
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const layers: Array<[string, number]> = [[".parallax-word", 0.18], [".art-logo img", -0.08], [".quote", -0.06], ["main > section .project-card", -0.035], ["main > section .capability, main > section .intro-statement, main > section .intro-stats", -0.04], ["main > section .section-heading-main", -0.04], [".chrono-clock", 0.16], [".particle-sphere", 0.12]];
+    // Scroll parallax is CSS scroll/view-timeline driven where supported.
+    // The JS fallback caches elements and document-space centres once, then
+    // does arithmetic only per frame: no querySelector/getBoundingClientRect
+    // layout reads while scrolling, and offscreen layers are skipped.
+    const supportsViewTimeline = typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()");
+    if (!supportsViewTimeline) {
+      const specs: Array<[string, number]> = [[".parallax-word", 0.18], [".quote", -0.06], ["main > section .project-card", -0.035], ["main > section .capability, main > section .intro-statement, main > section .intro-stats", -0.04], ["main > section .section-heading-main", -0.04]];
+      const layers = specs.flatMap(([sel, speed]) =>
+        Array.from(document.querySelectorAll<HTMLElement>(sel), el => ({ el, speed, centre: 0, height: 0, last: Number.NaN })),
+      );
       let raf = 0;
+      const measure = () => {
+        const y = window.scrollY;
+        for (const layer of layers) {
+          const rect = layer.el.getBoundingClientRect();
+          layer.centre = rect.top + y + rect.height / 2;
+          layer.height = rect.height;
+          layer.last = Number.NaN;
+        }
+      };
       const renderScroll = () => {
         raf = 0;
-        layers.forEach(([sel, speed]) => {
-          document.querySelectorAll<HTMLElement>(sel).forEach(el => {
-            const rect = el.getBoundingClientRect();
-            const offset = Math.max(-56, Math.min(56, (rect.top + rect.height / 2 - innerHeight / 2) * speed));
-            el.style.translate = `0 ${offset.toFixed(1)}px`;
-          });
-        });
+        const viewportCentre = window.scrollY + innerHeight / 2;
+        for (const layer of layers) {
+          const distance = layer.centre - viewportCentre;
+          if (Math.abs(distance) > innerHeight / 2 + layer.height / 2 + 80) continue;
+          const offset = Math.round(Math.max(-56, Math.min(56, distance * layer.speed)) * 2) / 2;
+          if (offset === layer.last) continue;
+          layer.last = offset;
+          layer.el.style.translate = `0 ${offset}px`;
+        }
       };
-      const onScroll = () => { if (!raf) raf = requestAnimationFrame(renderScroll); };
+      const schedule = () => { if (!raf) raf = requestAnimationFrame(renderScroll); };
+      const onResize = () => { measure(); schedule(); };
+      measure();
       renderScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      cleanups.push(() => { window.removeEventListener("scroll", onScroll); if (raf) cancelAnimationFrame(raf); });
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", onResize, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", onResize);
+        if (raf) cancelAnimationFrame(raf);
+      });
     }
 
     // Magnetic buttons: lean toward the pointer, spring back on leave.
