@@ -1990,7 +1990,11 @@ html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;r
 .ws-scene .hero-robot{left:39%;width:27% !important;bottom:.8% !important;z-index:6}
 /* Lamp light: on only in dark theme, off in light theme. */
 html[data-theme="light"] .lamp-cone{opacity:0 !important}
-html[data-theme="dark"] .lamp-cone{opacity:.42 !important}
+html[data-theme="dark"] .lamp-cone{opacity:.3 !important}
+/* Bulb off in daylight, glowing at night; shade rim stays readable */
+html[data-theme="light"] .lamp-bulb{fill:#d6d3d1}
+html[data-theme="light"] .lamp-bulb-core{fill:#e7e5e4}
+html[data-theme="dark"] .lamp-bulb-core{fill:#fff7cc}
 .lamp-svg{transition:filter .65s ease}
 html[data-theme="light"] .lamp-svg{filter:saturate(.82) brightness(.97)}
 html[data-theme="dark"] .lamp-svg{filter:drop-shadow(0 0 16px #f59e0b66)}
@@ -2084,9 +2088,15 @@ html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;
    the lamp base centre (82.7%) was past the desk's right edge. */
 .ws-macbook{left:20%;bottom:26.6%}
 .ws-monitor-main{bottom:27.9%}
-.ws-monitor-vertical{left:68.5%;bottom:28.2%}
+/* Lamp clear of the vertical monitor: monitor 67.6%+11% ends at
+   78.6% (screen content ends 77.3%); lamp 73.1%+8.4% puts the shade
+   tip at 77.4% (bezel only, no text covered, EN or VI) and the lamp
+   base at 78.2-81.2%, fully on the desktop whose right corner is
+   81.25%. Overrides the 68.5%/11.5% monitor and 71%/10.5% lamp
+   above, which put the shade over the $39 price. */
+.ws-monitor-vertical{left:67.6%;bottom:28.2%;width:11%}
 .ws-phone{left:64.8%;bottom:27.9%}
-.ws-lamp{left:71%;bottom:28.4%;width:10.5%}
+.ws-lamp{left:73.1%;bottom:28.4%;width:8.4%}
 .ws-keyboard{bottom:24.2%}
 .ws-mouse{bottom:24.1%}
 /* Scene pulled left/down and slightly smaller: chair casters and desk
@@ -2096,8 +2106,102 @@ html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;
 /* Turn: 30 morph frames (6x5 sheet) shown discretely in order;
    no crossfade layer (that only added a double-image ghost). */
 .ws-scene .hero-robot .robot-sprite-stack .desk-sprite{opacity:1 !important;transition:none !important;animation:none !important;background-size:600% 500% !important}
+/* Remote in the robot's right hand (sprite includes the gripping
+   forearm). Grip point (54%,57% of the sprite) lands on the front
+   frame's right hand (~79%,49% of the robot box); the forearm exits
+   down-left across the armrest, the power button points up-right
+   toward the header theme button. It fades in as the chair nears
+   front and is gone before the chair turns back. Press: dip .35s,
+   signal arcs from ~.18s peaking near .62s, theme wave at ~.62s
+   (JS timer in interactive.tsx). */
+.robot-remote{position:absolute;left:56.5%;top:27%;width:41%;aspect-ratio:257/300;background:url("/images/sprite-remote.svg") center/contain no-repeat;z-index:5;pointer-events:none;opacity:0;transform:translate(7%,12%) rotate(5deg) scale(.92);transform-origin:54% 57%;transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1);filter:drop-shadow(-4px 7px 7px #0f172a59)}
+.hero-robot.is-facing .robot-remote{opacity:1;transform:none;transition-delay:.5s}
+.hero-robot.is-remote-press .robot-remote{animation:kata-remote-press .35s ease-out}
+@keyframes kata-remote-press{0%{transform:none}35%{transform:translateY(2.5%) rotate(2.5deg) scale(.97)}65%{transform:translateY(-1.2%) rotate(-1deg)}100%{transform:none}}
+.remote-signal{position:absolute;left:63%;top:9%;width:52%;aspect-ratio:1;border:3px solid transparent;border-top-color:#fbbf24;border-right-color:#fbbf24;border-radius:50%;opacity:0;transform:rotate(-24deg) scale(.35);pointer-events:none}
+.remote-signal-b{left:70%;top:2%;width:66%}
+.hero-robot.is-remote-press .remote-signal-a{animation:kata-signal .55s ease-out .18s both}
+.hero-robot.is-remote-press .remote-signal-b{animation:kata-signal .55s ease-out .3s both}
+@keyframes kata-signal{0%{opacity:0;transform:rotate(-24deg) scale(.35)}30%{opacity:1}100%{opacity:0;transform:rotate(-24deg) translate(14%,-14%) scale(1.3)}}
+.remote-beam{position:absolute;left:66%;top:14%;width:7%;aspect-ratio:1;border-radius:50%;background:#fde68a;box-shadow:0 0 10px 3px #f59e0bcc;opacity:0;pointer-events:none}
+.hero-robot.is-remote-press .remote-beam{animation:kata-beam .5s ease-out .22s both}
+@keyframes kata-beam{0%{opacity:0;transform:translate(0,0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(340%,-420%) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.robot-remote{transition:none}.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal-a,.hero-robot.is-remote-press .remote-signal-b,.hero-robot.is-remote-press .remote-beam{animation:none !important}}
 @media(max-width:900px){
  .ws-scene{right:-2%;bottom:1.5%;width:min(104vw,calc(56svh*1.35))}
  .ws-monitor-main{bottom:36.7%}
  .ws-keyboard{bottom:29.8%}
+}
+
+/* === Review defects pass ===
+   Headline seam, billing cut text, spacing, static arrows, empty
+   cards, duplicate explorer (removed in markup), brief chips,
+   hero empty space, logo, back-to-top, watermark, scrollbar. */
+/* Seam: scrim ends well before headline tail; no hard vertical band */
+html[data-theme="light"] .hero::before{background:linear-gradient(90deg,#fffffffb 0%,#fffffff6 18%,#ffffffe8 30%,#ffffffc4 40%,#ffffff8c 48%,#ffffff42 56%,transparent 66%) !important}
+html[data-theme="dark"] .hero::before{background:linear-gradient(90deg,#04091af8 0%,#04091af0 18%,#04091ad6 30%,#04091aad 40%,#04091a70 48%,#04091a33 56%,transparent 66%) !important}
+.hero h1{max-width:min(600px,45vw)}
+/* Billing: smaller type + shrinkable columns, nothing clipped/ellipsis */
+.screen-billing,.screen-billing-v{overflow:hidden}
+.bill-main,.bill-head,.bill-cards,.bill-card,.bill-table,.bill-row{min-width:0}
+.bill-head b{font-size:clamp(4.5px,.62vw,9.5px)}
+.bill-head em{font-size:clamp(3px,.36vw,6px)}
+.bill-card small{font-size:clamp(2.8px,.34vw,5.5px);overflow:visible;text-overflow:clip}
+.bill-card b{font-size:clamp(5.5px,.68vw,10.5px)}
+.bill-row{font-size:clamp(3.2px,.38vw,6px);gap:2.5%}
+.bill-row b{overflow:visible;text-overflow:clip}
+.billv-head>b:last-child{font-size:clamp(3.8px,.46vw,7.5px);overflow:visible;text-overflow:clip}
+.billv-plan small{font-size:clamp(2.8px,.34vw,5.5px)}
+.billv-plan b{font-size:clamp(3.8px,.46vw,7.5px);overflow:visible;text-overflow:clip}
+.billv-plan strong{font-size:clamp(6px,.72vw,11px)}
+.billv-prices i{font-size:clamp(3.2px,.4vw,6.5px);padding:3% 5%}
+.billv-prices b{overflow:visible;text-overflow:clip}
+.billv-list i{font-size:clamp(3.2px,.4vw,6.5px);padding:3.5% 6%}
+.billv-list b,.billv-list em{overflow:visible;text-overflow:clip}
+/* Spacing rhythm */
+.section-pad{padding:clamp(56px,6vw,92px) 0}
+.section-heading{margin-bottom:clamp(36px,4vw,56px)}
+/* Arrows move on hover/focus instead of sitting static */
+.btn-icon{transition:transform .25s var(--ease,ease)}
+a:hover .btn-icon,a:focus-visible .btn-icon,button:hover .btn-icon{transform:translate(3px,-3px)}
+.project-arrow{transition:transform .3s var(--ease,ease)}
+.project-card:hover .project-arrow,.project-card:focus-visible .project-arrow{transform:translate(4px,-4px)}
+/* Empty cards: company art gets pattern + caption treatment, cards
+   stretch content so no dead bottom area */
+.project-card{display:flex;flex-direction:column;height:100%}
+.project-info{display:flex;flex-direction:column;flex:1}
+.project-bottom{margin-top:auto}
+.art-isofh,.art-flymore,.art-auvenir,.art-deloitte{background-image:radial-gradient(circle at 50% 38%,#ffffff22,transparent 55%),repeating-linear-gradient(135deg,#ffffff0d 0 2px,transparent 2px 26px)}
+.art-caption{font-weight:800;letter-spacing:.04em;text-shadow:0 2px 14px #0009}
+.capability,.process-card{min-height:0}
+/* Brief chips: stable layout when check appears, brief wraps cleanly */
+.choice{min-height:44px}
+.choice svg{flex:none}
+.estimator-brief{overflow-wrap:anywhere;word-break:break-word;min-height:0}
+.cap-tags{gap:8px}
+.cap-tags span{display:inline-flex;align-items:center}
+/* Hero empty lower-left: proof row in bottom bar */
+.hero-bottom-bar{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hero-proof{letter-spacing:.08em;text-transform:none;font-weight:650}
+/* Logo readable at header size */
+.brand-logo{height:54px}
+.footer-logo img{width:min(240px,56vw)}
+/* Back-to-top: clear of footer/content, subtle */
+.to-top{right:18px;bottom:18px;width:44px;height:44px;box-shadow:0 10px 26px #0005}
+/* Watermark words: faint, clipped inside section */
+.work-section,.contact-section{overflow:hidden}
+.parallax-word{opacity:.55;-webkit-text-stroke-color:#ffffff10;max-width:100%}
+.parallax-word-contact{-webkit-text-stroke-color:#e3c07814}
+/* Scrollbar: thin, neutral, theme-aware (no gold slab) */
+html{scrollbar-width:thin;scrollbar-color:#8a7a55 transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#8a7a5588;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:#8a7a55}
+html[data-theme="light"]{scrollbar-color:#b3a27c transparent}
+@media(max-width:900px){
+ .hero h1{max-width:94vw}
+ .brand-logo{height:44px}
+ .hero-proof{display:none}
+ .section-pad{padding:52px 0}
 }

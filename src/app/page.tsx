@@ -1,6 +1,6 @@
 import { ArrowUp, ArrowUpRight, Asterisk, Bot, CodeXml, HeartHandshake, Mail, Network, PenTool, Phone, Search, Sparkles, Workflow } from "lucide-react";
 import { Interactions } from "@/components/interactions";
-import { Estimator, FaqSearch, ProductExplorer, RobotMascot } from "@/components/interactive";
+import { Estimator, FaqSearch, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectCard } from "@/components/project-card";
@@ -53,7 +53,7 @@ export default async function Home() {
                 <a className="button button-quiet" href="#lien-he"><T vi="Trao đổi dự án" en="Discuss your project" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
               </div>
             </div>
-            <div className="hero-bottom-bar"><span>01 / KATA STUDIO</span></div>
+            <div className="hero-bottom-bar"><span>01 / KATA STUDIO</span><span className="hero-proof"><T vi="10+ năm kinh nghiệm" en="10+ years experience" /> · <T vi="4 sản phẩm KATA" en="4 KATA products" /> · SaaS / AI / MCP</span></div>
           </div>
         </section>
 
@@ -107,7 +107,6 @@ export default async function Home() {
           <div className="shell">
             <SectionHeading index="05" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} descriptionEn="Products and technology experiments in the KATA ecosystem, focused on SaaS, AI and everyday work tools." label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} description="Các sản phẩm và thử nghiệm công nghệ trong hệ sinh thái KATA, tập trung vào SaaS, AI và công cụ phục vụ công việc hằng ngày." />
             <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
-            <ProductExplorer projects={projects} />
             <p className="section-note"><T vi="Một số sản phẩm đang tiếp tục hoàn thiện. Mỗi liên kết sẽ mở trang dự án trong tab mới." en="Some products are still evolving. Each link opens the project site in a new tab." /></p>
           </div>
         </section>
@@ -163,7 +162,7 @@ export default async function Home() {
                 <a className="repo-card" key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer">
                   <span className="repo-name">{repo.name} <ArrowUpRight size={15} aria-hidden="true" /></span>
                   <span className="repo-desc">{repo.description ?? <T vi={({ "business-page": "Website chính thức của KATA Studio — Next.js, parallax và hiệu năng cao.", portfolio: "Portfolio cá nhân của người sáng lập KATA Studio.", "tts-web": "Công cụ chuyển văn bản thành giọng nói KATA TTS." } as Record<string, string>)[repo.name] ?? "Dự án trong hệ sinh thái KATA Studio."} en={({ "business-page": "Official KATA Studio website — Next.js, parallax and high performance.", portfolio: "Personal portfolio of the KATA Studio founder.", "tts-web": "KATA TTS text-to-speech tool." } as Record<string, string>)[repo.name] ?? "A project in the KATA Studio ecosystem."} />}</span>
-                  <span className="repo-meta">{repo.language ?? "Code"} · ★ {repo.stargazers_count} · <T vi={"Cập nhật " + new Date(repo.updated_at).toLocaleDateString("vi-VN")} en={"Updated " + new Date(repo.updated_at).toLocaleDateString("en-US")} /></span>
+                  <span className="repo-meta">{repo.language ?? "Code"}{repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : ""} · <T vi={"Cập nhật " + new Date(repo.updated_at).toLocaleDateString("vi-VN")} en={"Updated " + new Date(repo.updated_at).toLocaleDateString("en-US")} /></span>
                 </a>
               ))}
             </div>

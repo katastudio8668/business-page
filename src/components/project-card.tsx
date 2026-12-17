@@ -17,7 +17,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="project-meta"><T vi={project.eyebrow} en={project.eyebrowEn} /></div>
         <div className="project-title-row">
           <h3>{project.name}</h3>
-          <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={25} /></span>
+          {project.href ? <span className="project-arrow" aria-hidden="true"><ArrowUpRight size={25} /></span> : null}
         </div>
         <p><T vi={project.description} en={project.descriptionEn} /></p>
         <div className="project-bottom">
