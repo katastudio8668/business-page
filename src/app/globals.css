@@ -2050,3 +2050,45 @@ html[data-theme="dark"] .ws-scene::before{background:linear-gradient(180deg,#fbb
  .ws-scene{right:-2%;bottom:2%;width:min(104vw,calc(56svh*1.35))}
  html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:66% 54% !important}
 }
+
+/* === Hero final: EN billing fit, contrast without scrim seam, solid
+   secondary CTA, balanced empty space, no stray rectangle === */
+/* Seamless scrim: many soft stops, fades fully before the scene so no
+   vertical band/seam is visible behind the headline. */
+html[data-theme="light"] .hero::before{background:linear-gradient(90deg,#fffffffb 0%,#fffffff4 22%,#ffffffe6 34%,#ffffffc9 44%,#ffffff96 52%,#ffffff59 60%,#ffffff26 68%,transparent 78%) !important}
+html[data-theme="dark"] .hero::before{background:linear-gradient(90deg,#04091af8 0%,#04091aee 22%,#04091ad9 34%,#04091ab3 44%,#04091a7a 52%,#04091a40 60%,#04091a1a 68%,transparent 78%) !important}
+.hero h1{text-shadow:0 1px 0 #ffffff99,0 10px 34px #ffffff66}
+html[data-theme="dark"] .hero h1{text-shadow:0 2px 18px #020617cc}
+html[data-theme="light"] .hero .gradient-text{background:linear-gradient(100deg,#7c2d12 0%,#9a3412 48%,#1e40af 108%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+html[data-theme="dark"] .hero .gradient-text{background:linear-gradient(100deg,#fcd34d 0%,#f59e0b 52%,#38bdf8 112%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important}
+.hero-foot p{text-shadow:0 1px 10px #ffffff88}
+html[data-theme="dark"] .hero-foot p{text-shadow:0 1px 12px #020617d9}
+/* Secondary CTA: solid, readable on busy city background in both themes */
+.hero .button-quiet{background:#fffdf6f2 !important;border:1.5px solid #7c4a12 !important;color:#2b1a0c !important;box-shadow:0 10px 26px #0f172a2e;backdrop-filter:none !important}
+.hero .button-quiet:hover{background:#fff7e6 !important;border-color:#9a3412 !important;color:#7c2d12 !important}
+html[data-theme="dark"] .hero .button-quiet{background:#0b1226f2 !important;border-color:#fbbf24 !important;color:#fef3c7 !important;box-shadow:0 10px 26px #02061780}
+html[data-theme="dark"] .hero .button-quiet:hover{background:#16213d !important;color:#fff !important}
+.hero .button-primary{box-shadow:0 12px 30px #92400e40}
+/* Balanced composition: content block centred as one group (bottom bar
+   no longer pushed away by margin-top:auto leaving a dead lower-left),
+   slightly larger scene/headline to fill the frame. */
+.hero-inner{justify-content:center;gap:0;padding-top:104px;padding-bottom:34px}
+.hero h1{max-width:min(640px,48vw);font-size:clamp(46px,min(5.9vw,10vh),88px) !important;margin:26px 0 22px}
+.hero-foot{max-width:min(580px,44vw) !important}
+.hero-bottom-bar{margin-top:30px;padding:16px 0 0;max-width:min(580px,44vw)}
+.ws-scene{width:min(60vw,940px,calc((100svh - 100px)*1.32))}
+/* Stray rectangle: remove rug trapezoid + dark overlay panel entirely;
+   only the soft elliptical floor shadow remains. */
+.ws-scene::before,html[data-theme="dark"] .ws-scene::before{content:none !important;display:none !important;background:none !important;clip-path:none !important}
+/* EN billing labels are longer: keep them on one line without cutting */
+.bill-head b,.billv-head>b:last-child,.billv-plan b,.billv-list b{white-space:nowrap;overflow:visible;text-overflow:clip}
+.bill-card small{letter-spacing:.02em}
+@media(max-width:900px){
+ .hero-inner{justify-content:flex-start;padding-top:96px;padding-bottom:43vh}
+ .hero h1{max-width:94vw}
+ .hero-foot,.hero-bottom-bar{max-width:94vw !important}
+ .hero-bottom-bar{display:none}
+ html[data-theme="light"] .hero::before{background:linear-gradient(180deg,#fffffffb 0%,#ffffffef 34%,#ffffffb3 52%,#ffffff59 66%,transparent 80%) !important}
+ html[data-theme="dark"] .hero::before{background:linear-gradient(180deg,#04091af8 0%,#04091ae0 34%,#04091a99 52%,#04091a40 66%,transparent 80%) !important}
+ .ws-scene{width:min(104vw,calc(56svh*1.35))}
+}

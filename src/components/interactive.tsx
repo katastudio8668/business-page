@@ -314,17 +314,17 @@ export function RobotMascot() {
       <span className="ws-item ws-monitor-main" aria-hidden="true"><MonitorMainProp /><span className="screen screen-billing">
         <span className="bill-side"><b className="bill-logo">K</b><i /><i /><i className="on" /><i /><i /><i /></span>
         <span className="bill-main">
-          <span className="bill-head"><b>Gói dịch vụ</b><em>Chuyên nghiệp</em></span>
-          <span className="bill-cards"><i className="bill-card"><small>Cơ bản</small><b>$19<small>/tháng</small></b><u /></i><i className="bill-card current"><small>Chuyên nghiệp</small><b>$39<small>/tháng</small></b><u /></i><i className="bill-card"><small>Doanh nghiệp</small><b>$69<small>/tháng</small></b><u /></i></span>
-          <span className="bill-table"><i className="bill-row head"><b>Lịch sử thanh toán</b><b>Kỳ</b><b>Trạng thái</b></i><i className="bill-row"><b>Chuyên nghiệp</b><b>Tháng này</b><em className="paid">Đã thanh toán</em></i><i className="bill-row"><b>Chuyên nghiệp</b><b>Tháng trước</b><em className="paid">Đã thanh toán</em></i></span>
+          <span className="bill-head"><b>{lang === "en" ? "Service plans" : "Gói dịch vụ"}</b><em>{lang === "en" ? "Professional" : "Chuyên nghiệp"}</em></span>
+          <span className="bill-cards"><i className="bill-card"><small>{lang === "en" ? "Basic" : "Cơ bản"}</small><b>$19<small>{lang === "en" ? "/mo" : "/tháng"}</small></b><u /></i><i className="bill-card current"><small>{lang === "en" ? "Professional" : "Chuyên nghiệp"}</small><b>$39<small>{lang === "en" ? "/mo" : "/tháng"}</small></b><u /></i><i className="bill-card"><small>{lang === "en" ? "Business" : "Doanh nghiệp"}</small><b>$69<small>{lang === "en" ? "/mo" : "/tháng"}</small></b><u /></i></span>
+          <span className="bill-table"><i className="bill-row head"><b>{lang === "en" ? "Payment history" : "Lịch sử thanh toán"}</b><b>{lang === "en" ? "Period" : "Kỳ"}</b><b>{lang === "en" ? "Status" : "Trạng thái"}</b></i><i className="bill-row"><b>{lang === "en" ? "Professional" : "Chuyên nghiệp"}</b><b>{lang === "en" ? "This month" : "Tháng này"}</b><em className="paid">{lang === "en" ? "Paid" : "Đã thanh toán"}</em></i><i className="bill-row"><b>{lang === "en" ? "Professional" : "Chuyên nghiệp"}</b><b>{lang === "en" ? "Last month" : "Tháng trước"}</b><em className="paid">{lang === "en" ? "Paid" : "Đã thanh toán"}</em></i></span>
         </span>
       </span></span>
       <span className="ws-item ws-monitor-vertical" aria-hidden="true"><MonitorVerticalProp /><span className="screen screen-billing-v">
-        <span className="billv-head"><b className="bill-logo">K</b><b>Gói dịch vụ</b></span>
-        <i className="billv-plan"><small>Gói hiện tại</small><b>Chuyên nghiệp</b><strong>$39<small>/tháng</small></strong><u /></i>
-        <span className="billv-prices"><i><b>Cơ bản</b><em>$19/tháng</em></i><i className="current"><b>Chuyên nghiệp</b><em>$39/tháng</em></i><i><b>Doanh nghiệp</b><em>$69/tháng</em></i></span>
-        <span className="billv-list"><i><b>Lịch sử thanh toán</b><em className="paid">Đã thanh toán</em></i><i><b>Kỳ tiếp theo</b><em className="due">Sắp tới</em></i></span>
-        <i className="billv-btn">Quản lý gói</i>
+        <span className="billv-head"><b className="bill-logo">K</b><b>{lang === "en" ? "Service plans" : "Gói dịch vụ"}</b></span>
+        <i className="billv-plan"><small>{lang === "en" ? "Current plan" : "Gói hiện tại"}</small><b>{lang === "en" ? "Professional" : "Chuyên nghiệp"}</b><strong>$39<small>{lang === "en" ? "/mo" : "/tháng"}</small></strong><u /></i>
+        <span className="billv-prices"><i><b>{lang === "en" ? "Basic" : "Cơ bản"}</b><em>$19{lang === "en" ? "/mo" : "/tháng"}</em></i><i className="current"><b>{lang === "en" ? "Professional" : "Chuyên nghiệp"}</b><em>$39{lang === "en" ? "/mo" : "/tháng"}</em></i><i><b>{lang === "en" ? "Business" : "Doanh nghiệp"}</b><em>$69{lang === "en" ? "/mo" : "/tháng"}</em></i></span>
+        <span className="billv-list"><i><b>{lang === "en" ? "Payment history" : "Lịch sử thanh toán"}</b><em className="paid">{lang === "en" ? "Paid" : "Đã thanh toán"}</em></i><i><b>{lang === "en" ? "Next period" : "Kỳ tiếp theo"}</b><em className="due">{lang === "en" ? "Upcoming" : "Sắp tới"}</em></i></span>
+        <i className="billv-btn">{lang === "en" ? "Manage plan" : "Quản lý gói"}</i>
       </span></span>
       <span className="ws-item ws-cpu" aria-hidden="true"><PcProp /></span>
       <span className="ws-item ws-macbook" aria-hidden="true"><MacbookProp /><span className="screen screen-terminal screen-laptop-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
