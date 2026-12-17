@@ -44,15 +44,25 @@ export function Interactions() {
     // the module); scrolling to one makes the same robo jump there with the
     // sprite jump cycle, land, then play that section's action. Scrolling
     // back reverses the trip. No second guide figure exists in the DOM.
+    // The trip follows the seam between the two sections in document
+    // coordinates (so it moves with the page while scrolling instead of
+    // drifting over copy in viewport coordinates): hop to the boundary
+    // lane, traverse it shrunk with feet on the seam, then settle into the
+    // anchor. While jumping the robo sits behind section copy (CSS
+    // z-index) and is clipped at the boundary, so it never covers text;
+    // only the landed action pose rises above the scene.
     const guide = document.querySelector<HTMLElement>(".guide-robo");
     const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-guide-anchor]"));
     if (guide && anchors.length) {
       let current: string | null = null;
       let jumping = false;
       let raf = 0;
+      let jumpRaf = 0;
       const place = (rect: DOMRect) => {
         guide.style.width = `${rect.width}px`;
         guide.style.height = `${rect.height}px`;
+        guide.style.clipPath = "";
+        guide.style.opacity = "";
         guide.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
       };
       const visibleAnchors = () => anchors
@@ -69,28 +79,80 @@ export function Interactions() {
         current = id;
         guide.dataset.state = "jumping";
         guide.dataset.action = "jump";
-        place(rect);
-        if (reduced || typeof guide.animate !== "function") { playAction(id); return; }
+        if (reduced) { place(rect); playAction(id); return; }
         jumping = true;
-        const startX = wasHidden ? rect.left - Math.min(340, innerWidth * .35) : from.left;
-        const startY = wasHidden ? rect.top + Math.min(260, innerHeight * .35) : from.top;
-        const midX = (startX + rect.left) / 2;
-        const peakY = Math.min(startY, rect.top) - Math.max(120, Math.abs(rect.left - startX) * .28);
-        const anim = guide.animate([
-          { transform: `translate3d(${startX}px, ${startY}px, 0)`, opacity: wasHidden ? 0 : 1 },
-          { transform: `translate3d(${startX + (rect.left - startX) * .18}px, ${startY + 10}px, 0)`, opacity: 1, offset: .18 },
-          { transform: `translate3d(${midX}px, ${peakY}px, 0)`, opacity: 1, offset: .55 },
-          { transform: `translate3d(${rect.left}px, ${rect.top + 8}px, 0)`, opacity: 1, offset: .88 },
-          { transform: `translate3d(${rect.left}px, ${rect.top}px, 0)`, opacity: 1 },
-        ], { duration: 980, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
-        anim.finished.catch(() => undefined).then(() => {
+        // Document-space feet points: the path is glued to the page, so
+        // continued scrolling cannot drag the robo across the copy and the
+        // landing needs no corrective snap.
+        const scrollX = window.scrollX;
+        const scrollY = window.scrollY;
+        const targetFeet = { x: rect.left + scrollX + rect.width / 2, y: rect.bottom + scrollY };
+        const targetEl = anchors.find(el => el.dataset.guideAnchor === id);
+        const section = targetEl?.closest("section")?.getBoundingClientRect();
+        // The shared Connect/Philosophy boundary: Connect's bottom edge is
+        // Philosophy's top edge, whichever side the robo is heading to.
+        const seamY = section
+          ? (id === "contact" ? section.bottom : section.top) + scrollY
+          : targetFeet.y;
+        const laneScale = .58;
+        const startFeet = wasHidden
+          ? { x: targetFeet.x - 190, y: seamY }
+          : { x: from.left + scrollX + from.width / 2, y: from.bottom + scrollY };
+        const startScale = wasHidden ? laneScale : from.width / rect.width;
+        guide.style.width = `${rect.width}px`;
+        guide.style.height = `${rect.height}px`;
+        const easeInOut = (t: number) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+        const duration = 980;
+        let start: number | undefined;
+        const frame = (now: number) => {
+          start ??= now;
+          const t = Math.min(1, (now - start) / duration);
+          // Three clear phases: hop onto the seam lane, traverse it with
+          // two small hops (feet returning to the boundary line), settle.
+          let feetX: number;
+          let feetY: number;
+          let scale: number;
+          if (t < .18) {
+            const p = easeInOut(t / .18);
+            feetX = startFeet.x;
+            feetY = lerp(startFeet.y, seamY, p) - Math.sin(p * Math.PI) * 54;
+            scale = lerp(startScale, laneScale, p);
+          } else if (t < .75) {
+            const p = easeInOut((t - .18) / .57);
+            feetX = lerp(startFeet.x, targetFeet.x, p);
+            feetY = seamY - Math.abs(Math.sin(p * Math.PI * 2)) * 22;
+            scale = laneScale;
+          } else {
+            const p = easeInOut((t - .75) / .25);
+            feetX = targetFeet.x;
+            feetY = lerp(seamY, targetFeet.y, p) - Math.sin(p * Math.PI) * 64;
+            scale = lerp(laneScale, 1, p);
+          }
+          const viewFeetX = feetX - window.scrollX;
+          const viewFeetY = feetY - window.scrollY;
+          // transform-origin is the feet (50% 100%), so scaling shrinks the
+          // robo onto the seam instead of floating it off the boundary.
+          guide.style.transform = `translate3d(${viewFeetX - rect.width / 2}px, ${viewFeetY - rect.height}px, 0) scale(${scale})`;
+          guide.style.opacity = wasHidden ? String(Math.min(1, t / .15)) : "1";
+          // Boundary clip: heading down into Philosophy, nothing of the
+          // robo (shadow included) spills below the seam while travelling;
+          // it sinks behind the boundary and reappears landed in the scene.
+          // Heading up, the Philosophy section itself (z-index above the
+          // jumping robo) clips the part still below the seam.
+          const seamViewY = seamY - window.scrollY;
+          guide.style.clipPath = id === "philosophy"
+            ? `inset(0 0 ${Math.max(0, viewFeetY - seamViewY)}px 0)`
+            : "";
+          if (t < 1) { jumpRaf = requestAnimationFrame(frame); return; }
+          jumpRaf = 0;
           jumping = false;
-          anim.cancel();
           const target = anchors.find(el => el.dataset.guideAnchor === current);
           if (target) place(target.getBoundingClientRect());
           playAction(id);
           schedule();
-        });
+        };
+        jumpRaf = requestAnimationFrame(frame);
       };
       const update = () => {
         raf = 0;
@@ -100,6 +162,8 @@ export function Interactions() {
             current = null;
             guide.dataset.state = "hidden";
             guide.dataset.action = "idle";
+            guide.style.clipPath = "";
+            guide.style.opacity = "";
           }
           return;
         }
@@ -117,6 +181,7 @@ export function Interactions() {
         window.removeEventListener("scroll", schedule);
         window.removeEventListener("resize", schedule);
         if (raf) cancelAnimationFrame(raf);
+        if (jumpRaf) cancelAnimationFrame(jumpRaf);
       });
     }
 

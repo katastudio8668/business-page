@@ -3621,8 +3621,14 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 @media(max-width:900px){.guide-robo-anchor-philosophy{left:8px;width:min(84vw,256px);height:min(98vw,300px)}}
 /* Philosophy props are inside the push sprite now; keep the scene box only. */
 .philosophy-block,.philosophy-foundation,.philosophy-robo-trail,.philosophy-robo-spark,.philosophy-robo-ground{display:none}
-.guide-robo{position:fixed;left:0;top:0;z-index:60;width:256px;height:300px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform}
+.guide-robo{position:fixed;left:0;top:0;z-index:60;width:256px;height:300px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform;transform-origin:50% 100%}
 .guide-robo[data-state="jumping"],.guide-robo[data-state="landed"]{opacity:1;visibility:visible}
+/* Travelling robo never covers copy: it drops behind the Connect text
+   shell (same z-index, later in the DOM) and behind the Philosophy
+   section (z-index:2), whose top edge clips it at the boundary while it
+   crosses. JS adds a matching clip-path below the seam heading down.
+   Landed, it rises back above its empty scene to play the action. */
+.guide-robo[data-state="jumping"]{z-index:1}
 .guide-robo-sprite{position:absolute;inset:0;background-image:url("/images/guide-robo-actions-sprite.svg");background-size:800% 300%;background-position:0% 0%;background-repeat:no-repeat;filter:drop-shadow(0 18px 22px #00000055)}
 .guide-robo-shadow{position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#00000066,transparent 70%)}
 .guide-robo[data-action="jump"] .guide-robo-sprite{animation:kata-guide-sprite .98s steps(7,jump-none) both}

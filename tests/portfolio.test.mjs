@@ -559,7 +559,18 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(css, /background-size:800% 300%/);
   assert.match(interactions, /data-guide-anchor/);
   assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "push"/);
-  assert.match(interactions, /guide\.animate/);
+  // Transition path: document-space seam lane (hop to the boundary,
+  // traverse it shrunk with feet on the seam, settle), never the old
+  // viewport parabola that drifted over copy while scrolling.
+  assert.doesNotMatch(interactions, /peakY|guide\.animate/);
+  assert.match(interactions, /const seamY = section/);
+  assert.match(interactions, /const laneScale = \.58/);
+  assert.match(interactions, /feetY = seamY - Math\.abs\(Math\.sin\(p \* Math\.PI \* 2\)\) \* 22/);
+  assert.match(interactions, /guide\.style\.clipPath = id === "philosophy"/);
+  // While jumping the robo is behind section copy and clipped by the
+  // Philosophy boundary; feet-origin scaling keeps it on the seam.
+  assert.match(css, /\.guide-robo\[data-state="jumping"\]\{z-index:1\}/);
+  assert.match(css, /\.guide-robo\{[^}]*transform-origin:50% 100%\}/);
   // Polished sprite: 256x300 cells, anchors keep that ratio (no stretch),
   // jump-none holds all 8 frames equally incl. the final pose.
   assert.match(css, /\.guide-robo-anchor-philosophy\{left:54px;bottom:18px;width:256px;height:300px\}/);
