@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Pointer and counter micro-interactions inspired by common CodePen patterns
- * (magnetic buttons, cursor spotlight, tilt cards, count-up stats),
+ * (magnetic buttons, cursor spotlight, count-up stats),
  * reimplemented with transform/opacity only and full reduced-motion guards.
  */
 export function Interactions() {
@@ -169,22 +169,17 @@ export function Interactions() {
       });
     });
 
-    // Tilt + spotlight position for cards and rows.
-    document.querySelectorAll<HTMLElement>(".project-card, .process-card, .capability, .founder-proof article").forEach(el => {
-      const tilt = el.classList.contains("project-card") || el.classList.contains("process-card");
+    // Spotlight position for rows/cards. Cards stay flat on hover: their
+    // feedback is the neon border/glow in CSS, never a 3D tilt.
+    document.querySelectorAll<HTMLElement>(".process-card, .capability, .founder-proof article").forEach(el => {
       const onMove = (event: PointerEvent) => {
         const rect = el.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width;
         const py = (event.clientY - rect.top) / rect.height;
         el.style.setProperty("--mx", `${px * 100}%`);
         el.style.setProperty("--my", `${py * 100}%`);
-        if (tilt) {
-          const rotateX = (0.5 - py) * 5;
-          const rotateY = (px - 0.5) * 6;
-          el.style.transform = `perspective(950px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        }
       };
-      const onLeave = () => { el.style.transform = ""; };
+      const onLeave = () => {};
       el.addEventListener("pointermove", onMove);
       el.addEventListener("pointerleave", onLeave);
       cleanups.push(() => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState} from "react";
-import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Plus, Search, X } from "lucide-react";
 import { site } from "@/config/site";
 import { useLang } from "@/components/preferences";
 import { DeskProp, KeyboardProp, LampProp, MacbookProp, MonitorMainProp, MonitorVerticalProp, MouseProp, PcProp, PhoneProp } from "@/components/hero-props";
@@ -137,26 +137,48 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
   const visible = normalized
     ? faqs.filter(item => fold(`${item.question} ${item.answer} ${item.questionEn ?? ""} ${item.answerEn ?? ""}`).includes(normalized))
     : faqs;
+  const topics = lang === "en" ? ["Cost", "AI", "Handover"] : ["Chi phí", "AI", "Bàn giao"];
   return (
-    <div>
-      <label className="faq-search">
-        <Search size={18} aria-hidden="true" />
-        <input
-          type="search"
-          value={query}
-          onChange={event => setQuery(event.target.value)}
-          placeholder={lang === "en" ? "Search: cost, AI, handover…" : "Tìm câu hỏi: chi phí, AI, bàn giao…"}
-          aria-label={lang === "en" ? "Search frequently asked questions" : "Tìm trong câu hỏi thường gặp"}
-        />
-        <span aria-live="polite">{visible.length}/{faqs.length}</span>
-      </label>
+    <div className="faq-layout">
+      <aside className="faq-panel">
+        <span className="faq-panel-kicker">{lang === "en" ? "QUICK FIND" : "TÌM NHANH"}</span>
+        <strong>{lang === "en" ? "What do you need to know?" : "Bạn đang băn khoăn điều gì?"}</strong>
+        <label className="faq-search">
+          <Search size={18} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={event => setQuery(event.target.value)}
+            placeholder={lang === "en" ? "Search questions…" : "Tìm câu hỏi…"}
+            aria-label={lang === "en" ? "Search frequently asked questions" : "Tìm trong câu hỏi thường gặp"}
+          />
+          {query ? (
+            <button type="button" className="faq-clear" onClick={() => setQuery("")} aria-label={lang === "en" ? "Clear search" : "Xóa tìm kiếm"}>
+              <X size={16} aria-hidden="true" />
+            </button>
+          ) : null}
+        </label>
+        <div className="faq-topics" aria-label={lang === "en" ? "Popular topics" : "Chủ đề phổ biến"}>
+          {topics.map(topic => (
+            <button type="button" key={topic} className={query === topic ? "is-active" : undefined} onClick={() => setQuery(query === topic ? "" : topic)}>{topic}</button>
+          ))}
+        </div>
+        <span className="faq-count" aria-live="polite">{visible.length}/{faqs.length} {lang === "en" ? "questions" : "câu hỏi"}</span>
+      </aside>
       <div className="faq-list">
-        {visible.map(item => (
-          <details className="faq-item" key={item.question} open={normalized.length > 0}>
-            <summary>{lang === "en" && item.questionEn ? item.questionEn : item.question}<span aria-hidden="true"><Plus size={26} /></span></summary>
-            <p>{lang === "en" && item.answerEn ? item.answerEn : item.answer}</p>
-          </details>
-        ))}
+        {visible.map(item => {
+          const index = faqs.indexOf(item);
+          return (
+            <details className="faq-item" key={item.question} open={normalized.length > 0}>
+              <summary>
+                <span className="faq-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="faq-question">{lang === "en" && item.questionEn ? item.questionEn : item.question}</span>
+                <span className="faq-toggle" aria-hidden="true"><Plus size={20} /></span>
+              </summary>
+              <p>{lang === "en" && item.answerEn ? item.answerEn : item.answer}</p>
+            </details>
+          );
+        })}
         {visible.length === 0 ? (
           <p className="faq-empty">{lang === "en" ? <>No answer for “{query}” yet. Send your question to <a href={`mailto:${site.email}`}>{site.email}</a>.</> : <>Chưa có câu trả lời cho “{query}”. Gửi câu hỏi qua <a href={`mailto:${site.email}`}>{site.email}</a> nhé.</>}</p>
         ) : null}

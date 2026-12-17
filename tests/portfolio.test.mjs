@@ -238,3 +238,63 @@ test("project gallery grid uses named uneven areas without sibling dimming", () 
   assert.match(css, /\.project-linked:hover \.project-art,[\s\S]*?clip-path:inset\(12px 12px 0 12px round 24px 24px 0 0\)/);
   assert.match(css, /\.project-grid:hover \.project-card:not\(:hover\)\{filter:none !important;opacity:1\}/);
 });
+
+test("project cards use flat per-card neon hover without tilt", () => {
+  const css = read("src/app/globals.css");
+  const interactions = read("src/components/interactions.tsx");
+  // Tilt is gone from JS entirely; cards never rotate toward the pointer.
+  assert.doesNotMatch(interactions, /rotateX|rotateY|perspective\(950px\)/);
+  assert.doesNotMatch(interactions, /const tilt/);
+  // Same neon language as buttons: orbit runner + tube glow + underglow.
+  assert.match(css, /\.project-card::before\{[^}]*conic-gradient\(from var\(--cta-angle\)[^}]*var\(--card-neon\)/);
+  assert.match(css, /\.project-card:hover::before,\.project-linked:focus-visible::before\{opacity:1;animation:cta-orbit 1\.8s linear infinite\}/);
+  assert.match(css, /\.project-card::after\{[^}]*radial-gradient\(ellipse at center,color-mix\(in srgb,var\(--card-neon\)/);
+  assert.match(css, /\.project-card:hover,\.project-linked:focus-visible\{\s*transform:none;\s*border-color:var\(--card-neon\);/);
+  // Every one of the eight cards owns a distinct neon colour.
+  const colours = [...css.matchAll(/\.project-card:nth-child\((\d)\)\{--card-neon:(#[0-9a-f]{6});/gi)]
+    .map(([, , colour]) => colour.toLowerCase());
+  assert.equal(colours.length, 8);
+  assert.equal(new Set(colours).size, 8);
+});
+
+test("philosophy mark is a professional drafting compass, not a sparkle", () => {
+  const page = read("src/app/page.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(page, /DraftingCompass/);
+  assert.match(page, /className="philosophy-mark"[^>]*><DraftingCompass size=\{42\} strokeWidth=\{1\.35\}/);
+  assert.doesNotMatch(page, /Sparkles|className="sparkle"/);
+  assert.match(css, /\.philosophy-mark\{[^}]*border-radius:50%;[^}]*box-shadow:/);
+});
+
+test("remaining sections use compact copy and spacing", () => {
+  const page = read("src/app/page.tsx");
+  const data = read("src/data/portfolio.ts");
+  const css = read("src/app/globals.css");
+  assert.match(css, /\.section-pad\{padding:clamp\(46px,5\.2vw,72px\) 0\}/);
+  assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
+  assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:14px\}/);
+  assert.match(css, /\.stack-tags\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:10px\}/);
+  assert.match(css, /\.faq-item summary\{min-height:54px;padding:13px 4px/);
+  assert.match(page, /Hiểu đúng bài toán, thiết kế trải nghiệm/);
+  assert.match(page, /Phạm vi rõ, tiến độ minh bạch/);
+  assert.doesNotMatch(page, /Chúng tôi tập trung vào việc hiểu đúng nhu cầu kinh doanh/);
+  assert.match(data, /Dashboard, biểu mẫu, báo cáo và phân quyền trong một luồng thống nhất/);
+  assert.doesNotMatch(data, /Chuyển quy trình giấy và thao tác rời rạc/);
+});
+
+test("FAQ is a search rail with numbered answer cards", () => {
+  const interactive = read("src/components/interactive.tsx");
+  const data = read("src/data/portfolio.ts");
+  const css = read("src/app/globals.css");
+  assert.match(interactive, /className="faq-layout"/);
+  assert.match(interactive, /className="faq-panel"/);
+  assert.match(interactive, /className="faq-topics"/);
+  assert.match(interactive, /className="faq-number"/);
+  assert.match(interactive, /className="faq-toggle"/);
+  assert.match(interactive, /className="faq-clear"/);
+  assert.match(css, /\.faq-layout\{display:grid;grid-template-columns:minmax\(250px,\.72fr\) minmax\(0,1\.65fr\)/);
+  assert.match(css, /\.faq-item\[open\]\{[^}]*box-shadow:[^}]*inset 3px 0 0 var\(--accent\)/);
+  assert.match(css, /\.faq-item summary\{\s*display:grid;grid-template-columns:42px minmax\(0,1fr\) 38px/);
+  assert.match(data, /Bắt đầu dự án thế nào\?/);
+  assert.doesNotMatch(data, /Bắt đầu một dự án với KATA Studio như thế nào\?/);
+});
