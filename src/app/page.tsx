@@ -108,7 +108,7 @@ export default async function Home() {
 
         <section className="estimator-section section-pad" id="uoc-luong">
           <div className="shell">
-            <SectionHeading index="03B" labelEn="PROJECT ESTIMATOR" titleEn={"How long will\nyour project take?"} descriptionEn="Pick a project type, features and scale — get a time estimate, complexity score and a ready-to-send brief for KATA Studio." label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} description="Chọn loại dự án, tính năng và quy mô — hệ thống ước lượng thời gian, độ phức tạp và tạo sẵn brief để gửi cho KATA Studio." />
+            <SectionHeading index="04" labelEn="PROJECT ESTIMATOR" titleEn={"How long will\nyour project take?"} descriptionEn="Pick a project type, features and scale — get a time estimate, complexity score and a ready-to-send brief for KATA Studio." label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} description="Chọn loại dự án, tính năng và quy mô — hệ thống ước lượng thời gian, độ phức tạp và tạo sẵn brief để gửi cho KATA Studio." />
             <Estimator />
           </div>
         </section>
@@ -116,7 +116,7 @@ export default async function Home() {
         <section className="work-section section-pad" id="san-pham">
           <div className="parallax-word" aria-hidden="true">KATA</div>
           <div className="shell">
-            <SectionHeading index="04" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} descriptionEn="Products and technology experiments in the KATA ecosystem, focused on SaaS, AI and everyday work tools." label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} description="Các sản phẩm và thử nghiệm công nghệ trong hệ sinh thái KATA, tập trung vào SaaS, AI và công cụ phục vụ công việc hằng ngày." />
+            <SectionHeading index="05" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} descriptionEn="Products and technology experiments in the KATA ecosystem, focused on SaaS, AI and everyday work tools." label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} description="Các sản phẩm và thử nghiệm công nghệ trong hệ sinh thái KATA, tập trung vào SaaS, AI và công cụ phục vụ công việc hằng ngày." />
             <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
             <ProductExplorer projects={projects} />
             <p className="section-note"><T vi="Một số sản phẩm đang tiếp tục hoàn thiện. Mỗi liên kết sẽ mở trang dự án trong tab mới." en="Some products are still evolving. Each link opens the project site in a new tab." /></p>
@@ -125,14 +125,14 @@ export default async function Home() {
 
         <section className="philosophy-section section-pad" aria-label="Triết lý phát triển / Development philosophy">
           <div className="shell philosophy-inner">
-            <div><span className="section-index"><span className="index-dot" /> 05 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote"><span><T vi="“Đơn giản" en="“Simple" /></span> <span><T vi="với người dùng." en="for users." /></span> <span><em><T vi="Vững chắc" en="Solid" /></em></span> <span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
+            <div><span className="section-index"><span className="index-dot" /> 06 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote"><span><T vi="“Đơn giản" en="“Simple" /></span> <span><T vi="với người dùng." en="for users." /></span> <span><em><T vi="Vững chắc" en="Solid" /></em></span> <span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
             <div className="philosophy-aside"><span className="sparkle" aria-hidden="true"><Sparkles size={76} strokeWidth={1.1} /></span><p><T vi="Giải pháp hiệu quả không cần phức tạp hơn mức cần thiết. Kiến trúc tốt giúp doanh nghiệp tự tin khi mở rộng." en="An effective solution need not be more complex than necessary. Good architecture lets a business scale with confidence." /></p></div>
           </div>
         </section>
 
         <section className="journey-section section-pad" id="quy-trinh">
           <div className="shell">
-            <SectionHeading index="06" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} descriptionEn="Transparent communication, clear scope, and validation at every stage." label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} description="Chúng tôi ưu tiên trao đổi minh bạch, làm rõ phạm vi và kiểm chứng giải pháp theo từng giai đoạn." />
+            <SectionHeading index="07" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} descriptionEn="Transparent communication, clear scope, and validation at every stage." label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} description="Chúng tôi ưu tiên trao đổi minh bạch, làm rõ phạm vi và kiểm chứng giải pháp theo từng giai đoạn." />
             <div className="process-grid">
               {process.map((item, index) => { const Icon = processIcons[index]; return <article className="process-card" key={item.id}>
                 <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p>
@@ -143,14 +143,14 @@ export default async function Home() {
 
         <section className="stack-section section-pad" aria-label="Nền tảng công nghệ / Technology stack">
           <div className="shell">
-            <div className="stack-top"><span className="section-index"><span className="index-dot" /> 07 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span><h2 className="stack-title"><T vi="Công cụ là phương tiện. Hiệu quả là mục tiêu." en="Tools are the means. Impact is the goal." /></h2></div>
+            <div className="stack-top"><span className="section-index"><span className="index-dot" /> 08 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span><h2 className="stack-title"><T vi="Công cụ là phương tiện. Hiệu quả là mục tiêu." en="Tools are the means. Impact is the goal." /></h2></div>
             <div className="stack-tags">{tech.map(item => <span key={item}>{item}<Asterisk className="chip-icon" size={14} aria-hidden="true" /></span>)}</div>
           </div>
         </section>
 
         <section className="founder-section section-pad" id="doi-ngu">
           <div className="shell founder-layout">
-            <div><span className="section-index"><span className="index-dot" /> 08 / <T vi="NGƯỜI SÁNG LẬP" en="FOUNDER" /></span><h2><T vi="Được xây dựng trên nền tảng" en="Built on" /> <span><T vi="kinh nghiệm thực chiến." en="battle-tested experience." /></span></h2></div>
+            <div><span className="section-index"><span className="index-dot" /> 09 / <T vi="NGƯỜI SÁNG LẬP" en="FOUNDER" /></span><h2><T vi="Được xây dựng trên nền tảng" en="Built on" /> <span><T vi="kinh nghiệm thực chiến." en="battle-tested experience." /></span></h2></div>
             <div className="founder-copy"><p><T vi="KATA Studio được định hướng phát triển bởi" en="KATA Studio is led by" /> <strong>Trần Thành Tài</strong> <T vi="— kỹ sư chuyển đổi số với hơn 10 năm kinh nghiệm biến quy trình thủ công thành nền tảng SaaS, dashboard vận hành và ứng dụng dữ liệu cho doanh nghiệp." en="— a digital transformation engineer with 10+ years turning manual workflows into SaaS platforms, operations dashboards and data applications." /></p><p><T vi="Định hướng của studio là tạo ra những sản phẩm có giá trị sử dụng, kiến trúc dễ bảo trì và trải nghiệm đủ đơn giản để công nghệ thực sự hỗ trợ con người." en="The studio builds products with real utility, maintainable architecture and experiences simple enough for technology to genuinely support people." /></p>
               <div className="founder-links">
                 <a href={site.founderPortfolio} className="text-link" target="_blank" rel="noopener noreferrer"><T vi="Xem hồ sơ người sáng lập" en="View founder profile" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
@@ -168,7 +168,7 @@ export default async function Home() {
         {repos.length > 0 ? (
         <section className="github-section section-pad" aria-label="Hoạt động GitHub gần đây / Recent GitHub activity">
           <div className="shell">
-            <SectionHeading index="08B" labelEn="NOW BUILDING" titleEn={"Recent activity\non GitHub."} descriptionEn="Live data from KATA Studio on GitHub, refreshed hourly — proof the products keep evolving." label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} description="Dữ liệu trực tiếp từ GitHub của KATA Studio, cập nhật mỗi giờ — bằng chứng sản phẩm đang được phát triển liên tục." />
+            <SectionHeading index="10" labelEn="NOW BUILDING" titleEn={"Recent activity\non GitHub."} descriptionEn="Live data from KATA Studio on GitHub, refreshed hourly — proof the products keep evolving." label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} description="Dữ liệu trực tiếp từ GitHub của KATA Studio, cập nhật mỗi giờ — bằng chứng sản phẩm đang được phát triển liên tục." />
             <div className="repo-grid">
               {repos.map(repo => (
                 <a className="repo-card" key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer">
@@ -184,7 +184,7 @@ export default async function Home() {
 
         <section className="faq-section section-pad" id="hoi-dap">
           <div className="shell">
-            <SectionHeading index="09" labelEn="FAQ" titleEn={"Clear answers\nbefore we start."} descriptionEn="Questions businesses usually ask before digitizing operations or building a new product with KATA Studio." label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} description="Những câu hỏi doanh nghiệp thường đặt ra trước khi số hóa quy trình hoặc xây dựng sản phẩm mới cùng KATA Studio." />
+            <SectionHeading index="11" labelEn="FAQ" titleEn={"Clear answers\nbefore we start."} descriptionEn="Questions businesses usually ask before digitizing operations or building a new product with KATA Studio." label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} description="Những câu hỏi doanh nghiệp thường đặt ra trước khi số hóa quy trình hoặc xây dựng sản phẩm mới cùng KATA Studio." />
             <FaqSearch faqs={faqs} />
           </div>
         </section>

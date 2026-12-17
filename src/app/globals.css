@@ -1595,3 +1595,41 @@ html[data-theme="light"] .hero-bg{filter:none !important;opacity:1 !important}
  .hero::before{background:linear-gradient(180deg,#fffffff5 0%,#ffffffd9 48%,transparent 74%) !important}
  .hero h1{max-width:92vw}
 }
+
+/* === Release QA: hero scene visible, scrim left only, whole-page polish === */
+.hero{background:#dbeafe}
+.hero-atmosphere{z-index:1}
+.hero-bg{z-index:0}
+.ws-scene{z-index:3;width:min(64vw,980px);right:-1%;bottom:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#fffffff5 0%,#ffffffdf 30%,#ffffff73 44%,transparent 58%) !important}
+.hero-inner{z-index:4;position:relative}
+.hero h1{max-width:min(600px,46vw)}
+.hero-foot{max-width:min(540px,42vw) !important}
+html[data-theme="dark"] .hero-bg{filter:brightness(.86) saturate(.96) !important}
+html[data-theme="light"] .hero-bg{filter:none !important}
+html[data-theme="dark"] .hero::before{background:linear-gradient(90deg,#fffffff2 0%,#ffffffd6 30%,#ffffff5c 44%,transparent 58%) !important}
+.depth-chip,.parallax-orb,.particle-sphere,.chrono-clock,.hero-orbit,.hero-stars{display:none !important}
+.section-pad{padding:clamp(72px,9vw,132px) 0}
+.section-heading{margin-bottom:clamp(40px,5vw,72px)}
+.project-card{height:100%}
+.project-info{min-height:220px}
+.capability{grid-template-columns:64px 1fr;gap:24px}
+.contact-section h2{font-size:clamp(52px,8.5vw,132px)}
+.footer-inner{flex-wrap:wrap}
+.footer-logo img{width:min(220px,52vw);height:auto}
+@media(max-width:900px){
+ .hero{height:auto;min-height:100svh;max-height:none;background:#dbeafe}
+ .hero-inner{min-height:100svh;padding-top:104px;padding-bottom:46vh;justify-content:flex-start}
+ .hero h1{max-width:94vw;font-size:clamp(40px,11vw,58px) !important}
+ .hero-foot{max-width:94vw !important}
+ .hero::before{background:linear-gradient(180deg,#fffffff7 0%,#ffffffdf 42%,#ffffff40 62%,transparent 76%) !important}
+ .ws-scene{width:112vw;right:-8%;bottom:0}
+ .hero-bg{background-position:68% 50% !important}
+ .hero-bottom-bar{display:none}
+ .shell{width:calc(100% - 40px)}
+ .section-heading{grid-template-columns:1fr;gap:18px}
+ .intro-layout,.philosophy-inner{grid-template-columns:1fr;gap:40px}
+ .capability{grid-template-columns:44px 1fr}
+ .contact-direct{flex-direction:column;align-items:flex-start;gap:18px}
+}
+@media(max-width:480px){.hero-inner{padding-bottom:40vh}.ws-scene{width:124vw;right:-14%}.button{width:100%;justify-content:center}}
