@@ -12,8 +12,8 @@
     "safari >= 16.4"
   ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/prepare-fonts.mjs && next dev",
+    "build": "node scripts/prepare-fonts.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

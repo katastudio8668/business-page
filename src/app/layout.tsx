@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Playfair_Display } from "next/font/google";
-
-const sans = Be_Vietnam_Pro({ subsets: ["vietnamese", "latin"], weight: ["400", "500", "600", "700", "800", "900"], variable: "--font-sans", display: "swap" });
-const serif = Playfair_Display({ subsets: ["vietnamese", "latin"], style: ["italic"], weight: ["500", "600"], variable: "--font-serif", display: "swap" });
 import { site } from "@/config/site";
+import "./fonts.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -41,7 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     contactPoint: { "@type": "ContactPoint", contactType: "business inquiries", email: site.email, telephone: site.phone, availableLanguage: ["vi", "en"] },
   };
   return (
-    <html lang="vi" data-theme="dark" data-lang="vi" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
+    <html lang="vi" data-theme="dark" data-lang="vi" suppressHydrationWarning>
       <head>
         <link rel="preload" as="image" href="/images/robot-anime-turn-sprite.svg" fetchPriority="high" />
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('kata-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var p=document.createElement('link');p.rel='preload';p.as='image';p.href=t==='light'?'/images/room-day.svg':'/images/room-night.svg';p.fetchPriority='high';document.head.appendChild(p);var l=localStorage.getItem('kata-lang');if(l!=='en'&&l!=='vi')l='vi';document.documentElement.dataset.lang=l;document.documentElement.lang=l;var syncTitle=function(){document.title=l==='en'?'KATA Studio | Software, AI & Digital Transformation':'KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số';};syncTitle();document.addEventListener('DOMContentLoaded',syncTitle,{once:true});}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.lang='vi';document.documentElement.lang='vi';document.title='KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số';}" }} />

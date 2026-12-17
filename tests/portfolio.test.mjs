@@ -11,6 +11,23 @@ test("Vietnamese-first business sections", () => {
   assert.match(page, /KATA Studio/);
   assert.match(read("src/app/layout.tsx"), /lang="vi"/);
 });
+test("fonts are self-hosted without the Turbopack Google loader", () => {
+  const layout = read("src/app/layout.tsx");
+  const fonts = read("src/app/fonts.css");
+  const packageJson = JSON.parse(read("package.json"));
+  const encoded = JSON.parse(read("src/fonts/fonts.b64.json"));
+
+  assert.doesNotMatch(layout, /next\/font\/google|Playfair_Display|Be_Vietnam_Pro/);
+  assert.match(layout, /import "\.\/fonts\.css";/);
+  assert.match(fonts, /font-family: "Playfair Display";[\s\S]*?font-weight: 500 600;/);
+  assert.match(fonts, /playfair-display-italic-vietnamese\.woff2/);
+  assert.match(fonts, /be-vietnam-pro-900-vietnamese\.woff2/);
+  assert.doesNotMatch(fonts, /U\+\?\?/);
+  assert.equal(Object.keys(encoded).length, 21);
+  assert.match(packageJson.scripts.build, /^node scripts\/prepare-fonts\.mjs && next build$/);
+  assert.match(read("scripts/prepare-fonts.mjs"), /wOF2/);
+});
+
 test("no personal portfolio hero", () => {
   const page = read("src/app/page.tsx");
   assert.doesNotMatch(page, /I turn complex|I'm Tài Trần|SELECTED WORK/);
