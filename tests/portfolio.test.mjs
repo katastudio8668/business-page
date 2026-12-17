@@ -328,10 +328,10 @@ test("remaining sections use compact copy and spacing", () => {
   assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:14px\}/);
   assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:10px/);
   assert.match(css, /\.faq-item summary\{min-height:54px;padding:13px 4px/);
-  assert.match(page, /Hiểu đúng bài toán, thiết kế trải nghiệm/);
-  assert.match(page, /Phạm vi rõ, tiến độ minh bạch/);
+  assert.doesNotMatch(page, /Hiểu đúng bài toán, thiết kế trải nghiệm/);
+  assert.doesNotMatch(page, /Phạm vi rõ, tiến độ minh bạch/);
   assert.doesNotMatch(page, /Chúng tôi tập trung vào việc hiểu đúng nhu cầu kinh doanh/);
-  assert.match(data, /Dashboard, biểu mẫu, báo cáo và phân quyền trong một luồng thống nhất/);
+  assert.match(data, /Dashboard, báo cáo, phân quyền — một luồng thống nhất/);
   assert.doesNotMatch(data, /Chuyển quy trình giấy và thao tác rời rạc/);
 });
 
@@ -455,4 +455,25 @@ test("Auvenir and Deloitte use supplied audit workspace images", () => {
     assert.match(asset, /^<svg[^>]+width="1199" height="675"[^>]*><image[^>]+href="data:image\/webp;base64,/);
     assert.ok(asset.length < 200_000, `${file} stays under 200KB`);
   }
+});
+
+test("content diet: headings stand alone, cards keep one short line, sections have own effects", () => {
+  const page = read("src/app/page.tsx");
+  const css = read("src/app/globals.css");
+  const interactions = read("src/components/interactions.tsx");
+  // No description paragraph repeating each section title.
+  assert.doesNotMatch(page, /<SectionHeading[^>]*description=/);
+  assert.doesNotMatch(page, /cap-tags/);
+  // Card copy is clamped to two lines; tags stay on one row.
+  assert.match(css, /\.project-info>p\{display:-webkit-box;-webkit-line-clamp:2/);
+  assert.match(css, /\.project-bottom\{flex-wrap:nowrap;overflow:hidden/);
+  // Per-section effects: ambient glows, spotlights, process connector.
+  assert.match(css, /\.intro-section,\.estimator-section,\.journey-section,\.github-section\{\s*background-image:radial-gradient/);
+  assert.match(css, /\.intro-stats>li:hover\{transform:translateY\(-4px\)/);
+  assert.match(css, /\.process-grid::before\{content:"";position:absolute;top:38px/);
+  assert.match(css, /\.repo-card:hover::before\{opacity:1\}/);
+  assert.match(css, /\.faq-item:hover::before\{opacity:1\}/);
+  assert.match(interactions, /\.intro-stats > li, \.repo-card, \.tech-tile, \.faq-item, \.estimator-result/);
+  // Reduced-motion guard for the new layer.
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\s*\.intro-stats>li,\.cap-ico,\.process-ico/);
 });

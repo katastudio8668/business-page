@@ -210,7 +210,7 @@ export function Estimator() {
           </button>
           <span className="sr-only" role="status">{copyState === "copied" ? L("Brief đã được sao chép", "Brief copied") : copyState === "failed" ? L("Không sao chép được brief", "Could not copy the brief") : ""}</span>
         </div>
-        <p className="estimator-note">{L("Tính theo nhịp code with AI: MVP cắt phạm vi để ra siêu nhanh; bản chuẩn và quy mô mở rộng cộng thêm nhiều thời gian review code, kiểm thử và hardening cẩn thận. Phạm vi và chi phí chính xác được chốt sau bước tìm hiểu bài toán.", "Timed for coding with AI: an MVP trims scope to ship super fast, while production-ready and at-scale builds add substantial time for careful code review, testing and hardening. Exact scope and cost are confirmed after discovery.")}</p>
+        <p className="estimator-note">{L("Theo nhịp code with AI. Bản chuẩn/mở rộng cộng thời gian review, kiểm thử và hardening.", "Timed for coding with AI. Larger builds add review, testing and hardening.")}</p>
       </div>
     </div>
   );

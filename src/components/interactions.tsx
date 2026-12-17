@@ -171,7 +171,7 @@ export function Interactions() {
 
     // Spotlight position for rows/cards. Cards stay flat on hover: their
     // feedback is the neon border/glow in CSS, never a 3D tilt.
-    document.querySelectorAll<HTMLElement>(".process-card, .capability, .founder-proof article").forEach(el => {
+    document.querySelectorAll<HTMLElement>(".process-card, .capability, .founder-proof article, .intro-stats > li, .repo-card, .tech-tile, .faq-item, .estimator-result").forEach(el => {
       const onMove = (event: PointerEvent) => {
         const rect = el.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width;

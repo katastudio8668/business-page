@@ -48,7 +48,7 @@ export default async function Home() {
             <div className="eyebrow"><span className="live-dot" /> KATA STUDIO <span className="eyebrow-divider">/</span> <T vi="GIẢI PHÁP CÔNG NGHỆ SỐ" en="DIGITAL SOLUTIONS" /></div>
             <h1 id="hero-title"><span className="hero-line"><T vi="Công nghệ tốt." en="Good technology." /></span>{" "}<span className="hero-line gradient-text"><T vi="Giải pháp đúng." en="Right solutions." /></span>{" "}<span className="hero-line"><em><T vi="Giá trị thật." en="Real value." /></em></span></h1>
             <div className="hero-foot">
-              <p><strong>KATA Studio</strong>{" "}<T vi="đồng hành cùng doanh nghiệp xây dựng phần mềm, số hóa quy trình và ứng dụng AI — từ ý tưởng đầu tiên đến sản phẩm có thể vận hành thực tế." en="partners with businesses to build software, digitize operations and apply AI — from the first idea to a product running in production." /></p>
+              <p><strong>KATA Studio</strong>{" "}<T vi="xây phần mềm, số hóa quy trình và ứng dụng AI — từ ý tưởng đến vận hành thật." en="builds software, digitizes operations and applies AI — from idea to production." /></p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#dich-vu"><T vi="Khám phá giải pháp" en="Explore solutions" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
                 <a className="button button-quiet" href="#lien-he"><T vi="Trao đổi dự án" en="Discuss your project" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
@@ -68,7 +68,7 @@ export default async function Home() {
 
         <section className="intro-section section-pad" id="gioi-thieu" aria-labelledby="intro-title">
           <div className="shell">
-            <SectionHeading id="intro-title" index="02" labelEn="ABOUT US" titleEn={"Not just code.\nWe solve the problem."} descriptionEn="Understand the business. Design the experience. Choose technology that can grow." label="VỀ CHÚNG TÔI" title={"Không chỉ viết code.\nChúng tôi giải quyết bài toán."} description="Hiểu đúng bài toán, thiết kế trải nghiệm và chọn công nghệ đủ sức phát triển." />
+            <SectionHeading id="intro-title" index="02" labelEn="ABOUT US" titleEn={"Not just code.\nWe solve the problem."} label="VỀ CHÚNG TÔI" title={"Không chỉ viết code.\nChúng tôi giải quyết bài toán."} />
             <div className="intro-layout">
               <div className="intro-statement">
                 <p><T vi="Biến những quy trình" en="Turning" />{" "}<span><T vi="phức tạp" en="complex workflows" /></span>{" "}<T vi="thành hệ thống" en="into systems that are" />{" "}<span><T vi="rõ ràng, dễ sử dụng" en="clear, easy to use" /></span>{" "}<T vi="và có thể" en="and built to" />{" "}<span><T vi="phát triển lâu dài." en="grow for the long run." /></span></p>
@@ -86,11 +86,11 @@ export default async function Home() {
 
         <section className="capabilities-section section-pad" id="dich-vu" aria-labelledby="solutions-title">
           <div className="shell">
-            <SectionHeading id="solutions-title" index="03" labelEn="SOLUTIONS" titleEn={"From problem\nto product, together."} descriptionEn="Product thinking plus engineering execution for real operations." label="GIẢI PHÁP" title={"Đồng hành từ\nbài toán đến sản phẩm."} description="Tư duy sản phẩm kết hợp triển khai kỹ thuật cho vận hành thực tế." />
+            <SectionHeading id="solutions-title" index="03" labelEn="SOLUTIONS" titleEn={"From problem\nto product, together."} label="GIẢI PHÁP" title={"Đồng hành từ\nbài toán đến sản phẩm."} />
             <div className="capabilities-list">
               {capabilities.map((item, index) => { const Icon = capabilityIcons[index]; return <article className="capability" key={item.id}>
                 <span className="cap-number">{item.id} /</span>
-                <div><span className="cap-ico" aria-hidden="true"><Icon size={30} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p><div className="cap-tags">{item.tags.map((tag,i) => <span key={tag}><T vi={tag} en={item.tagsEn[i] ?? tag} /></span>)}</div></div>
+                <div><span className="cap-ico" aria-hidden="true"><Icon size={30} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p></div>
               </article>; })}
             </div>
           </div>
@@ -98,7 +98,7 @@ export default async function Home() {
 
         <section className="estimator-section section-pad" id="uoc-luong" aria-labelledby="estimator-title">
           <div className="shell">
-            <SectionHeading id="estimator-title" index="04" labelEn="PROJECT ESTIMATOR" titleEn={"How long will\nyour project take?"} descriptionEn="Choose type, features and scale. Get time, complexity and a ready brief." label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} description="Chọn loại dự án, tính năng và quy mô để nhận ước lượng cùng brief sẵn gửi." />
+            <SectionHeading id="estimator-title" index="04" labelEn="PROJECT ESTIMATOR" titleEn={"How long will\nyour project take?"} label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} />
             <Estimator />
           </div>
         </section>
@@ -106,7 +106,7 @@ export default async function Home() {
         <section className="work-section section-pad" id="san-pham" aria-labelledby="products-title">
           <div className="parallax-word" aria-hidden="true">KATA</div>
           <div className="shell">
-            <SectionHeading id="products-title" index="05" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} descriptionEn="SaaS, AI and work tools from the KATA ecosystem." label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} description="SaaS, AI và công cụ công việc trong hệ sinh thái KATA." />
+            <SectionHeading id="products-title" index="05" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} />
             <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
             <p className="section-note"><T vi="Liên kết mở trong tab mới." en="Links open in a new tab." /></p>
           </div>
@@ -115,13 +115,13 @@ export default async function Home() {
         <section className="philosophy-section section-pad" aria-labelledby="philosophy-title">
           <div className="shell philosophy-inner">
             <div><span className="section-index"><span className="index-dot" /> 06 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote" id="philosophy-title"><span><T vi="“Đơn giản" en="“Simple" /></span>{" "}<span><T vi="với người dùng." en="for users." /></span>{" "}<span><em><T vi="Vững chắc" en="Solid" /></em></span>{" "}<span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
-            <div className="philosophy-aside"><span className="philosophy-mark" aria-hidden="true"><DraftingCompass size={42} strokeWidth={1.35} /></span><p><T vi="Không phức tạp hơn cần thiết. Kiến trúc tốt để tự tin mở rộng." en="No more complex than necessary. Architecture built to scale." /></p></div>
+            <div className="philosophy-aside"><span className="philosophy-mark" aria-hidden="true"><DraftingCompass size={42} strokeWidth={1.35} /></span><p><T vi="Đủ đơn giản. Đủ vững để mở rộng." en="Simple enough. Solid enough to scale." /></p></div>
           </div>
         </section>
 
         <section className="journey-section section-pad" id="quy-trinh" aria-labelledby="process-title">
           <div className="shell">
-            <SectionHeading id="process-title" index="07" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} descriptionEn="Clear scope. Transparent progress. Validation at every stage." label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} description="Phạm vi rõ, tiến độ minh bạch, kiểm chứng từng giai đoạn." />
+            <SectionHeading id="process-title" index="07" labelEn="HOW WE WORK" titleEn={"Clear at every step.\nPartners for the long run."} label="QUY TRÌNH HỢP TÁC" title={"Rõ ràng từng bước.\nĐồng hành dài hạn."} />
             <div className="process-grid">
               {process.map((item, index) => { const Icon = processIcons[index]; return <article className="process-card" key={item.id}>
                 <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p>
@@ -160,12 +160,12 @@ export default async function Home() {
         {repos.length > 0 ? (
         <section className="github-section section-pad" aria-labelledby="github-title">
           <div className="shell">
-            <SectionHeading id="github-title" index="09" labelEn="NOW BUILDING" titleEn={"Recent activity\non GitHub."} descriptionEn="Live GitHub activity, refreshed hourly." label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} description="Hoạt động GitHub trực tiếp, cập nhật mỗi giờ." />
+            <SectionHeading id="github-title" index="09" labelEn="NOW BUILDING" titleEn={"Recent activity\non GitHub."} label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} />
             <div className="repo-grid">
               {repos.map(repo => (
                 <a className="repo-card" key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer">
                   <span className="repo-name">{repo.name} <ArrowUpRight size={15} aria-hidden="true" /></span>
-                  <span className="repo-desc">{repo.description ?? <T vi={({ "business-page": "Website chính thức của KATA Studio — Next.js, parallax và hiệu năng cao.", portfolio: "Portfolio cá nhân của người sáng lập KATA Studio.", "tts-web": "Công cụ chuyển văn bản thành giọng nói KATA TTS." } as Record<string, string>)[repo.name] ?? "Dự án trong hệ sinh thái KATA Studio."} en={({ "business-page": "Official KATA Studio website — Next.js, parallax and high performance.", portfolio: "Personal portfolio of the KATA Studio founder.", "tts-web": "KATA TTS text-to-speech tool." } as Record<string, string>)[repo.name] ?? "A project in the KATA Studio ecosystem."} />}</span>
+                  <span className="repo-desc">{repo.description ?? <T vi={({ "business-page": "Website chính thức của KATA Studio.", portfolio: "Portfolio người sáng lập.", "tts-web": "KATA TTS — chuyển văn bản thành giọng nói." } as Record<string, string>)[repo.name] ?? "Dự án trong hệ sinh thái KATA Studio."} en={({ "business-page": "Official KATA Studio website.", portfolio: "Founder portfolio.", "tts-web": "KATA TTS text-to-speech." } as Record<string, string>)[repo.name] ?? "A project in the KATA Studio ecosystem."} />}</span>
                   <span className="sr-only"><T vi="(mở GitHub trong tab mới)" en="(opens GitHub in a new tab)" /></span><span className="repo-meta">{repo.language ?? "Code"}{repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : ""} · <T vi={"Cập nhật " + new Date(repo.updated_at).toLocaleDateString("vi-VN")} en={"Updated " + new Date(repo.updated_at).toLocaleDateString("en-US")} /></span>
                 </a>
               ))}
@@ -176,7 +176,7 @@ export default async function Home() {
 
         <section className="faq-section section-pad" id="hoi-dap" aria-labelledby="faq-title">
           <div className="shell">
-            <SectionHeading id="faq-title" index={repos.length > 0 ? "10" : "09"} labelEn="FAQ" titleEn={"Clear answers\nbefore we start."} descriptionEn="Common questions before we start." label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} description="Những câu hỏi thường gặp trước khi bắt đầu." />
+            <SectionHeading id="faq-title" index={repos.length > 0 ? "10" : "09"} labelEn="FAQ" titleEn={"Clear answers\nbefore we start."} label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} />
             <FaqSearch faqs={faqs} />
           </div>
         </section>
