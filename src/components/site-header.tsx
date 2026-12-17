@@ -4,12 +4,23 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LangToggle, T, ThemeToggle, useLang } from "@/components/preferences";
 
+// Page order: About, Solutions, Connect (05), Process, FAQ, Products (last).
+// Desktop keeps Connect as the separate CTA button; the mobile menu lists
+// it inline at its page position.
 const links = [
   { href: "#gioi-thieu", label: "Về chúng tôi", labelEn: "About" },
   { href: "#dich-vu", label: "Giải pháp", labelEn: "Solutions" },
-  { href: "#san-pham", label: "Sản phẩm", labelEn: "Products" },
   { href: "#quy-trinh", label: "Quy trình", labelEn: "Process" },
   { href: "#hoi-dap", label: "Hỏi đáp", labelEn: "FAQ" },
+  { href: "#san-pham", label: "Sản phẩm", labelEn: "Products" },
+];
+const mobileLinks = [
+  links[0],
+  links[1],
+  { href: "#lien-he", label: "Kết nối", labelEn: "Connect" },
+  links[2],
+  links[3],
+  links[4],
 ];
 
 export function SiteHeader() {
@@ -50,10 +61,9 @@ export function SiteHeader() {
             Menu {open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
           <nav id="mobile-nav" aria-label={lang === "en" ? "Mobile navigation" : "Điều hướng trên di động"} hidden={!open}>
-            {links.map(link => (
-              <a href={link.href} key={link.href} onClick={() => setOpen(false)}><T vi={link.label} en={link.labelEn} /></a>
+            {mobileLinks.map(link => (
+              <a href={link.href} key={link.href} onClick={() => setOpen(false)}><T vi={link.label} en={link.labelEn} />{link.href === "#lien-he" ? <> <ArrowUpRight size={15} aria-hidden="true" /></> : null}</a>
             ))}
-            <a href="#lien-he" onClick={() => setOpen(false)}><T vi="Liên hệ" en="Contact" /> <ArrowUpRight size={15} aria-hidden="true" /></a>
           </nav>
         </div>
       </div>

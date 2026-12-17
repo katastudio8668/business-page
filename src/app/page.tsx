@@ -103,12 +103,19 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="work-section section-pad" id="san-pham" aria-labelledby="products-title">
-          <div className="parallax-word" aria-hidden="true">KATA</div>
-          <div className="shell">
-            <SectionHeading id="products-title" index="05" labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} />
-            <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
-            <p className="section-note"><T vi="Liên kết mở trong tab mới." en="Links open in a new tab." /></p>
+        <section className="contact-section section-pad" id="lien-he" aria-labelledby="contact-title">
+          <div className="parallax-word parallax-word-contact" aria-hidden="true">BUILD</div>
+          <div className="shell contact-inner">
+            <div className="contact-eyebrow"><span className="live-dot" /> 05 / <T vi="KẾT NỐI VỚI KATA STUDIO" en="CONNECT WITH KATA STUDIO" /></div>
+            <h2 id="contact-title"><T vi="Bạn có một" en="Have a" /><br /><span className="gradient-text"><T vi="bài toán khó?" en="hard problem?" /></span><br /><em><T vi="Cùng giải nhé." en="Let’s solve it." /></em></h2>
+            <div className="contact-actions">
+              <a className="button button-primary" href={"mailto:"+site.email+"?subject="+encodeURIComponent("Trao đổi dự án cùng KATA Studio / Project enquiry for KATA Studio")}><T vi="Gửi yêu cầu hợp tác" en="Send a project brief" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+              <a className="button button-quiet" href="#san-pham"><T vi="Xem sản phẩm" en="View products" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+            </div>
+            <div className="contact-direct">
+              <a className="contact-email" href={"mailto:"+site.email}><Mail className="contact-icon" size={22} aria-hidden="true" />{site.email} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+              <a className="contact-phone" href={site.phoneHref}><Phone className="contact-icon" size={22} aria-hidden="true" />{site.phone} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
+            </div>
           </div>
         </section>
 
@@ -181,19 +188,12 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="contact-section section-pad" id="lien-he" aria-labelledby="contact-title">
-          <div className="parallax-word parallax-word-contact" aria-hidden="true">BUILD</div>
-          <div className="shell contact-inner">
-            <div className="contact-eyebrow"><span className="live-dot" /> <T vi="KẾT NỐI VỚI KATA STUDIO" en="CONNECT WITH KATA STUDIO" /></div>
-            <h2 id="contact-title"><T vi="Bạn có một" en="Have a" /><br /><span className="gradient-text"><T vi="bài toán khó?" en="hard problem?" /></span><br /><em><T vi="Cùng giải nhé." en="Let’s solve it." /></em></h2>
-            <div className="contact-actions">
-              <a className="button button-primary" href={"mailto:"+site.email+"?subject="+encodeURIComponent("Trao đổi dự án cùng KATA Studio / Project enquiry for KATA Studio")}><T vi="Gửi yêu cầu hợp tác" en="Send a project brief" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
-              <a className="button button-quiet" href="#san-pham"><T vi="Xem sản phẩm" en="View products" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
-            </div>
-            <div className="contact-direct">
-              <a className="contact-email" href={"mailto:"+site.email}><Mail className="contact-icon" size={22} aria-hidden="true" />{site.email} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
-              <a className="contact-phone" href={site.phoneHref}><Phone className="contact-icon" size={22} aria-hidden="true" />{site.phone} <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
-            </div>
+        <section className="work-section section-pad" id="san-pham" aria-labelledby="products-title">
+          <div className="parallax-word" aria-hidden="true">KATA</div>
+          <div className="shell">
+            <SectionHeading id="products-title" index={repos.length > 0 ? "11" : "10"} labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} />
+            <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
+            <p className="section-note"><T vi="Liên kết mở trong tab mới." en="Links open in a new tab." /></p>
           </div>
         </section>
       </main>

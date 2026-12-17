@@ -187,6 +187,28 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   assert.match(page, /revalidate: 3600/);
 });
 
+test("estimator brief collapses to summary chips, full brief only on open", () => {
+  const interactive = read("src/components/interactive.tsx");
+  const css = read("src/app/globals.css");
+  // Summary chips carry type, scale and chosen-feature count in both languages.
+  assert.match(interactive, /estimator-brief-chips/);
+  assert.match(interactive, /L\(type\.label, type\.labelEn\)/);
+  assert.match(interactive, /L\(scale\.label, scale\.labelEn\)/);
+  assert.match(interactive, /\{chosen\.length\} \{L\("tính năng", chosen\.length === 1 \? "feature" : "features"\)\}/);
+  // Full brief lives inside a closed-by-default details, opened by its summary.
+  assert.match(interactive, /<details className="estimator-brief-details">\s*<summary>[\s\S]*?Xem brief đầy đủ[\s\S]*?View full brief[\s\S]*?<\/summary>\s*<pre className="estimator-brief">\{brief\}<\/pre>\s*<\/details>/);
+  assert.doesNotMatch(interactive, /estimator-brief-details" open/);
+  assert.doesNotMatch(interactive, /estimator-stack[\s\S]{0,200}<pre className="estimator-brief">/);
+  // Send/copy actions keep using the same full brief text.
+  assert.match(interactive, /mailto:\$\{site\.email\}/);
+  assert.match(interactive, /navigator\.clipboard\.writeText\(brief\)/);
+  // Chips wrap without horizontal overflow; open animation respects reduced motion.
+  assert.match(css, /\.estimator-brief-chips\{[^}]*flex-wrap:wrap/);
+  assert.match(css, /\.estimator-brief-details\[open\] \.estimator-brief\{animation:kata-brief-in/);
+  assert.match(css, /Step 5: estimator brief[\s\S]*@media\(prefers-reduced-motion:reduce\)\{\s*\.estimator-brief-details summary svg\{transition:none\}\s*\.estimator-brief-details\[open\] \.estimator-brief\{animation:none\}/);
+  assert.match(css, /html\[data-theme="light"\] \.estimator-brief-chips li/);
+});
+
 test("whole language pill toggles and stays synced on reload", () => {
   const preferences = read("src/components/preferences.tsx");
   const layout = read("src/app/layout.tsx");
@@ -476,4 +498,26 @@ test("content diet: headings stand alone, cards keep one short line, sections ha
   assert.match(interactions, /\.intro-stats > li, \.repo-card, \.tech-tile, \.faq-item, \.estimator-result/);
   // Reduced-motion guard for the new layer.
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{\s*\.intro-stats>li,\.cap-ico,\.process-ico/);
+});
+
+test("Connect and Products sections swapped places with matching numbering and nav", () => {
+  const page = read("src/app/page.tsx");
+  const header = read("src/components/site-header.tsx");
+  // Page order: Estimator (04) -> Connect (05) -> Philosophy (06) -> ... ->
+  // FAQ (10/09) -> Products last (11/10).
+  const at = (marker) => page.indexOf(marker);
+  assert.ok(at('id="uoc-luong"') < at('id="lien-he"'));
+  assert.ok(at('id="lien-he"') < at('id="philosophy-title"'));
+  assert.ok(at('id="hoi-dap"') < at('id="san-pham"'));
+  assert.ok(at('id="san-pham"') < at("</main>"));
+  assert.match(page, /contact-eyebrow"><span className="live-dot" \/> 05 \/ <T vi="KẾT NỐI VỚI KATA STUDIO"/);
+  assert.match(page, /<SectionHeading id="products-title" index=\{repos\.length > 0 \? "11" : "10"\}/);
+  // Desktop nav lists Products last (after FAQ); Connect stays the CTA.
+  const navAt = (href) => header.indexOf(`href: "${href}"`);
+  assert.ok(navAt("#dich-vu") < navAt("#quy-trinh"));
+  assert.ok(navAt("#hoi-dap") < navAt("#san-pham"));
+  assert.match(header, /className="header-cta" href="#lien-he"/);
+  // Mobile menu lists Connect inline at its page position, Products last.
+  assert.match(header, /const mobileLinks = \[\s*links\[0\],\s*links\[1\],\s*\{ href: "#lien-he", label: "Kết nối", labelEn: "Connect" \},\s*links\[2\],\s*links\[3\],\s*links\[4\],\s*\];/);
+  assert.match(header, /mobileLinks\.map/);
 });
