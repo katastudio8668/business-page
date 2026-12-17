@@ -1,33 +1,80 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState} from "react";
-import { ArrowUpRight, Check, Copy, Plus, Search, X } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bot, Building2, Check, Copy, CreditCard, Gauge, Globe, KeyRound, Languages, LayoutDashboard, PlugZap, Plus, Rocket, Search, Smartphone, Workflow, Wrench, X } from "lucide-react";
 import { site } from "@/config/site";
 import { useLang } from "@/components/preferences";
 import { DeskProp, KeyboardProp, LampProp, MacbookProp, MonitorMainProp, MonitorVerticalProp, MouseProp, PcProp, PhoneProp } from "@/components/hero-props";
 
 /* ---------- Project estimator + brief builder ---------- */
 const projectTypes = [
-  { id: "saas", label: "Web app / SaaS", labelEn: "Web app / SaaS", weeks: 6, stack: "Next.js · NestJS · PostgreSQL", stackEn: "Next.js · NestJS · PostgreSQL" },
-  { id: "digitize", label: "Số hóa quy trình", labelEn: "Digitize operations", weeks: 5, stack: "Dashboard · RBAC · Báo cáo", stackEn: "Dashboard · RBAC · Reports" },
-  { id: "ai", label: "Sản phẩm AI", labelEn: "AI product", weeks: 6, stack: "AI workflow · MCP · Human review", stackEn: "AI workflow · MCP · Human review" },
-  { id: "upgrade", label: "Nâng cấp hệ thống", labelEn: "Upgrade existing system", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng", stackEn: "Architecture review · Performance tuning" },
+  { id: "saas", icon: LayoutDashboard, label: "Web app / SaaS", labelEn: "Web app / SaaS", weeks: 6, stack: "Next.js · NestJS · PostgreSQL", stackEn: "Next.js · NestJS · PostgreSQL" },
+  { id: "digitize", icon: Workflow, label: "Số hóa quy trình", labelEn: "Digitize operations", weeks: 5, stack: "Dashboard · RBAC · Báo cáo", stackEn: "Dashboard · RBAC · Reports" },
+  { id: "ai", icon: Bot, label: "Sản phẩm AI", labelEn: "AI product", weeks: 6, stack: "AI workflow · MCP · Human review", stackEn: "AI workflow · MCP · Human review" },
+  { id: "upgrade", icon: Wrench, label: "Nâng cấp hệ thống", labelEn: "Upgrade existing system", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng", stackEn: "Architecture review · Performance tuning" },
 ] as const;
 const featureOptions = [
-  { id: "auth", label: "Đăng nhập & phân quyền", labelEn: "Auth & roles", weeks: 1 },
-  { id: "dashboard", label: "Dashboard & báo cáo", labelEn: "Dashboard & reports", weeks: 2 },
-  { id: "payment", label: "Thanh toán trực tuyến", labelEn: "Online payments", weeks: 2 },
-  { id: "integration", label: "Tích hợp API / ERP", labelEn: "API / ERP integration", weeks: 2 },
-  { id: "ai", label: "AI workflow", labelEn: "AI workflow", weeks: 3 },
-  { id: "mobile", label: "Ứng dụng mobile", labelEn: "Mobile app", weeks: 4 },
-  { id: "branch", label: "Đa chi nhánh", labelEn: "Multi-branch", weeks: 2 },
-  { id: "i18n", label: "Đa ngôn ngữ", labelEn: "Multi-language", weeks: 1 },
+  { id: "auth", icon: KeyRound, label: "Đăng nhập & phân quyền", labelEn: "Auth & roles", weeks: 1 },
+  { id: "dashboard", icon: BarChart3, label: "Dashboard & báo cáo", labelEn: "Dashboard & reports", weeks: 2 },
+  { id: "payment", icon: CreditCard, label: "Thanh toán trực tuyến", labelEn: "Online payments", weeks: 2 },
+  { id: "integration", icon: PlugZap, label: "Tích hợp API / ERP", labelEn: "API / ERP integration", weeks: 2 },
+  { id: "ai", icon: Bot, label: "AI workflow", labelEn: "AI workflow", weeks: 3 },
+  { id: "mobile", icon: Smartphone, label: "Ứng dụng mobile", labelEn: "Mobile app", weeks: 4 },
+  { id: "branch", icon: Building2, label: "Đa chi nhánh", labelEn: "Multi-branch", weeks: 2 },
+  { id: "i18n", icon: Languages, label: "Đa ngôn ngữ", labelEn: "Multi-language", weeks: 1 },
 ] as const;
 const scales = [
-  { id: "mvp", label: "MVP kiểm chứng", labelEn: "MVP validation", factor: 0.7 },
-  { id: "standard", label: "Bản chuẩn vận hành", labelEn: "Production-ready", factor: 1 },
-  { id: "scale", label: "Quy mô mở rộng", labelEn: "At scale", factor: 1.5 },
+  { id: "mvp", icon: Rocket, label: "MVP kiểm chứng", labelEn: "MVP validation", factor: 0.7 },
+  { id: "standard", icon: Gauge, label: "Bản chuẩn vận hành", labelEn: "Production-ready", factor: 1 },
+  { id: "scale", icon: Globe, label: "Quy mô mở rộng", labelEn: "At scale", factor: 1.5 },
 ] as const;
+
+/* Single-select groups use a segmented track: one gold thumb is measured
+   from the real active button and glides (with a slight stretch) to the
+   next choice — the modern iOS/Linear pattern — instead of separate pills
+   flashing on and off. Measurement keeps it correct across label lengths,
+   language switches, wrapping rows and resizes. */
+type SegmentOption = { id: string; label: string; icon: typeof Bot };
+function Segmented({ options, value, onChange, ariaLabel, className }: {
+  options: readonly SegmentOption[]; value: string; onChange: (id: string) => void;
+  ariaLabel: string; className: string;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [thumb, setThumb] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+  useEffect(() => {
+    const track = trackRef.current;
+    const active = buttonRefs.current.get(value);
+    if (!track || !active) return;
+    const measure = () => setThumb({
+      left: active.offsetLeft, top: active.offsetTop,
+      width: active.offsetWidth, height: active.offsetHeight,
+    });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [value, options]);
+  return (
+    <div ref={trackRef} className={`segmented ${className}${thumb ? " is-ready" : ""}`} role="radiogroup" aria-label={ariaLabel}>
+      <span className="segmented-thumb" aria-hidden="true" style={thumb ? {
+        width: thumb.width, height: thumb.height,
+        transform: `translate(${thumb.left}px, ${thumb.top}px)`,
+      } : undefined} />
+      {options.map(item => {
+        const Icon = item.icon;
+        return (
+          <button key={item.id} type="button" role="radio" aria-checked={value === item.id}
+            ref={node => { if (node) buttonRefs.current.set(item.id, node); else buttonRefs.current.delete(item.id); }}
+            className={value === item.id ? "choice segment is-active" : "choice segment"}
+            onClick={() => onChange(item.id)}>
+            <Icon size={16} aria-hidden="true" /><span>{item.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function Estimator() {
   const lang = useLang();
@@ -71,37 +118,33 @@ export function Estimator() {
   return (
     <div className="estimator">
       <div className="estimator-controls">
-        <fieldset>
-          <legend>{L("Loại dự án", "Project type")}</legend>
-          <div className="choice-row" role="radiogroup" aria-label={L("Loại dự án", "Project type")}>
-            {projectTypes.map(item => (
-              <button key={item.id} type="button" role="radio" aria-checked={typeId === item.id}
-                className={typeId === item.id ? "choice is-active" : "choice"}
-                onClick={() => setTypeId(item.id)}>{L(item.label, item.labelEn)}</button>
-            ))}
+        <fieldset className="estimator-group">
+          <legend><span className="group-step">01</span>{L("Loại dự án", "Project type")}<span className="group-hint">{L("Chọn 1", "Pick one")}</span></legend>
+          <Segmented className="segmented-type" ariaLabel={L("Loại dự án", "Project type")} value={typeId} onChange={setTypeId}
+            options={projectTypes.map(item => ({ id: item.id, icon: item.icon, label: L(item.label, item.labelEn) }))} />
+        </fieldset>
+        <fieldset className="estimator-group">
+          <legend><span className="group-step">02</span>{L("Tính năng cần có", "Features")}<span className="group-hint">{chosen.length}/{featureOptions.length} {L("đã chọn", "selected")}</span></legend>
+          <div className="feature-grid">
+            {featureOptions.map(item => {
+              const Icon = item.icon;
+              const active = selected.has(item.id);
+              return (
+                <button key={item.id} type="button" aria-pressed={active}
+                  className={active ? "choice feature-tile is-active" : "choice feature-tile"}
+                  onClick={() => toggle(item.id)}>
+                  <span className="feature-icon"><Icon size={18} aria-hidden="true" /></span>
+                  <span className="feature-label">{L(item.label, item.labelEn)}</span>
+                  <span className="feature-switch" aria-hidden="true"><span>{active ? <Check size={11} /> : null}</span></span>
+                </button>
+              );
+            })}
           </div>
         </fieldset>
-        <fieldset>
-          <legend>{L("Tính năng cần có", "Features")}</legend>
-          <div className="choice-row">
-            {featureOptions.map(item => (
-              <button key={item.id} type="button" aria-pressed={selected.has(item.id)}
-                className={selected.has(item.id) ? "choice is-active" : "choice"}
-                onClick={() => toggle(item.id)}>
-                {selected.has(item.id) ? <Check size={14} aria-hidden="true" /> : null}{L(item.label, item.labelEn)}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>{L("Quy mô", "Scale")}</legend>
-          <div className="choice-row" role="radiogroup" aria-label={L("Quy mô", "Scale")}>
-            {scales.map(item => (
-              <button key={item.id} type="button" role="radio" aria-checked={scaleId === item.id}
-                className={scaleId === item.id ? "choice is-active" : "choice"}
-                onClick={() => setScaleId(item.id)}>{L(item.label, item.labelEn)}</button>
-            ))}
-          </div>
+        <fieldset className="estimator-group">
+          <legend><span className="group-step">03</span>{L("Quy mô", "Scale")}<span className="group-hint">{L("Chọn 1", "Pick one")}</span></legend>
+          <Segmented className="segmented-scale" ariaLabel={L("Quy mô", "Scale")} value={scaleId} onChange={setScaleId}
+            options={scales.map(item => ({ id: item.id, icon: item.icon, label: L(item.label, item.labelEn) }))} />
         </fieldset>
       </div>
       <div className="estimator-result">

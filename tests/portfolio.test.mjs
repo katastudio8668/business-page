@@ -30,6 +30,14 @@ test("accessible navigation and reduced motion", () => {
   assert.match(read("src/app/page.tsx"), /skip-link/);
 });
 
+test("KATA product status badges match their current state", () => {
+  const products = read("src/data/portfolio.ts");
+  assert.match(products, /name: "KATA Rental"[\s\S]*?status: "Đang vận hành", statusEn: "In operation"/);
+  assert.match(products, /name: "NovelOS"[\s\S]*?status: "Đang phát triển"[\s\S]*?statusEn: "In development"/);
+  assert.match(products, /name: "KATA TTS"[\s\S]*?status: "Đang sử dụng"[\s\S]*?statusEn: "In use"/);
+  assert.match(products, /name: "KATA MCP"[\s\S]*?status: "Đang sử dụng", statusEn: "In use"/);
+});
+
 test("KATA TTS is listed as a product", () => {
   const products = read("src/data/portfolio.ts");
   const llms = read("public/llms.txt");
@@ -123,6 +131,14 @@ test("icons come from Lucide, not hand-drawn glyphs", () => {
   }
 });
 
+test("TTS and MCP cards use real UI screenshots with hover scroll", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /\.art-tts\{[^}]*mshots\/v1\/https%3A%2F%2Fkata-tts\.vercel\.app/);
+  assert.match(css, /\.art-mcp\{[^}]*mshots\/v1\/https%3A%2F%2Fkata-mcp\.vercel\.app/);
+  assert.match(css, /\.project-card:hover \.art-tts[\s\S]*?kata-thumb-scroll 7s/);
+  assert.match(css, /\.project-card:hover \.art-mcp[\s\S]*?kata-thumb-scroll 7s/);
+});
+
 test("dynamic interactive layer: estimator, faq search, live github, no duplicate explorer or remote", () => {
   const interactive = read("src/components/interactive.tsx");
   const page = read("src/app/page.tsx");
@@ -135,6 +151,12 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   assert.doesNotMatch(interactive, /ProductExplorer|remote/i);
   assert.match(interactive, /FaqSearch/);
   assert.match(interactive, /aria-live="polite"/);
+  // Tag groups are a configurator: measured sliding thumb for
+  // single-select, icon tiles with switches for multi-select.
+  assert.match(interactive, /segmented-thumb/);
+  assert.match(interactive, /ResizeObserver/);
+  assert.match(interactive, /feature-tile/);
+  assert.match(interactive, /feature-switch/);
   assert.match(page, /api\.github\.com\/users\/katastudio8668\/repos/);
   assert.match(page, /revalidate: 3600/);
 });
