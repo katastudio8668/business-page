@@ -168,12 +168,21 @@ test("Titan cards carry the supplied logo and robot stays above billing during l
   assert.match(css, /::view-transition-group\(kata-hero-robot\)\{z-index:3;animation:none\}/);
 });
 
-test("back-to-top uses banner robot and logos have no hover effect", () => {
+test("back-to-top uses standing banner-like robot and logos have no hover effect", () => {
   const page = read("src/app/page.tsx");
   const css = read("src/app/globals.css");
   assert.match(page, /className="to-top-robo" aria-hidden="true" \/>/);
   assert.doesNotMatch(page, /mini-robo-/);
-  assert.match(css, /\.to-top-robo\{[^}]*robot-anime-turn-sprite\.svg[^}]*background-size:500% 300%[^}]*background-position:100% 100%/);
+  assert.match(css, /\.to-top-robo\{[^}]*mini-robo-standing\.svg[^}]*background-size:contain[^}]*background-position:center bottom/);
   assert.doesNotMatch(css, /\.brand:hover \.brand-mark, \.footer-logo:hover \{ transform: rotate/);
   assert.match(css, /\.brand:hover \.brand-mark,[^}]*\.company-logo\{transform:none;transition:none\}/);
+});
+
+test("ISOFH card carries supplied logo", () => {
+  const data = read("src/data/portfolio.ts");
+  const card = read("src/components/project-card.tsx");
+  const css = read("src/app/globals.css");
+  assert.equal((data.match(/companyLogo: "\/images\/isofh-logo\.svg"/g) ?? []).length, 1);
+  assert.match(card, /company-logo-\$\{project\.visual\}/);
+  assert.match(css, /\.company-logo-isofh\{/);
 });

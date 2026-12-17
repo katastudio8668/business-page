@@ -2434,3 +2434,7 @@ html[data-theme="light"] .button:hover,html[data-theme="light"] .button:focus-vi
 html[data-theme="light"] .button-quiet:hover,html[data-theme="light"] .button-quiet:focus-visible,html[data-theme="light"] .choice:not(.is-active):hover,html[data-theme="light"] .choice:not(.is-active):focus-visible{color:#7c5a12!important;text-shadow:0 0 5px #d9ad4d66}
 html[data-theme="light"] .button::after,html[data-theme="light"] .choice::after{background:radial-gradient(ellipse at center,#d9ad4d80 0%,#e3c07840 42%,transparent 72%)}
 @media(prefers-reduced-motion:reduce){.button,.choice,.button::after,.choice::after{transition:none}.button::before,.choice::before{animation:none!important}}
+
+/* ISOFH supplied logo + standing mini robo (no chair, feet on platform). */
+.company-logo-isofh{width:min(176px,54%);aspect-ratio:317/295;background-size:calc(100% - 28px) auto}
+.to-top-robo{bottom:6px;width:52px;height:82px;background-image:url("/images/mini-robo-standing.svg");background-size:contain;background-position:center bottom;background-repeat:no-repeat}
