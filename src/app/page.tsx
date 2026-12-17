@@ -6,7 +6,8 @@ import { SiteHeader } from "@/components/site-header";
 import { ProjectCard } from "@/components/project-card";
 import { SectionHeading } from "@/components/section-heading";
 import { site } from "@/config/site";
-import { capabilities, faqs, founderProof, process, projects, tech } from "@/data/portfolio";
+import { capabilities, faqs, founderProof, process, projects } from "@/data/portfolio";
+import { TechStack } from "@/components/tech-stack";
 
 const capabilityIcons = [CodeXml, Workflow, Bot, Network] as const;
 const processIcons = [Search, PenTool, CodeXml, HeartHandshake] as const;
@@ -130,9 +131,12 @@ export default async function Home() {
         </section>
 
         <section className="stack-section section-pad" aria-labelledby="stack-title">
-          <div className="shell">
-            <div className="stack-top"><span className="section-index"><span className="index-dot" /> 08 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span><h2 className="stack-title" id="stack-title"><T vi="Công cụ là phương tiện. Hiệu quả là mục tiêu." en="Tools are the means. Impact is the goal." /></h2></div>
-            <ul className="stack-tags">{tech.map(item => <li key={item}>{item}</li>)}</ul>
+          <div className="shell stack-layout">
+            <div className="stack-intro">
+              <span className="section-index"><span className="index-dot" /> 08 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span>
+              <h2 className="stack-title" id="stack-title"><T vi="Công cụ là phương tiện." en="Tools are the means." /> <span><T vi="Hiệu quả là mục tiêu." en="Impact is the goal." /></span></h2>
+            </div>
+            <TechStack />
           </div>
         </section>
 

@@ -322,7 +322,7 @@ test("remaining sections use compact copy and spacing", () => {
   assert.match(css, /\.section-pad\{padding:clamp\(46px,5\.2vw,72px\) 0\}/);
   assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
   assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:14px\}/);
-  assert.match(css, /\.stack-tags\{display:grid;grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:10px\}/);
+  assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:10px/);
   assert.match(css, /\.faq-item summary\{min-height:54px;padding:13px 4px/);
   assert.match(page, /Hiểu đúng bài toán, thiết kế trải nghiệm/);
   assert.match(page, /Phạm vi rõ, tiến độ minh bạch/);
@@ -388,4 +388,23 @@ test("banner scales with viewport height and never clips the headline", () => {
   assert.match(css, /@media\(min-width:901px\) and \(max-height:900px\)/);
   assert.match(css, /@media\(min-width:901px\) and \(max-height:660px\)/);
   assert.match(css, /@media\(max-width:900px\) and \(max-height:700px\)/);
+});
+
+test("technology section is an official brand-icon wall, not text cells", () => {
+  const page = read("src/app/page.tsx");
+  const data = read("src/data/portfolio.ts");
+  const component = read("src/components/tech-stack.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(page, /<TechStack \/>/);
+  assert.doesNotMatch(page, /className="stack-tags"/);
+  for (const slug of ["typescript", "react", "nextdotjs", "nodedotjs", "nestjs", "postgresql", "supabase", "dotnet"]) {
+    assert.match(data, new RegExp(`slug: "${slug}"`));
+  }
+  assert.match(component, /https:\/\/cdn\.simpleicons\.org\/\$\{item\.slug\}\//);
+  assert.match(component, /loading="lazy"/);
+  assert.match(component, /CloudUpload/);
+  assert.match(css, /\.stack-layout\{display:grid;grid-template-columns:minmax\(240px,\.72fr\) minmax\(0,1\.9fr\)/);
+  assert.match(css, /\.tech-tile:hover\{[^}]*var\(--tech-color\)/);
+  assert.match(css, /html\[data-theme="light"\] \.tech-brand-next\{filter:invert\(1\)/);
+  assert.match(css, /@media\(max-width:620px\)\{[\s\S]*?\.tech-wall\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });

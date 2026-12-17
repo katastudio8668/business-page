@@ -44,7 +44,20 @@ export const process = [
   { id: "03", title: "Phát triển", description: "Triển khai từng giai đoạn, kiểm thử minh bạch.", titleEn: "Build", descriptionEn: "Staged delivery, tested transparently." },
   { id: "04", title: "Đồng hành", description: "Bàn giao, vận hành và cải tiến liên tục.", titleEn: "Partner", descriptionEn: "Handover, operations and continuous improvement." },
 ] as const;
-export const tech = ["TypeScript", "React", "Next.js", "Node.js", "NestJS", "PostgreSQL", "Supabase", ".NET", "REST APIs", "AI workflows", "MCP", "Cloud Deployment"] as const;
+export const tech = [
+  { name: "TypeScript", slug: "typescript", color: "#3178c6" },
+  { name: "React", slug: "react", color: "#61dafb" },
+  { name: "Next.js", slug: "nextdotjs", color: "#ffffff" },
+  { name: "Node.js", slug: "nodedotjs", color: "#5fa04e" },
+  { name: "NestJS", slug: "nestjs", color: "#e0234e" },
+  { name: "PostgreSQL", slug: "postgresql", color: "#4169e1" },
+  { name: "Supabase", slug: "supabase", color: "#3ecf8e" },
+  { name: ".NET", slug: "dotnet", color: "#512bd4" },
+  { name: "REST APIs", slug: null, color: "#38bdf8" },
+  { name: "AI workflows", slug: null, color: "#a78bfa" },
+  { name: "MCP", slug: null, color: "#f472b6" },
+  { name: "Cloud Deployment", slug: null, color: "#fbbf24" },
+] as const;
 export const founderProof = [
   { period: "2019 – 2024", periodEn: "2019 – 2024", title: "Titan Technology", titleEn: "Titan Technology", description: "Team Lead / Platform Engineer — dẫn dắt đội 7 kỹ sư, chuẩn hóa module dùng chung và ranh giới API cho sản phẩm SaaS.", descriptionEn: "Team Lead / Platform Engineer — led a 7-engineer team, standardized shared modules and API boundaries for SaaS products." },
   { period: "2021 – 2022", periodEn: "2021 – 2022", title: "ISOFH", titleEn: "ISOFH", description: "Trung tâm điều hành bệnh viện thời gian thực: tích hợp nhiều nguồn API, phân quyền hiển thị và tối ưu render dữ liệu lớn.", descriptionEn: "Real-time hospital command center: multi-source API integration, permission-based display and large-data rendering optimization." },
