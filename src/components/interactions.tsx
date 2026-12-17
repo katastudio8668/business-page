@@ -81,6 +81,7 @@ export function Interactions() {
       let actionTimer = 0;
       let actionDone = true;
       let leftBand = false;
+      let processWaved = false;
       const puzzleScene = document.querySelector<HTMLElement>(".contact-robo");
       const layerA = guide.querySelector<HTMLElement>(".guide-robo-sprite-a");
       const layerB = guide.querySelector<HTMLElement>(".guide-robo-sprite-b");
@@ -182,24 +183,39 @@ export function Interactions() {
         actionTimer = 0;
         actionDone = false;
         if (id === "process") {
-          // Arrived by climbing down into the seat; the climb already
-          // played the sitting row. Hold the thumbs-up, then settle
-          // into a gentle leg-swing idle on the card border.
+          // Arrived by climbing down into the seat (the climb stops on
+          // the seated smile, frame 4). Wave exactly once — raise to
+          // frame 5, one small dip, back to frame 5 — then hold the
+          // wave pose still. No idle loop: the old leg-swing oscillated
+          // through the wave frame forever, so the robo kept greeting.
+          // Re-entering the band while still seated does not re-wave;
+          // processWaved resets only when the robo leaves Process.
           guide.dataset.action = "sit";
-          landedPose = { row: 3, frame: 7 };
-          actionDone = true;
-          if (reduced) { facing = 1; setFrame(3, 6); return; }
+          landedPose = { row: 3, frame: 5 };
+          facing = 1;
+          if (reduced || processWaved) {
+            processWaved = true;
+            actionDone = true;
+            setFrame(3, 5);
+            return;
+          }
+          processWaved = true;
           if (spriteRaf) cancelAnimationFrame(spriteRaf);
           let start: number | undefined;
           const tick = (now: number) => {
+            if (token !== actionToken || current !== id) { spriteRaf = 0; return; }
             start ??= now;
             const elapsed = now - start;
             facing = 1;
-            if (elapsed < 700) renderPose(3, 7);
+            if (elapsed < 220) renderPose(3, 4);
+            else if (elapsed < 620) renderPose(3, 4 + smooth((elapsed - 220) / 400));
+            else if (elapsed < 900) renderPose(3, 5 - .45 * smooth((elapsed - 620) / 280));
+            else if (elapsed < 1250) renderPose(3, 4.55 + .45 * smooth((elapsed - 900) / 350));
             else {
-              const k = Math.min(1, (elapsed - 700) / 500);
-              const swing = 4 + Math.sin((elapsed - 700) / 2400 * Math.PI * 2) * 1.15;
-              renderPose(3, 7 + (swing - 7) * smooth(k));
+              spriteRaf = 0;
+              actionDone = true;
+              setFrame(3, 5);
+              return;
             }
             spriteRaf = requestAnimationFrame(tick);
           };
@@ -247,6 +263,7 @@ export function Interactions() {
         current = id;
         landedPose = null;
         leftBand = false;
+        if (id !== "process") processWaved = false;
         actionToken++;
         if (actionTimer) window.clearTimeout(actionTimer);
         actionTimer = 0;
@@ -345,10 +362,14 @@ export function Interactions() {
               ? lerp(travelFrom.y, hoverFeetY, a)
               : lerp(hoverFeetY, endFeet.y, b);
             scale = lerp(startScale, endScale, a);
-            // Sitting row throughout: legs kick while climbing down,
-            // morphing in from the previous landed pose first.
-            if (prevPose && elapsed < 340) renderPose(3, t * 7, prevPose, elapsed / 340);
-            else renderPose(3, t * 7);
+            // Sitting row through the seated smile (frame 4) only:
+            // legs kick while climbing down, morphing in from the
+            // previous landed pose first. Frames 5-7 (wave / neutral /
+            // thumbs-up) belong to the seated greeting, not the climb,
+            // so the wave is not spent mid-descent.
+            const climbFrame = Math.min(4, t / .82 * 4);
+            if (prevPose && elapsed < 340) renderPose(3, climbFrame, prevPose, elapsed / 340);
+            else renderPose(3, climbFrame);
             // Face travel while crossing, turn to face the viewer/card
             // during the aligned descent.
             facing = t < .48
@@ -371,7 +392,9 @@ export function Interactions() {
               scale = startScale;
               facing = 1;
               lean = 0;
-              renderPose(3, 7 - a * 4);
+              // Leave from the held wave pose (frame 5), tucking the
+              // legs back to the climb pose — no snap to thumbs-up.
+              renderPose(3, 5 - a * 3);
             } else {
               feetX = lerp(startFeet.x, endFeet.x, travelX(eased));
               feetY = lerp(hoverFeetY, endFeet.y, eased)
@@ -379,7 +402,7 @@ export function Interactions() {
               scale = lerp(startScale, endScale, eased);
               facing = Math.cos(lerp(0, turnTo, smooth(air)));
               lean = (facingTarget < 0 ? -1 : 1) * Math.sign(dx) * Math.sin(air * Math.PI) * 3;
-              renderPose(0, jumpT * 7, { row: 3, frame: 3 }, clamp01((elapsed - duration * .42) / 300));
+              renderPose(0, jumpT * 7, { row: 3, frame: 2 }, clamp01((elapsed - duration * .42) / 300));
             }
           } else {
             // Sprite and path share this one clock (separate rAF loops
@@ -428,6 +451,7 @@ export function Interactions() {
             current = null;
             landedPose = null;
             leftBand = false;
+            processWaved = false;
             actionToken++;
             if (actionTimer) window.clearTimeout(actionTimer);
             actionTimer = 0;

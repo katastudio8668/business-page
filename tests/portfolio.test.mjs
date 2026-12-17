@@ -610,6 +610,16 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(interactions, /const climbDown = id === "process"/);
   assert.match(interactions, /const climbUp = prevId === "process"/);
   assert.match(interactions, /guide\.dataset\.action = "sit"/);
+  // Seated greeting happens once, then the wave pose is held still:
+  // climb stops on the seated smile (frame 4), one wave to frame 5,
+  // finite rAF, and no idle oscillation back through the wave frame.
+  assert.match(interactions, /const climbFrame = Math\.min\(4, t \/ \.82 \* 4\)/);
+  assert.match(interactions, /let processWaved = false/);
+  assert.match(interactions, /if \(reduced \|\| processWaved\) \{[\s\S]*?setFrame\(3, 5\)/);
+  assert.match(interactions, /else if \(elapsed < 1250\) renderPose\(3, 4\.55 \+ \.45 \* smooth\(\(elapsed - 900\) \/ 350\)\)/);
+  assert.match(interactions, /spriteRaf = 0;\s*actionDone = true;\s*setFrame\(3, 5\)/);
+  assert.doesNotMatch(interactions, /const swing = 4 \+ Math\.sin/);
+  assert.doesNotMatch(css, /leg-swing idle/);
   assert.doesNotMatch(css, /steps\(7,jump-none\)/);
   assert.match(css, /\.guide-robo\{[^}]*z-index:55[^}]*transform-origin:50% 100%\}/);
   assert.match(css, /\.guide-robo-anchor-philosophy\{left:38px;bottom:18px;width:288px;height:300px\}/);
