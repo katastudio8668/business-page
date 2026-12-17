@@ -1950,3 +1950,37 @@ html[data-theme="dark"] .ws-scene::after{content:"";position:absolute;left:14%;r
 .hero-robot.is-remote-press .remote-signal{animation:kata-signal2 .5s ease-out .18s both}
 @keyframes kata-signal2{0%{opacity:0;transform:rotate(-18deg) scale(.55)}35%{opacity:1}100%{opacity:0;transform:rotate(-18deg) scale(1.45)}}
 @media(prefers-reduced-motion:reduce){.pc-fan-blades,.pc-fan-ring,.hero-robot.is-remote-press .robot-remote,.hero-robot.is-remote-press .remote-signal{animation:none !important}}
+
+/* Billing screen text: never wrap (Lịch sử thanh toán / Đã thanh toán) */
+.screen-billing,.screen-billing-v{overflow:hidden}
+.bill-head b,.bill-head em,.bill-card small,.bill-card b,.billv-head>b:last-child,.billv-plan small,.billv-plan b,.billv-prices b,.billv-prices em,.billv-list b,.billv-list em,.billv-btn{white-space:nowrap}
+.bill-head{gap:4%}.bill-head b{font-size:clamp(5px,.72vw,11px)}.bill-head em{font-size:clamp(3.5px,.42vw,7px);padding:.15em .55em}
+.bill-card small{font-size:clamp(3px,.38vw,6px);letter-spacing:.04em}
+.bill-row{gap:3%;padding:2.2% 3%;font-size:clamp(3.5px,.42vw,6.5px);letter-spacing:-.01em}
+.bill-row.head{font-size:clamp(3px,.36vw,5.5px);letter-spacing:.03em}
+.bill-row b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bill-row em{padding:.12em .5em;font-size:.92em}
+.billv-head>b:last-child{font-size:clamp(4.5px,.58vw,9px)}
+.billv-plan b{font-size:clamp(4.5px,.58vw,9px)}
+.billv-prices i{font-size:clamp(3.5px,.44vw,7px);padding:3.5% 5%}
+.billv-list i{font-size:clamp(3.5px,.44vw,7px);padding:4% 6%}
+.billv-btn{font-size:clamp(4px,.5vw,8px)}
+
+/* Vertical billing: Gói dịch vụ / Chuyên nghiệp never wrap */
+.screen-billing-v{overflow:hidden}
+.billv-head{gap:5%;min-width:0}
+.billv-head .bill-logo{flex:0 0 16%;width:16%}
+.billv-head>b:last-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(4px,.5vw,8px);letter-spacing:-.02em}
+.billv-plan small,.billv-plan b,.billv-plan strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.billv-plan b{font-size:clamp(4px,.5vw,8px)}
+.billv-plan strong{font-size:clamp(7px,.85vw,13px)}
+.billv-prices i{min-width:0}
+.billv-prices b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.billv-prices em{flex:none;white-space:nowrap}
+.billv-list b,.billv-list em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Eyelids aligned to front-frame eyes (cell x72-84/108-120, y49-68) */
+.robot-eyelid{top:20.2%;width:6.8%;height:8.2%;background:#f6e7c3;border-bottom:2px solid #6b4510;box-shadow:none;transition:transform .09s ease-out,opacity .09s}
+.eyelid-left{left:37.2%}.eyelid-right{left:55.9%}
+.hero-robot.is-facing.eyes-half .robot-eyelid{transform:scaleY(.52)}
+.hero-robot.is-facing.eyes-happy .robot-eyelid{background:transparent;box-shadow:none}

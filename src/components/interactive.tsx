@@ -233,10 +233,12 @@ export function RobotMascot() {
     window.addEventListener("kata-remote-press", onPress);
     return () => { window.removeEventListener("kata-remote-hover", onHover); window.removeEventListener("kata-remote-press", onPress); };
   }, []);
-  // 24-frame 2D anime turn (6x4), crossfaded continuously between
-  // adjacent frames so the chair turn has no visible frame steps:
-  // frame 0 back to viewer, face into the computer; frame 23 front,
-  // seated still. Leaving reverses the same interpolated chain.
+  // 24-frame 2D anime turn (6x4, row-major), crossfaded continuously
+  // between adjacent frames. The sheet is normalized to one turn
+  // direction (back -> left profile -> front-left -> front); mirrored
+  // source poses were flipped in the asset so it never spins chaotically.
+  // Frame 0 faces the computer, frame 23 faces the viewer, seated still.
+  // Leaving reverses the same interpolated chain.
   useEffect(() => {
     const last = 23;
     const target = facing ? last : 0;
@@ -248,7 +250,7 @@ export function RobotMascot() {
       const mix = next === base ? 0 : value - base;
       if (spriteRef.current) {
         spriteRef.current.style.backgroundPosition = pos(base);
-        spriteRef.current.style.opacity = "1";
+        spriteRef.current.style.opacity = String(1 - mix);
       }
       if (spriteNextRef.current) {
         spriteNextRef.current.style.backgroundPosition = pos(next);
@@ -299,7 +301,7 @@ export function RobotMascot() {
         later(() => { setEyes(""); loop(); }, 900);
       }, 1500 + Math.random() * 2600);
     };
-    later(() => blinkBurst(loop), 900);
+    later(() => blinkBurst(loop), 1300);
     return () => { alive = false; timers.forEach(id => window.clearTimeout(id)); };
   }, [facing]);
   const enter = () => { robotHoverRef.current = true; setFacing(true); };
