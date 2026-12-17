@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 
 export type Lang = "vi" | "en";
@@ -23,23 +24,110 @@ export function useLang(): Lang {
   );
 }
 
+/** Visible leaf text blocks, so a language switch can morph the words
+ *  themselves instead of flashing the whole page to the other language. */
+const LANG_TEXT_SELECTOR = [
+  "h1", "h2", "h3", "h4", "p", "li", "a", "button", "summary", "label", "pre",
+  ".eyebrow", ".contact-eyebrow", ".section-index", ".hero-bottom-bar",
+  ".project-meta", ".tag", ".status-tag", ".cap-tags span", ".repo-desc", ".repo-meta",
+  ".estimator-controls > span", ".complexity-head", ".footer-inner > span",
+  ".screen-billing", ".screen-billing-v",
+].join(",");
+
+function visibleTextBlocks(): HTMLElement[] {
+  const candidates = Array.from(document.querySelectorAll<HTMLElement>(LANG_TEXT_SELECTOR));
+  const visible = candidates.filter(el => {
+    if (el.closest(".sr-only, .skip-link, .marquee, .pref-toggle, .robot-button, .to-top")) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0
+      && rect.bottom > 0 && rect.top < window.innerHeight
+      && rect.right > 0 && rect.left < window.innerWidth
+      && (el.textContent?.trim().length ?? 0) > 0;
+  });
+  // Keep leaf blocks only: a container holding another candidate would
+  // double-morph its children. Billing screens morph as one tiny UI.
+  return visible.filter(el =>
+    el.classList.contains("screen-billing") || el.classList.contains("screen-billing-v")
+    || !visible.some(other => other !== el && el.contains(other)));
+}
+
 export function LangToggle() {
   const lang = useLang();
+  const switching = useRef(false);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     // Hydration: server snapshot is VI; re-sync client components to persisted EN on first load.
     window.dispatchEvent(new Event("kata-lang"));
     document.title = document.documentElement.dataset.lang === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
   }, []);
-  const toggle = () => {
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (switching.current) return;
+    const toggleEl = event.currentTarget;
     const next: Lang = document.documentElement.dataset.lang === "en" ? "vi" : "en";
-    document.documentElement.dataset.lang = next;
-    document.documentElement.lang = next;
-    document.title = next === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
-    try { localStorage.setItem("kata-lang", next); } catch { /* private mode */ }
-    window.dispatchEvent(new Event("kata-lang"));
+    const apply = () => {
+      document.documentElement.dataset.lang = next;
+      document.documentElement.lang = next;
+      document.title = next === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
+      try { localStorage.setItem("kata-lang", next); } catch { /* private mode */ }
+      // Flush client-rendered text (estimator, FAQ, hero billing) in the
+      // same frame, so the new snapshot already holds the new language.
+      flushSync(() => window.dispatchEvent(new Event("kata-lang")));
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); return; }
+    const blocks = visibleTextBlocks();
+    if (!blocks.length) { apply(); return; }
+    switching.current = true;
+    setBusy(true);
+    const root = document.documentElement;
+    const cleanup = () => {
+      blocks.forEach(el => {
+        el.classList.remove("lang-anim");
+        el.style.removeProperty("--lang-delay");
+        el.style.removeProperty("view-transition-name");
+      });
+      root.classList.remove("lang-transitioning", "lang-leaving", "lang-entering");
+      toggleEl.style.removeProperty("view-transition-name");
+      switching.current = false;
+      setBusy(false);
+    };
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    if (doc.startViewTransition) {
+      // Each visible text block gets its own snapshot: old words blur and
+      // drift out while new words blur in, morphing position and size.
+      // The root snapshot stays still, so imagery never flashes.
+      blocks.forEach((el, i) => el.style.setProperty("view-transition-name", `kata-lang-${i}`));
+      // The toggle morphs too, so its gear crossfades to the new side
+      // instead of snapping when the snapshots lift.
+      toggleEl.style.setProperty("view-transition-name", "kata-lang-toggle");
+      root.classList.add("lang-transitioning");
+      try {
+        const transition = doc.startViewTransition(apply);
+        transition.finished.then(cleanup, cleanup);
+      } catch {
+        cleanup();
+        apply();
+      }
+      return;
+    }
+    // Fallback: words dissolve out top-to-bottom, swap at zero opacity,
+    // then the new words settle in with the same stagger. No flash.
+    blocks.forEach(el => {
+      el.classList.add("lang-anim");
+      const delay = Math.min(140, Math.max(0, (el.getBoundingClientRect().top / window.innerHeight) * 140));
+      el.style.setProperty("--lang-delay", `${delay}ms`);
+    });
+    root.classList.add("lang-leaving");
+    window.setTimeout(() => {
+      root.classList.remove("lang-leaving");
+      apply();
+      root.classList.add("lang-entering");
+      window.setTimeout(cleanup, 660);
+    }, 380);
   };
   return (
-    <button type="button" className="pref-toggle lang-toggle" onClick={toggle}
+    <button type="button" className="pref-toggle lang-toggle" onClick={toggle} aria-busy={busy}
       aria-label={lang === "vi" ? "Switch to English" : "Chuyển sang tiếng Việt"}>
       <span className={lang === "vi" ? "is-on" : ""}>VI</span>
       <span className={lang === "en" ? "is-on" : ""}>EN</span>

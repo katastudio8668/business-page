@@ -2282,3 +2282,36 @@ html[data-theme="light"] .theme-gear-btn .theme-icon-moon{color:#7a5a12}
 .theme-gear-btn:focus-visible{outline:none}
 .theme-gear-btn:focus-visible .theme-gear{filter:drop-shadow(0 0 0 #0000) drop-shadow(0 0 6px #e3c078) brightness(1.1)}
 @media(prefers-reduced-motion:reduce){.theme-gear{transition:none}}
+
+/* === Language switch: words morph, active side is a gear ===
+   Visible text blocks crossfade/blur/drift via View Transitions (root
+   snapshot stays still, imagery never flashes); fallback dissolves the
+   words out top-to-bottom, swaps at zero opacity, settles them back in.
+   The active VI/EN circle is a toothed gold gear that slides across and
+   turns a half revolution, matching the theme gear button. */
+.lang-toggle{padding:3px;gap:6px}
+.lang-toggle span{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px #e3c07833;transition:color .35s,box-shadow .35s}
+.lang-toggle span.is-on{box-shadow:none}
+.lang-toggle::before{top:50%;bottom:auto;left:3px;width:36px;height:36px;margin-top:-18px;border-radius:0;
+  background:radial-gradient(circle,#f6e3bb 0 50%,#c9a45c 51% 66%,#e3c078 67% 82%,#a97f2f 100%);
+  clip-path:polygon(90.5% 43.6%,99.8% 45.6%,99.8% 54.4%,90.5% 56.4%,88.3% 64.7%,95.3% 71.1%,91.0% 78.7%,81.9% 75.8%,75.8% 81.9%,78.7% 91.0%,71.1% 95.3%,64.7% 88.3%,56.4% 90.5%,54.4% 99.8%,45.6% 99.8%,43.6% 90.5%,35.3% 88.3%,28.9% 95.3%,21.3% 91.0%,24.2% 81.9%,18.1% 75.8%,9.0% 78.7%,4.7% 71.1%,11.7% 64.7%,9.5% 56.4%,0.2% 54.4%,0.2% 45.6%,9.5% 43.6%,11.7% 35.3%,4.7% 28.9%,9.0% 21.3%,18.1% 24.2%,24.2% 18.1%,21.3% 9.0%,28.9% 4.7%,35.3% 11.7%,43.6% 9.5%,45.6% 0.2%,54.4% 0.2%,56.4% 9.5%,64.7% 11.7%,71.1% 4.7%,78.7% 9.0%,75.8% 18.1%,81.9% 24.2%,91.0% 21.3%,95.3% 28.9%,88.3% 35.3%);
+  transition:transform .6s cubic-bezier(.34,1.25,.4,1),filter .3s}
+html[data-lang="en"] .lang-toggle::before{transform:translateX(calc(100% + 6px)) rotate(180deg)}
+.lang-toggle:hover::before{filter:brightness(1.08)}
+.lang-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Snapshot must hold the gear at its final side, not mid-slide. */
+html.lang-transitioning .lang-toggle::before,html.lang-transitioning .lang-toggle span{transition:none}
+html.lang-transitioning::view-transition-group(*){animation-duration:.62s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+html.lang-transitioning::view-transition-old(*){animation:kata-lang-vt-out .48s cubic-bezier(.4,0,.2,1) both}
+html.lang-transitioning::view-transition-new(*){animation:kata-lang-vt-in .62s cubic-bezier(.22,1,.36,1) both}
+html.lang-transitioning::view-transition-old(root),html.lang-transitioning::view-transition-new(root){animation:none}
+@keyframes kata-lang-vt-out{to{opacity:0;filter:blur(5px);transform:translateY(-7px)}}
+@keyframes kata-lang-vt-in{from{opacity:0;filter:blur(7px);transform:translateY(11px)}}
+html.lang-leaving .lang-anim{animation:kata-lang-out .24s ease-in both;animation-delay:var(--lang-delay,0ms)}
+html.lang-entering .lang-anim{animation:kata-lang-in .46s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--lang-delay,0ms)}
+@keyframes kata-lang-out{to{opacity:0;filter:blur(6px);transform:translateY(-6px)}}
+@keyframes kata-lang-in{from{opacity:0;filter:blur(7px);transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){
+  .lang-toggle::before{transition:none}
+  html.lang-leaving .lang-anim,html.lang-entering .lang-anim{animation:none}
+}
