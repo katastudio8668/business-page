@@ -332,13 +332,17 @@ test("project cards use flat per-card neon hover without tilt", () => {
   assert.equal(new Set(colours).size, 14);
 });
 
-test("philosophy mark is a professional drafting compass, not a sparkle", () => {
+test("philosophy aside is a scroll-driven robo, not copy", () => {
   const page = read("src/app/page.tsx");
   const css = read("src/app/globals.css");
-  assert.match(page, /DraftingCompass/);
-  assert.match(page, /className="philosophy-mark"[^>]*><DraftingCompass size=\{42\} strokeWidth=\{1\.35\}/);
-  assert.doesNotMatch(page, /Sparkles|className="sparkle"/);
-  assert.match(css, /\.philosophy-mark\{[^}]*border-radius:50%;[^}]*box-shadow:/);
+  assert.doesNotMatch(page, /DraftingCompass|philosophy-mark|Đủ đơn giản|Simple enough/);
+  assert.match(page, /className="philosophy-robo-scene"/);
+  assert.match(page, /philosophy-block-key/);
+  assert.match(page, /philosophy-foundation/);
+  assert.match(css, /\.philosophy-section\{[^}]*view-timeline-name:--kata-philosophy/);
+  assert.match(css, /animation-timeline:--kata-philosophy;animation-range:entry 0% entry 100%/);
+  assert.match(css, /@keyframes kata-philosophy-robo-jump\{[^}]*translate\(58px,-460px\)/);
+  assert.match(css, /@keyframes kata-philosophy-key/);
 });
 
 test("remaining sections use compact copy and spacing", () => {

@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Bot, CodeXml, DraftingCompass, HeartHandshake, Mail, Network, PenTool, Phone, Search, Workflow } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Bot, CodeXml, HeartHandshake, Mail, Network, PenTool, Phone, Search, Workflow } from "lucide-react";
 import { Interactions } from "@/components/interactions";
 import { Estimator, FaqSearch, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
@@ -133,7 +133,18 @@ export default async function Home() {
         <section className="philosophy-section section-pad" aria-labelledby="philosophy-title">
           <div className="shell philosophy-inner">
             <div><span className="section-index"><span className="index-dot" /> 06 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote" id="philosophy-title"><span><T vi="“Đơn giản" en="“Simple" /></span>{" "}<span><T vi="với người dùng." en="for users." /></span>{" "}<span><em><T vi="Vững chắc" en="Solid" /></em></span>{" "}<span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
-            <div className="philosophy-aside"><span className="philosophy-mark" aria-hidden="true"><DraftingCompass size={42} strokeWidth={1.35} /></span><p><T vi="Đủ đơn giản. Đủ vững để mở rộng." en="Simple enough. Solid enough to scale." /></p></div>
+            <div className="philosophy-aside" aria-hidden="true">
+              <div className="philosophy-robo-scene">
+                <svg className="philosophy-robo-trail" viewBox="0 0 360 360" fill="none"><path d="M92 8 C 54 96, 58 178, 104 252" stroke="currentColor" strokeWidth="2" strokeDasharray="3 10" strokeLinecap="round" /></svg>
+                <span className="philosophy-block philosophy-block-a" />
+                <span className="philosophy-block philosophy-block-b" />
+                <span className="philosophy-block philosophy-block-key" />
+                <span className="philosophy-foundation" />
+                <span className="philosophy-robo-spark" />
+                <span className="philosophy-robo-figure" />
+                <span className="philosophy-robo-ground" />
+              </div>
+            </div>
           </div>
         </section>
 
