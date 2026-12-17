@@ -3026,3 +3026,47 @@ html[data-theme="light"] .feature-switch{background:#7a5a1218}
   .project-card:hover .art-tts,.project-card:focus-visible .art-tts,
   .project-card:hover .art-mcp,.project-card:focus-visible .art-mcp{animation:none !important}
 }
+
+
+/* Landing-page cards from thanhtai-tran.vercel.app + FAQ diagonal fix.
+   The legacy FAQ rule rotated every summary span when open; only the
+   plus toggle may rotate, question/number text stays horizontal. */
+.faq-item summary>span{transform:none}
+.faq-item[open] summary>.faq-toggle{transform:rotate(45deg)}
+.project-grid{grid-template-areas:
+  "rental rental rental rental tts tts"
+  "novel novel novel novel mcp mcp"
+  "isofh isofh isofh flymore flymore flymore"
+  "auvenir auvenir auvenir auvenir deloitte deloitte"
+  "xeleb xeleb xeleb makeup makeup makeup"
+  "seoleo seoleo fourward fourward nixus nixus"}
+.project-card:nth-child(9){grid-area:xeleb;--card-neon:#fda4af;--card-neon-core:#fff1f2}
+.project-card:nth-child(10){grid-area:makeup;--card-neon:#f0abfc;--card-neon-core:#fdf4ff}
+.project-card:nth-child(11){grid-area:seoleo;--card-neon:#facc15;--card-neon-core:#fefce8}
+.project-card:nth-child(12){grid-area:fourward;--card-neon:#38bdf8;--card-neon-core:#f0f9ff}
+.project-card:nth-child(13){grid-area:nixus;--card-neon:#a78bfa;--card-neon-core:#f5f3ff}
+.project-card:nth-child(9) .project-art,.project-card:nth-child(10) .project-art{min-height:235px}
+.project-card:nth-child(11) .project-art,.project-card:nth-child(12) .project-art,.project-card:nth-child(13) .project-art{min-height:205px}
+.art-xeleb{background-image:url("https://thanhtai-tran.vercel.app/assets/xeleb-DSfHq-It.webp") !important}
+.art-makeup{background-image:url("https://thanhtai-tran.vercel.app/assets/kata-Z0WqNOVm.webp") !important}
+.art-seoleo{background-image:url("https://thanhtai-tran.vercel.app/assets/seoleo-Bt_rWiOm.webp") !important}
+.art-fourward{background-image:url("https://thanhtai-tran.vercel.app/assets/4ward-CQI1KlAJ.webp") !important}
+.art-nixus{background-image:url("https://thanhtai-tran.vercel.app/assets/nixus-IHxwzPLY.webp") !important}
+.art-xeleb,.art-makeup,.art-seoleo,.art-fourward,.art-nixus{background-size:cover !important;background-position:top center !important;background-repeat:no-repeat !important}
+@media(max-width:1020px){
+  .project-grid{grid-template-areas:
+    "rental rental rental rental"
+    "tts tts novel novel"
+    "mcp mcp novel novel"
+    "isofh isofh flymore flymore"
+    "auvenir auvenir deloitte deloitte"
+    "xeleb xeleb makeup makeup"
+    "seoleo seoleo fourward fourward"
+    "nixus nixus nixus nixus"}
+}
+@media(max-width:620px){
+  .project-grid{grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte" "xeleb" "makeup" "seoleo" "fourward" "nixus"}
+  .project-card:nth-child(9) .project-art,.project-card:nth-child(10) .project-art,
+  .project-card:nth-child(11) .project-art,.project-card:nth-child(12) .project-art,
+  .project-card:nth-child(13) .project-art{min-height:190px}
+}

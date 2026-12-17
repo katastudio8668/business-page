@@ -260,7 +260,7 @@ test("project gallery grid uses named uneven areas without sibling dimming", () 
   assert.match(css, /\.project-card:nth-child\(3\)\{grid-area:tts\}/);
   assert.match(css, /\.project-card:nth-child\(4\)\{grid-area:mcp\}/);
   assert.match(css, /@media\(max-width:1020px\)\{[\s\S]*?"tts tts novel novel"\s*"mcp mcp novel novel"/);
-  assert.match(css, /@media\(max-width:620px\)\{[\s\S]*?grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte"/);
+  assert.match(css, /grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte" "xeleb" "makeup" "seoleo" "fourward" "nixus"/);
   // Focused-tile clip morph only; neighbours never dim like disabled cards.
   assert.match(css, /\.project-linked:hover \.project-art,[\s\S]*?clip-path:inset\(12px 12px 0 12px round 24px 24px 0 0\)/);
   assert.match(css, /\.project-grid:hover \.project-card:not\(:hover\)\{filter:none !important;opacity:1\}/);
@@ -277,11 +277,11 @@ test("project cards use flat per-card neon hover without tilt", () => {
   assert.match(css, /\.project-card:hover::before,\.project-linked:focus-visible::before\{opacity:1;animation:cta-orbit 1\.8s linear infinite\}/);
   assert.match(css, /\.project-card::after\{[^}]*radial-gradient\(ellipse at center,color-mix\(in srgb,var\(--card-neon\)/);
   assert.match(css, /\.project-card:hover,\.project-linked:focus-visible\{\s*transform:none;\s*border-color:var\(--card-neon\);/);
-  // Every one of the eight cards owns a distinct neon colour.
-  const colours = [...css.matchAll(/\.project-card:nth-child\((\d)\)\{--card-neon:(#[0-9a-f]{6});/gi)]
+  // Every one of the thirteen cards owns a distinct neon colour.
+  const colours = [...css.matchAll(/\.project-card:nth-child\((\d+)\)\{(?:grid-area:\w+;)?--card-neon:(#[0-9a-f]{6});/gi)]
     .map(([, , colour]) => colour.toLowerCase());
-  assert.equal(colours.length, 8);
-  assert.equal(new Set(colours).size, 8);
+  assert.equal(colours.length, 13);
+  assert.equal(new Set(colours).size, 13);
 });
 
 test("philosophy mark is a professional drafting compass, not a sparkle", () => {
@@ -324,4 +324,26 @@ test("FAQ is a search rail with numbered answer cards", () => {
   assert.match(css, /\.faq-item summary\{\s*display:grid;grid-template-columns:42px minmax\(0,1fr\) 38px/);
   assert.match(data, /Bắt đầu dự án thế nào\?/);
   assert.doesNotMatch(data, /Bắt đầu một dự án với KATA Studio như thế nào\?/);
+});
+
+
+test("landing page cards come from the portfolio archive", () => {
+  const data = read("src/data/portfolio.ts");
+  const css = read("src/app/globals.css");
+  for (const name of ["Xeleb Landing", "Kata Makeup", "SEOLEO", "4Ward AI", "Nixus AI"]) {
+    assert.match(data, new RegExp(name.replace(" ", "\\s")));
+  }
+  assert.match(data, /https:\/\/xeleb-landing\.vercel\.app\//);
+  assert.match(data, /https:\/\/www\.kata\.makeup\//);
+  assert.match(data, /https:\/\/seoleo\.vercel\.app\//);
+  assert.match(data, /https:\/\/4wardai\.vercel\.app\//);
+  assert.match(data, /https:\/\/nixus\.vercel\.app\//);
+  assert.match(css, /"xeleb xeleb xeleb makeup makeup makeup"\s*"seoleo seoleo fourward fourward nixus nixus"/);
+  assert.match(css, /\.art-xeleb\{background-image:url\("https:\/\/thanhtai-tran\.vercel\.app\/assets\/xeleb-/);
+});
+
+test("FAQ question text never rotates diagonally", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /\.faq-item summary>span\{transform:none\}/);
+  assert.match(css, /\.faq-item\[open\] summary>\.faq-toggle\{transform:rotate\(45deg\)\}/);
 });
