@@ -2511,8 +2511,8 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900p
   grid-template-columns:repeat(6,minmax(0,1fr));
   grid-auto-flow:dense;
   grid-template-areas:
-    "rental rental rental rental novel novel"
-    "tts tts mcp mcp novel novel"
+    "rental rental rental rental tts tts"
+    "novel novel novel novel mcp mcp"
     "isofh isofh isofh flymore flymore flymore"
     "auvenir auvenir auvenir auvenir deloitte deloitte";
   gap:20px;
@@ -2538,7 +2538,8 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900p
 }
 .project-info{flex:0 1 auto}
 .project-card:nth-child(1) .project-art{min-height:310px}
-.project-card:nth-child(2) .project-art{min-height:360px}
+/* NovelOS now spans the former TTS+MCP row, so its art is wide, not tall. */
+.project-card:nth-child(2) .project-art{min-height:260px}
 .project-card:nth-child(3) .project-art,
 .project-card:nth-child(4) .project-art{min-height:185px}
 .project-card:nth-child(5) .project-art,
@@ -2558,8 +2559,8 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900p
     grid-template-columns:repeat(4,minmax(0,1fr));
     grid-template-areas:
       "rental rental rental rental"
-      "novel novel tts tts"
-      "novel novel mcp mcp"
+      "tts tts novel novel"
+      "mcp mcp novel novel"
       "isofh isofh flymore flymore"
       "auvenir auvenir deloitte deloitte";
     gap:18px;
@@ -2570,7 +2571,7 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900p
 @media(max-width:620px){
   .project-grid{
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"rental" "novel" "tts" "mcp" "isofh" "flymore" "auvenir" "deloitte";
+    grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte";
     gap:16px;
   }
   .project-card{grid-column:auto !important;grid-row:auto !important}

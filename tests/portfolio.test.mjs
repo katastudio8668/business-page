@@ -226,11 +226,14 @@ test("scroll performance avoids per-frame layout reads and offscreen rendering",
 
 test("project gallery grid uses named uneven areas without sibling dimming", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.project-grid\{[^}]*grid-auto-flow:dense;[^}]*grid-template-areas:\s*"rental rental rental rental novel novel"\s*"tts tts mcp mcp novel novel"/);
+  // NovelOS spans the former TTS+MCP row; TTS/MCP stack in NovelOS's old column.
+  assert.match(css, /\.project-grid\{[^}]*grid-auto-flow:dense;[^}]*grid-template-areas:\s*"rental rental rental rental tts tts"\s*"novel novel novel novel mcp mcp"/);
   assert.match(css, /"auvenir auvenir auvenir auvenir deloitte deloitte"/);
   assert.match(css, /\.project-card:nth-child\(2\)\{grid-area:novel\}/);
-  assert.match(css, /@media\(max-width:1020px\)\{[\s\S]*?"novel novel tts tts"\s*"novel novel mcp mcp"/);
-  assert.match(css, /@media\(max-width:620px\)\{[\s\S]*?grid-template-areas:"rental" "novel" "tts" "mcp" "isofh" "flymore" "auvenir" "deloitte"/);
+  assert.match(css, /\.project-card:nth-child\(3\)\{grid-area:tts\}/);
+  assert.match(css, /\.project-card:nth-child\(4\)\{grid-area:mcp\}/);
+  assert.match(css, /@media\(max-width:1020px\)\{[\s\S]*?"tts tts novel novel"\s*"mcp mcp novel novel"/);
+  assert.match(css, /@media\(max-width:620px\)\{[\s\S]*?grid-template-areas:"rental" "tts" "mcp" "novel" "isofh" "flymore" "auvenir" "deloitte"/);
   // Focused-tile clip morph only; neighbours never dim like disabled cards.
   assert.match(css, /\.project-linked:hover \.project-art,[\s\S]*?clip-path:inset\(12px 12px 0 12px round 24px 24px 0 0\)/);
   assert.match(css, /\.project-grid:hover \.project-card:not\(:hover\)\{filter:none !important;opacity:1\}/);
