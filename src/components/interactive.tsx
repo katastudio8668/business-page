@@ -265,10 +265,10 @@ export function RobotMascot() {
         const roll = Math.random();
         const mood = roll < 0.62 ? "blink" : roll < 0.85 ? "half" : "happy";
         setEyes(mood);
-        timer = window.setTimeout(() => { if (alive) { setEyes(""); loop(); } }, mood === "blink" ? 160 : 850);
-      }, 2200 + Math.random() * 2800);
+        timer = window.setTimeout(() => { if (alive) { setEyes(""); loop(); } }, mood === "blink" ? 260 : 900);
+      }, 1800 + Math.random() * 2400);
     };
-    const start = window.setTimeout(loop, 1600);
+    const start = window.setTimeout(() => { if (alive) { setEyes("blink"); timer = window.setTimeout(() => { if (alive) { setEyes(""); loop(); } }, 260); } }, 1700);
     return () => { alive = false; window.clearTimeout(timer); window.clearTimeout(start); };
   }, [facing]);
   const enter = () => { robotHoverRef.current = true; setFacing(true); };
@@ -280,7 +280,7 @@ export function RobotMascot() {
       <span className="ws-item ws-monitor-main" aria-hidden="true"><span className="screen screen-code"><i>const kata = build()</i><i>await deploy(&quot;prod&quot;)</i><i>tests ✓ 16/16</i><i>ship(it)</i></span></span>
       <span className="ws-item ws-monitor-vertical" aria-hidden="true"><span className="screen screen-matrix"><i>アイウエオカキクケコサシスセソタチツテトナニヌネノ</i><i>0123456789ABCDEF0123456789ABCDEF</i><i>カタカナマトリックスレインコード</i></span></span>
       <span className="ws-item ws-cpu" aria-hidden="true" />
-      <span className="ws-item ws-macbook" aria-hidden="true"><span className="screen screen-terminal"><i>$ npm run build</i><i>✓ compiled</i><i>$ vercel --prod</i></span></span>
+      <span className="ws-item ws-macbook" aria-hidden="true"><span className="screen screen-terminal"><i>$ build</i><i>✓ compiled</i><i>$ deploy</i></span></span>
       <span className="ws-item ws-phone" aria-hidden="true"><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
       <span className="ws-item ws-keyboard" aria-hidden="true" />
       <span className="ws-item ws-mouse" aria-hidden="true" />

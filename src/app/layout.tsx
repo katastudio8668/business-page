@@ -43,8 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi" data-theme="dark" data-lang="vi" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
       <head>
-        <link rel="preload" as="image" href="/images/hero-bg.svg" fetchPriority="high" />
-        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('kata-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('kata-lang');if(l){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('kata-theme');if(t!=='light'&&t!=='dark')t='dark';document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;var p=document.createElement('link');p.rel='preload';p.as='image';p.href=t==='light'?'/images/room-day.svg':'/images/room-night.svg';p.fetchPriority='high';document.head.appendChild(p);var l=localStorage.getItem('kata-lang');if(l==='en'||l==='vi'){document.documentElement.dataset.lang=l;document.documentElement.lang=l;}}catch(e){document.documentElement.dataset.theme='dark';}" }} />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

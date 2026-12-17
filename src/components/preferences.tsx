@@ -49,6 +49,7 @@ export function LangToggle() {
 
 export function ThemeToggle() {
   const lang = useLang();
+  useEffect(() => { window.dispatchEvent(new Event("kata-theme")); }, []);
   const theme = useSyncExternalStore(
     callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
@@ -57,7 +58,7 @@ export function ThemeToggle() {
   const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const next = theme === "dark" ? "light" : "dark";
     const apply = () => {
-      document.documentElement.dataset.theme = next;
+      document.documentElement.dataset.theme = next; document.documentElement.style.colorScheme = next;
       try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
       window.dispatchEvent(new Event("kata-theme"));
     };
