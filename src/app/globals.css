@@ -2496,3 +2496,95 @@ html[data-theme="light"] .button::after,html[data-theme="light"] .choice::after{
 main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
 .cursor-glow{width:420px;height:420px;mix-blend-mode:normal;will-change:auto;contain:strict}
 .lang-toggle,.pref-toggle:not(.lang-toggle){backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Project gallery grid — synthesis of the six CodePen references Trần gave
+   (technique only, no copied code):
+   finbyz mixed content heights · paula_m uneven row widths ·
+   elienemb dense auto-flow + span tiles + cover art ·
+   haptichash clip-path morph on the focused tile ·
+   BB98uk named grid areas repositioned per breakpoint ·
+   Paul Truong bento reveal (live pen itself was not extractable).
+   Sibling dimming from haptichash is intentionally NOT used: Trần already
+   rejected other cards looking disabled on hover. */
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-auto-flow:dense;
+  grid-template-areas:
+    "rental rental rental rental novel novel"
+    "tts tts mcp mcp novel novel"
+    "isofh isofh isofh flymore flymore flymore"
+    "auvenir auvenir auvenir auvenir deloitte deloitte";
+  gap:20px;
+  align-items:stretch;
+}
+.project-card:nth-child(1){grid-area:rental}
+.project-card:nth-child(2){grid-area:novel}
+.project-card:nth-child(3){grid-area:tts}
+.project-card:nth-child(4){grid-area:mcp}
+.project-card:nth-child(5){grid-area:isofh}
+.project-card:nth-child(6){grid-area:flymore}
+.project-card:nth-child(7){grid-area:auvenir}
+.project-card:nth-child(8){grid-area:deloitte}
+.project-card{height:100%;min-width:0}
+.project-art{
+  flex:1 0 auto;
+  height:auto !important;
+  min-height:210px;
+  background-size:cover;
+  background-position:top center;
+  clip-path:inset(0 0 0 0 round 0);
+  transition:clip-path .55s cubic-bezier(.22,1,.36,1),filter .55s ease;
+}
+.project-info{flex:0 1 auto}
+.project-card:nth-child(1) .project-art{min-height:310px}
+.project-card:nth-child(2) .project-art{min-height:360px}
+.project-card:nth-child(3) .project-art,
+.project-card:nth-child(4) .project-art{min-height:185px}
+.project-card:nth-child(5) .project-art,
+.project-card:nth-child(6) .project-art{min-height:225px}
+.project-card:nth-child(7) .project-art{min-height:245px}
+.project-card:nth-child(8) .project-art{min-height:205px}
+/* Focused tile morphs its image window (haptichash clip idea, softened to
+   rounded inset so screenshots stay readable); neighbours stay untouched. */
+.project-linked:hover .project-art,
+.project-linked:focus-visible .project-art{
+  clip-path:inset(12px 12px 0 12px round 24px 24px 0 0);
+  filter:saturate(1.12) brightness(1.05);
+}
+.project-grid:hover .project-card:not(:hover){filter:none !important;opacity:1}
+@media(max-width:1020px){
+  .project-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-areas:
+      "rental rental rental rental"
+      "novel novel tts tts"
+      "novel novel mcp mcp"
+      "isofh isofh flymore flymore"
+      "auvenir auvenir deloitte deloitte";
+    gap:18px;
+  }
+  .project-card:nth-child(1) .project-art{min-height:280px}
+  .project-card:nth-child(2) .project-art{min-height:330px}
+}
+@media(max-width:620px){
+  .project-grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"rental" "novel" "tts" "mcp" "isofh" "flymore" "auvenir" "deloitte";
+    gap:16px;
+  }
+  .project-card{grid-column:auto !important;grid-row:auto !important}
+  .project-card:nth-child(1) .project-art,
+  .project-card:nth-child(2) .project-art{min-height:250px}
+  .project-card:nth-child(3) .project-art,
+  .project-card:nth-child(4) .project-art,
+  .project-card:nth-child(8) .project-art{min-height:180px}
+  .project-card:nth-child(5) .project-art,
+  .project-card:nth-child(6) .project-art,
+  .project-card:nth-child(7) .project-art{min-height:205px}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-art{transition:none}
+  .project-linked:hover .project-art,
+  .project-linked:focus-visible .project-art{clip-path:inset(0 0 0 0 round 0);filter:none}
+}

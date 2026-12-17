@@ -223,3 +223,15 @@ test("scroll performance avoids per-frame layout reads and offscreen rendering",
   const render = fallback.slice(fallback.indexOf("const renderScroll"), fallback.indexOf("const schedule"));
   assert.doesNotMatch(render, /querySelectorAll|getBoundingClientRect/);
 });
+
+test("project gallery grid uses named uneven areas without sibling dimming", () => {
+  const css = read("src/app/globals.css");
+  assert.match(css, /\.project-grid\{[^}]*grid-auto-flow:dense;[^}]*grid-template-areas:\s*"rental rental rental rental novel novel"\s*"tts tts mcp mcp novel novel"/);
+  assert.match(css, /"auvenir auvenir auvenir auvenir deloitte deloitte"/);
+  assert.match(css, /\.project-card:nth-child\(2\)\{grid-area:novel\}/);
+  assert.match(css, /@media\(max-width:1020px\)\{[\s\S]*?"novel novel tts tts"\s*"novel novel mcp mcp"/);
+  assert.match(css, /@media\(max-width:620px\)\{[\s\S]*?grid-template-areas:"rental" "novel" "tts" "mcp" "isofh" "flymore" "auvenir" "deloitte"/);
+  // Focused-tile clip morph only; neighbours never dim like disabled cards.
+  assert.match(css, /\.project-linked:hover \.project-art,[\s\S]*?clip-path:inset\(12px 12px 0 12px round 24px 24px 0 0\)/);
+  assert.match(css, /\.project-grid:hover \.project-card:not\(:hover\)\{filter:none !important;opacity:1\}/);
+});
