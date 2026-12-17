@@ -1810,3 +1810,39 @@ html[data-theme="light"] .lamp-cone{opacity:.10}
  .ws-keyboard{left:34%;bottom:21%;width:30%}.ws-chair{left:28%;width:46%}
  .ws-scene .hero-robot{left:31.5%;width:41% !important}
 }
+
+/* === Hero props grounded on one desk plane (final geometry) ===
+   Scene aspect 1.35. Desk 70% wide, 700/320: height 43.2% of scene,
+   tabletop back edge at bottom:30%, front edge at bottom:24.6%.
+   Every desk prop foot/base sits at 29.1-29.3%; keyboard/mouse sit
+   on the front surface plane with rotateX perspective. The robot
+   sprite already contains its chair + casters, so no second chair. */
+.ws-chair{display:none !important}
+.ws-item{filter:saturate(1.04) contrast(1.03) drop-shadow(-5px 7px 6px #0f172a38)}
+.ws-desk{left:18%;bottom:1%;width:70%;aspect-ratio:700/320;z-index:2;filter:saturate(1.05) contrast(1.02) drop-shadow(-8px 10px 10px #0f172a33)}
+.ws-lamp{left:17.8%;bottom:29.2%;width:9.5%;z-index:5}
+.ws-macbook{left:23.5%;bottom:29.3%;width:13%;z-index:4}
+.ws-monitor-main{left:35%;bottom:29.1%;width:37%;z-index:3}
+.ws-monitor-vertical{left:73.5%;bottom:29.1%;width:12%;z-index:3}
+.ws-phone{left:70.8%;bottom:29.3%;width:3.7%;z-index:4}
+.ws-keyboard{left:43%;bottom:24.6%;width:20%;z-index:4;transform:perspective(700px) rotateX(48deg);transform-origin:50% 100%}
+.ws-mouse{left:64.8%;bottom:24.5%;width:5%;z-index:4;transform:perspective(500px) rotateX(36deg);transform-origin:50% 100%}
+.ws-keyboard::after,.ws-mouse::after{left:5%;right:5%;bottom:-6%;height:12%}
+.ws-monitor-main::after,.ws-monitor-vertical::after,.ws-lamp::after{display:block;left:32%;right:32%;bottom:-1.5%;height:4%}
+.ws-plant{left:79%;bottom:1%;width:18%;z-index:1;filter:saturate(.96) contrast(1.04) drop-shadow(-6px 9px 8px #0f172a38)}
+.ws-cpu{left:86%;bottom:.8%;width:12%;z-index:4;filter:saturate(1.05) contrast(1.04) drop-shadow(-10px 14px 12px #0f172a55)}
+.ws-cpu::after{display:block;left:2%;right:2%;bottom:-2.5%;height:6%;background:radial-gradient(ellipse,#02061780,transparent 72%)}
+.ws-scene .hero-robot{left:40%;width:28% !important;bottom:.8% !important;z-index:6;opacity:1 !important;visibility:visible !important;filter:saturate(1.05) contrast(1.03) drop-shadow(-6px 10px 9px #0f172a44)}
+.ws-scene .hero-robot .robot-button{display:block;width:100% !important;opacity:1 !important;visibility:visible !important}
+.ws-scene .hero-robot .desk-sprite{display:block;width:100% !important;height:auto !important;aspect-ratio:192/240 !important;background-image:url("/images/robot-anime-turn-sprite.svg") !important;background-size:600% 400% !important;background-repeat:no-repeat !important;opacity:1 !important;visibility:visible !important}
+/* theme icon follows html[data-theme] from first paint, no JS snapshot */
+.theme-icon-sun,.theme-icon-moon{display:none}
+html[data-theme="dark"] .theme-icon-sun{display:block}
+html[data-theme="light"] .theme-icon-moon{display:block}
+@media(max-width:900px){
+ .ws-desk{left:4%;bottom:0;width:92%}
+ .ws-monitor-main{left:27%;bottom:37.2%;width:46%}
+ .ws-keyboard{left:39%;bottom:31.4%;width:24%}
+ .ws-plant{left:78%;width:19%}
+ .ws-scene .hero-robot{left:40%;width:30% !important;bottom:0 !important}
+}

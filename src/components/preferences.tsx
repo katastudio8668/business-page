@@ -31,7 +31,7 @@ export function LangToggle() {
     document.title = document.documentElement.dataset.lang === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
   }, []);
   const toggle = () => {
-    const next: Lang = lang === "vi" ? "en" : "vi";
+    const next: Lang = document.documentElement.dataset.lang === "en" ? "vi" : "en";
     document.documentElement.dataset.lang = next;
     document.documentElement.lang = next;
     document.title = next === "en" ? "KATA Studio | Software, AI & Digital Transformation" : "KATA Studio | Thiết kế phần mềm, AI & Chuyển đổi số";
@@ -50,13 +50,13 @@ export function LangToggle() {
 export function ThemeToggle() {
   const lang = useLang();
   useEffect(() => { window.dispatchEvent(new Event("kata-theme")); }, []);
-  const theme = useSyncExternalStore(
+  useSyncExternalStore(
     callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
     () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as "dark" | "light",
     () => "dark" as const,
   );
   const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const next = theme === "dark" ? "light" : "dark";
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     const apply = () => {
       document.documentElement.dataset.theme = next; document.documentElement.style.colorScheme = next;
       try { localStorage.setItem("kata-theme", next); } catch { /* private mode */ }
@@ -93,8 +93,8 @@ export function ThemeToggle() {
       onMouseLeave={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: false }))}
       onFocus={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: true }))}
       onBlur={() => window.dispatchEvent(new CustomEvent("kata-remote-hover", { detail: false }))}
-      aria-label={lang === "en" ? (theme === "dark" ? "Switch to light theme" : "Switch to dark theme") : (theme === "dark" ? "Chuyển giao diện sáng" : "Chuyển giao diện tối")}>
-      {theme === "dark" ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+      aria-label={lang === "en" ? "Toggle light / dark theme" : "Đổi giao diện sáng / tối"}>
+      <Sun className="theme-icon-sun" size={18} aria-hidden="true" /><Moon className="theme-icon-moon" size={18} aria-hidden="true" />
     </button>
   );
 }

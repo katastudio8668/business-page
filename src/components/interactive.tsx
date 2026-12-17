@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Copy, Plus, Search } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 import { site } from "@/config/site";
 import { useLang } from "@/components/preferences";
-import { ChairProp, DeskProp, KeyboardProp, LampProp, MacbookProp, MonitorMainProp, MonitorVerticalProp, MouseProp, PcProp, PhoneProp } from "@/components/hero-props";
+import { DeskProp, KeyboardProp, LampProp, MacbookProp, MonitorMainProp, MonitorVerticalProp, MouseProp, PcProp, PhoneProp } from "@/components/hero-props";
 
 /* ---------- Product explorer (tabs) ---------- */
 export function ProductExplorer({ projects }: { projects: readonly Project[] }) {
@@ -286,7 +286,6 @@ export function RobotMascot() {
       <span className="ws-item ws-phone" aria-hidden="true"><PhoneProp /><span className="screen screen-dash"><i /><b /><b /><b /></span></span>
       <span className="ws-item ws-keyboard" aria-hidden="true"><KeyboardProp /></span>
       <span className="ws-item ws-mouse" aria-hidden="true"><MouseProp /></span>
-      <span className="ws-item ws-chair" aria-hidden="true"><ChairProp /></span>
       <span className={`hero-robot${facing ? " is-facing" : ""}${remote !== "idle" ? ` is-remote-${remote}` : ""}${facing && eyes ? ` eyes-${eyes}` : ""}`}>
         <button type="button" className="robot-button" onMouseEnter={enter} onMouseLeave={leave} onFocus={enter} onBlur={leave}
           aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>

@@ -3,19 +3,19 @@
    Original artwork; no CodePen code copied. */
 const rows = [14, 14, 13, 12];
 export function DeskProp() {
-  return (<svg className="prop-svg" viewBox="0 0 700 380" aria-hidden="true">
+  return (<svg className="prop-svg" viewBox="0 0 700 320" aria-hidden="true">
     <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stopColor="#b57943"/><stop offset=".5" stopColor="#d29a5b"/><stop offset="1" stopColor="#9c6535"/></linearGradient>
     <linearGradient id="woodEdge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8a552c"/><stop offset="1" stopColor="#65401f"/></linearGradient></defs>
-    <ellipse cx="350" cy="362" rx="320" ry="14" fill="#000" opacity=".18"/>
-    <path d="M70 118 L92 350 h24 L104 132Z" fill="#26303d"/><path d="M600 118 L584 350 h24 L630 132Z" fill="#1d2632"/>
-    <rect x="82" y="338" width="58" height="10" rx="5" fill="#111827"/><rect x="562" y="338" width="58" height="10" rx="5" fill="#111827"/>
-    <rect x="470" y="132" width="150" height="196" rx="8" fill="#7c4f2a"/>
-    {[0,1,2].map(i=><g key={i}><rect x="484" y={148+i*60} width="122" height="46" rx="6" fill="#96633a" stroke="#5f3c1e" strokeWidth="2"/><rect x="526" y={166+i*60} width="38" height="7" rx="3.5" fill="#e7c27d"/></g>)}
-    <rect x="118" y="140" width="330" height="18" rx="5" fill="#3b4656"/><circle cx="150" cy="149" r="4" fill="#fbbf24"/><circle cx="170" cy="149" r="4" fill="#38bdf8"/>
-    <path d="M18 92 L682 92 L650 132 L48 132Z" fill="url(#wood)"/>
-    <path d="M48 132 L650 132 L642 150 L56 150Z" fill="url(#woodEdge)"/>
-    {[0,1,2,3,4].map(i=><path key={i} d={`M${60+i*18} ${102+i*6} C220 ${96+i*7} 470 ${108+i*5} ${640-i*14} ${100+i*6}`} stroke="#8a552c" strokeWidth="2" fill="none" opacity=".35"/>)}
-    <rect x="92" y="78" width="516" height="12" rx="6" fill="#5b3a1e" opacity=".55"/>
+    <ellipse cx="350" cy="306" rx="320" ry="14" fill="#000" opacity=".18"/>
+    <path d="M70 132 L92 300 h24 L104 146Z" fill="#26303d"/><path d="M600 132 L584 300 h24 L630 146Z" fill="#1d2632"/>
+    <rect x="82" y="290" width="58" height="10" rx="5" fill="#111827"/><rect x="562" y="290" width="58" height="10" rx="5" fill="#111827"/>
+    <rect x="470" y="150" width="150" height="140" rx="8" fill="#7c4f2a"/>
+    {[0,1,2].map(i=><g key={i}><rect x="484" y={162+i*44} width="122" height="36" rx="6" fill="#96633a" stroke="#5f3c1e" strokeWidth="2"/><rect x="526" y={176+i*44} width="38" height="7" rx="3.5" fill="#e7c27d"/></g>)}
+    <rect x="118" y="154" width="330" height="18" rx="5" fill="#3b4656"/><circle cx="150" cy="163" r="4" fill="#fbbf24"/><circle cx="170" cy="163" r="4" fill="#38bdf8"/>
+    <path d="M18 104 L682 104 L650 144 L48 144Z" fill="url(#wood)"/><path d="M18 104 L682 104 L668 122 L34 122Z" fill="#f3c98b" opacity=".38"/>
+    <path d="M48 144 L650 144 L642 162 L56 162Z" fill="url(#woodEdge)"/>
+    {[0,1,2,3,4].map(i=><path key={i} d={`M${60+i*18} ${112+i*6} C220 ${108+i*6} 470 ${118+i*5} ${640-i*14} ${110+i*6}`} stroke="#8a552c" strokeWidth="2" fill="none" opacity=".35"/>)}
+    <rect x="92" y="92" width="516" height="12" rx="6" fill="#5b3a1e" opacity=".55"/>
   </svg>);
 }
 export function MonitorMainProp() {
