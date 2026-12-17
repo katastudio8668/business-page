@@ -2315,3 +2315,12 @@ html.lang-entering .lang-anim{animation:kata-lang-in .46s cubic-bezier(.22,1,.36
   .lang-toggle::before{transition:none}
   html.lang-leaving .lang-anim,html.lang-entering .lang-anim{animation:none}
 }
+
+/* === Header consultation CTA: gentle magnetic pull + neon underglow === */
+.header-cta{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;transition:transform .38s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .45s ease,background-color .35s ease,color .35s ease}
+.header-cta::after{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-13px;height:18px;border-radius:50%;background:radial-gradient(ellipse at center,#f6d98c99 0%,#e3c07855 38%,transparent 72%);filter:blur(9px);opacity:0;transform:translateY(-3px) scaleX(.82);transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.header-cta:hover,.header-cta:focus-visible{border-color:#f6d98c;box-shadow:0 0 0 1px #f6d98c66,0 0 14px #e3c07866,0 0 30px #e3c07833,inset 0 0 12px #e3c0781f}
+.header-cta:hover::after,.header-cta:focus-visible::after{opacity:.82;transform:translateY(1px) scaleX(1)}
+html[data-theme="light"] .header-cta:hover,html[data-theme="light"] .header-cta:focus-visible{border-color:#b98c34;box-shadow:0 0 0 1px #d9ad4d55,0 0 12px #d9ad4d55,0 0 26px #d9ad4d2e,inset 0 0 10px #d9ad4d1a}
+html[data-theme="light"] .header-cta::after{background:radial-gradient(ellipse at center,#d9ad4d80 0%,#e3c07840 42%,transparent 72%)}
+@media(prefers-reduced-motion:reduce){.header-cta,.header-cta::after{transition:none}}

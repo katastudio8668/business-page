@@ -126,7 +126,13 @@ export function Interactions() {
         const rect = el.getBoundingClientRect();
         const dx = event.clientX - (rect.left + rect.width / 2);
         const dy = event.clientY - (rect.top + rect.height / 2);
-        el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.28}px)`;
+        const gentle = el.classList.contains("header-cta");
+        const pullX = gentle ? 0.045 : 0.18;
+        const pullY = gentle ? 0.07 : 0.28;
+        const limit = gentle ? 3 : Number.POSITIVE_INFINITY;
+        const x = Math.max(-limit, Math.min(limit, dx * pullX));
+        const y = Math.max(-limit, Math.min(limit, dy * pullY));
+        el.style.transform = `translate(${x}px, ${y}px)`;
       };
       const onLeave = () => { el.style.transform = ""; };
       el.addEventListener("pointermove", onMove);
