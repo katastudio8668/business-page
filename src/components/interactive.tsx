@@ -278,13 +278,13 @@ export function RobotMascot() {
       <span className="ws-item ws-macbook" /><span className="ws-item ws-phone" />
       <span className="ws-item ws-lamp" /><span className="ws-item ws-plant" />
       <span className="ws-item ws-keyboard" /><span className="ws-item ws-mouse" />
-    </span>
     <span className={`hero-robot${facing ? " is-facing" : ""}${cord !== "idle" ? ` is-cord-${cord}` : ""}`}>
       {cordPath ? createPortal(<svg className={`theme-cord is-${cord}`} aria-hidden="true"><path className="cord-shadow" d={cordPath} /><path className="cord-core" d={cordPath} /><path className="cord-braid-a" d={cordPath} /><path className="cord-braid-b" d={cordPath} /><g className="cord-handle" transform={`translate(${cordPath.split(" ").at(-2)} ${cordPath.split(" ").at(-1)}) rotate(24)`}><rect x="-3.5" y="-2" width="7" height="18" rx="3.5" /><circle cx="0" cy="0" r="3.2" /></g></svg>, document.body) : null}
       <button type="button" className="robot-button" onMouseEnter={() => setFacing(true)} onMouseLeave={() => setFacing(false)} onFocus={() => setFacing(true)} onBlur={() => setFacing(false)}
         aria-label={lang === "en" ? "KATA Robo seated at its desk, hover to turn the chair" : "KATA Robo ngồi làm việc, di chuột để quay ghế"}>
         <span ref={spriteRef} className="robot-sprite desk-sprite" role="img" aria-label="KATA Robo" style={{ backgroundPosition: "0% 0%" }} />
       </button>
+    </span>
     </span></>
   );
 }
