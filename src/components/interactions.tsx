@@ -38,6 +38,92 @@ export function Interactions() {
       cleanups.push(() => io.disconnect());
     }
 
+
+    // One guide robo for the whole page. Invisible anchors mark the two
+    // sections that need it (Connect = solve the puzzle, Philosophy = push
+    // the module); scrolling to one makes the same robo jump there with the
+    // sprite jump cycle, land, then play that section's action. Scrolling
+    // back reverses the trip. No second guide figure exists in the DOM.
+    const guide = document.querySelector<HTMLElement>(".guide-robo");
+    const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-guide-anchor]"));
+    if (guide && anchors.length) {
+      let current: string | null = null;
+      let jumping = false;
+      let raf = 0;
+      let actionTimer = 0;
+      const place = (rect: DOMRect) => {
+        guide.style.width = `${rect.width}px`;
+        guide.style.height = `${rect.height}px`;
+        guide.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0)`;
+      };
+      const visibleAnchors = () => anchors
+        .map(el => ({ id: el.dataset.guideAnchor || "", rect: el.getBoundingClientRect() }))
+        .filter(({ rect }) => rect.width > 0 && rect.bottom > 70 && rect.top < innerHeight - 70);
+      const playAction = (id: string) => {
+        guide.dataset.state = "landed";
+        guide.dataset.action = id === "contact" ? "solve" : "push";
+        window.clearTimeout(actionTimer);
+        actionTimer = window.setTimeout(() => { guide.dataset.action = "idle"; }, 2600);
+      };
+      const jumpTo = (id: string, rect: DOMRect) => {
+        const from = guide.getBoundingClientRect();
+        const wasHidden = current === null;
+        current = id;
+        guide.dataset.state = "jumping";
+        guide.dataset.action = "jump";
+        guide.dataset.facing = rect.left >= from.left ? "right" : "left";
+        place(rect);
+        if (reduced || typeof guide.animate !== "function") { playAction(id); return; }
+        jumping = true;
+        const startX = wasHidden ? rect.left - Math.min(340, innerWidth * .35) : from.left;
+        const startY = wasHidden ? rect.top + Math.min(260, innerHeight * .35) : from.top;
+        const midX = (startX + rect.left) / 2;
+        const peakY = Math.min(startY, rect.top) - Math.max(120, Math.abs(rect.left - startX) * .28);
+        const anim = guide.animate([
+          { transform: `translate3d(${startX}px, ${startY}px, 0)`, opacity: wasHidden ? 0 : 1 },
+          { transform: `translate3d(${startX + (rect.left - startX) * .18}px, ${startY + 10}px, 0)`, opacity: 1, offset: .18 },
+          { transform: `translate3d(${midX}px, ${peakY}px, 0)`, opacity: 1, offset: .55 },
+          { transform: `translate3d(${rect.left}px, ${rect.top + 8}px, 0)`, opacity: 1, offset: .88 },
+          { transform: `translate3d(${rect.left}px, ${rect.top}px, 0)`, opacity: 1 },
+        ], { duration: 980, easing: "cubic-bezier(.3,.7,.3,1)", fill: "both" });
+        anim.finished.catch(() => undefined).then(() => {
+          jumping = false;
+          anim.cancel();
+          const target = anchors.find(el => el.dataset.guideAnchor === current);
+          if (target) place(target.getBoundingClientRect());
+          playAction(id);
+          schedule();
+        });
+      };
+      const update = () => {
+        raf = 0;
+        const candidates = visibleAnchors();
+        if (!candidates.length) {
+          if (current !== null && !jumping) {
+            current = null;
+            guide.dataset.state = "hidden";
+            guide.dataset.action = "idle";
+          }
+          return;
+        }
+        const centre = innerHeight / 2;
+        candidates.sort((a, b) => Math.abs(a.rect.top + a.rect.height / 2 - centre) - Math.abs(b.rect.top + b.rect.height / 2 - centre));
+        const next = candidates[0];
+        if (next.id !== current) { if (!jumping) jumpTo(next.id, next.rect); return; }
+        if (!jumping) place(next.rect);
+      };
+      const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      cleanups.push(() => {
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        if (raf) cancelAnimationFrame(raf);
+        window.clearTimeout(actionTimer);
+      });
+    }
+
     if (reduced || !finePointer) return () => cleanups.forEach(fn => fn());
 
     // Cursor spotlight glow following the pointer (rAF-throttled).

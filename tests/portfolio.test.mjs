@@ -332,17 +332,14 @@ test("project cards use flat per-card neon hover without tilt", () => {
   assert.equal(new Set(colours).size, 14);
 });
 
-test("philosophy aside is a scroll-driven robo, not copy", () => {
+test("philosophy aside is visited by the single guide robo, not copy", () => {
   const page = read("src/app/page.tsx");
   const css = read("src/app/globals.css");
   assert.doesNotMatch(page, /DraftingCompass|philosophy-mark|Đủ đơn giản|Simple enough/);
   assert.match(page, /className="philosophy-robo-scene"/);
-  assert.match(page, /philosophy-block-key/);
-  assert.match(page, /philosophy-foundation/);
-  assert.match(css, /\.philosophy-section\{[^}]*view-timeline-name:--kata-philosophy/);
-  assert.match(css, /animation-timeline:--kata-philosophy;animation-range:entry 0% entry 100%/);
-  assert.match(css, /@keyframes kata-philosophy-robo-jump\{[^}]*translate\(58px,-460px\)/);
-  assert.match(css, /@keyframes kata-philosophy-key/);
+  assert.match(page, /data-guide-anchor="philosophy"/);
+  assert.doesNotMatch(page, /philosophy-robo-figure/);
+  assert.match(css, /\.guide-robo\[data-action="push"\] \.guide-robo-sprite\{background-position-y:100%/);
 });
 
 test("remaining sections use compact copy and spacing", () => {
@@ -540,14 +537,27 @@ test("Connect robo slots the final puzzle piece on scroll into view", () => {
   assert.match(page, /contact-puzzle-final/);
   assert.match(page, /contact-robo-beam/);
   assert.match(css, /\.contact-robo\{position:absolute;left:max\(20px,3\.5vw\);bottom:34px/);
-  // Same standing robo as back-to-top, flipped so its raised hand faces the text.
-  assert.match(css, /\.contact-robo-figure\{[^}]*mini-robo-standing\.svg[^}]*transform:scaleX\(-1\)/);
-  // Appearance is scroll-driven: robo slides in, piece flies into its slot,
-  // spark flashes, beam runs toward the CTA.
-  assert.match(css, /\.contact-robo-figure\{animation:kata-contact-robo-in linear both;animation-timeline:view\(\);animation-range:entry 0% entry 55%\}/);
+  // No per-section robo figure: the single guide robo jumps to this anchor
+  // and plays the solve-the-puzzle sprite row on landing.
+  assert.match(page, /data-guide-anchor="contact"/);
+  assert.doesNotMatch(page, /contact-robo-figure/);
+  assert.match(css, /\.guide-robo\[data-action="solve"\] \.guide-robo-sprite\{background-position-y:50%/);
   assert.match(css, /\.contact-puzzle-final\{animation:kata-contact-piece linear both;animation-timeline:view\(\);animation-range:entry 25% entry 85%\}/);
   assert.match(css, /@keyframes kata-contact-piece\{0%\{opacity:0;transform:translate\(-128px,96px\) rotate\(-16deg\)/);
   assert.match(css, /\.contact-robo-beam\{animation:kata-contact-beam linear both;animation-timeline:view\(\)/);
   // Mobile drops the scene; reduced motion keeps the composed final state.
   assert.match(css, /@media\(max-width:860px\)\{\.contact-robo\{display:none\}\}/);
+});
+
+test("exactly one guide robo jumps between sections with action sprites", () => {
+  const page = read("src/app/page.tsx");
+  const css = read("src/app/globals.css");
+  const interactions = read("src/components/interactions.tsx");
+  assert.equal((page.match(/className="guide-robo"/g) || []).length, 1);
+  assert.equal((page.match(/data-guide-anchor=/g) || []).length, 2);
+  assert.match(css, /guide-robo-actions-sprite\.svg/);
+  assert.match(css, /background-size:800% 300%/);
+  assert.match(interactions, /data-guide-anchor/);
+  assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "push"/);
+  assert.match(interactions, /guide\.animate/);
 });

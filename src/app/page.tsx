@@ -37,6 +37,7 @@ export default async function Home() {
       <a className="skip-link" href="#main"><T vi="Bỏ qua đến nội dung" en="Skip to content" /></a>
       <div className="scroll-progress" aria-hidden="true" />
       <Interactions />
+      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><span className="guide-robo-sprite" /></div>
       <SiteHeader />
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
@@ -113,7 +114,7 @@ export default async function Home() {
             <span className="contact-puzzle contact-puzzle-final"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="10" /><circle cx="50" cy="18" r="11" /><circle cx="82" cy="50" r="11" /><circle className="contact-puzzle-core" cx="50" cy="50" r="7" /></svg></span>
             <span className="contact-robo-spark" />
             <span className="contact-robo-beam" />
-            <span className="contact-robo-figure" />
+            <span className="guide-robo-anchor guide-robo-anchor-contact" data-guide-anchor="contact" />
             <span className="contact-robo-ground" />
           </div>
           <div className="shell contact-inner">
@@ -141,7 +142,7 @@ export default async function Home() {
                 <span className="philosophy-block philosophy-block-key" />
                 <span className="philosophy-foundation" />
                 <span className="philosophy-robo-spark" />
-                <span className="philosophy-robo-figure" />
+                <span className="guide-robo-anchor guide-robo-anchor-philosophy" data-guide-anchor="philosophy" />
                 <span className="philosophy-robo-ground" />
               </div>
             </div>
