@@ -995,8 +995,8 @@ html[data-theme="light"] .hero-bottom-bar { color: #4a3808 !important; }
 @keyframes kata-cape-breathe { 0%,100% { transform: translateY(0) scale(1) rotate(0deg); } 50% { transform: translateY(-6px) scale(1.012,1.018) rotate(.35deg); } }
 .art-rental { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Ftiem-thue-do-vn.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
 .art-novel { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnovelos-studio-beta.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
-.art-tts { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-tts.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
-.art-mcp { background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F?w=1200"); background-size:cover; background-position:top center; }
+.art-tts { background-image:url("/images/kata-tts-screen.svg"); background-size:cover; background-position:top center; }
+.art-mcp { background-image:url("/images/kata-mcp-screen.svg"); background-size:cover; background-position:top center; }
 .project-art .art-grid,.project-art .art-orbit { opacity:.18; }
 .project-art { background-size:cover; background-position:top center; }
 @keyframes kata-thumb-scroll { 0%,18% { background-position:top center; } 82%,100% { background-position:bottom center; } }
@@ -1123,7 +1123,7 @@ html[data-theme="light"] .art-number { background: #fffdf6d9; color: #5c4710; bo
 /* Explorer with 8 tabs wraps: sliding indicator no longer aligns, use active underline */
 .explorer-indicator { display: none; }
 .explorer-tab.is-active { box-shadow: inset 0 -3px 0 var(--accent); }
-.art-mcp{background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F?w=1200") !important}
+.art-mcp{background-image:url("/images/kata-mcp-screen.svg") !important}
 .project-grid:hover .project-card:not(:hover){filter:none !important}
 
 /* Review batch 2 */
@@ -1175,7 +1175,7 @@ html[data-theme="light"] .footer-inner>span,html[data-theme="light"] .footer-inn
 .laptop{width:42% !important}
 .chair{display:block !important}
 .robot-desk{display:none !important}
-.art-mcp{background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F%3Fv%3D2?w=1200") !important;background-size:cover !important;background-position:top center !important}
+.art-mcp{background-image:url("/images/kata-mcp-screen.svg") !important;background-size:cover !important;background-position:top center !important}
 .robot-sprite{background-size:398% 398% !important}
 
 /* Hero workspace scene: desk corner background + chibi typing, hover turns to greet */
@@ -3006,16 +3006,15 @@ html[data-theme="light"] .feature-switch{background:#7a5a1218}
   .estimator .feature-tile,.feature-icon,.feature-switch,.feature-switch>span{transition:none}
 }
 
-/* KATA TTS + KATA MCP thumbnails: real UI screenshots with the same
-   hover-scroll as Rental/NovelOS, replacing the abstract gradients that
-   later rules had substituted. Cache-busted mShots targets force a fresh
-   capture instead of any stale error placeholder. */
+/* KATA TTS + KATA MCP thumbnails: local tall UI screen assets with the
+   same hover-scroll as Rental/NovelOS. Local files avoid the stale
+   mShots error/blank captures entirely. */
 .art-tts{
-  background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-tts.vercel.app%2F%3Fv%3D20261217?w=1200") !important;
+  background-image:url("/images/kata-tts-screen.svg") !important;
   background-size:cover !important;background-position:top center !important;background-repeat:no-repeat !important;
 }
 .art-mcp{
-  background-image:url("https://s.wordpress.com/mshots/v1/https%3A%2F%2Fkata-mcp.vercel.app%2F%3Fv%3D20261217?w=1200") !important;
+  background-image:url("/images/kata-mcp-screen.svg") !important;
   background-size:cover !important;background-position:top center !important;background-repeat:no-repeat !important;
 }
 .project-card:hover .art-tts,.project-card:focus-visible .art-tts,
@@ -3031,7 +3030,7 @@ html[data-theme="light"] .feature-switch{background:#7a5a1218}
 /* Landing-page cards from thanhtai-tran.vercel.app + FAQ diagonal fix.
    The legacy FAQ rule rotated every summary span when open; only the
    plus toggle may rotate, question/number text stays horizontal. */
-.faq-item summary>span{transform:none}
+.faq-item[open] summary>.faq-number,.faq-item[open] summary>.faq-question{transform:none;transition:none}
 .faq-item[open] summary>.faq-toggle{transform:rotate(45deg)}
 .project-grid{grid-template-areas:
   "rental rental rental rental tts tts"

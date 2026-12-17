@@ -75,7 +75,7 @@ export default async function Home() {
               </div>
               <ul className="intro-stats">
                 <li><strong><span className="count" data-count="10">10</span><span>+</span></strong><span><T vi="NĂM KINH NGHIỆM" en="YEARS EXPERIENCE" /></span></li>
-                <li><strong><span className="count" data-count="7">7</span></strong><span><T vi="KỸ SƯ TỪNG DẪN DẮT" en="ENGINEERS LED" /></span></li>
+                <li><strong><span className="count" data-count="18">18</span><span>+</span></strong><span><T vi="DỰ ÁN ĐÃ THAM GIA" en="PROJECTS PARTICIPATED IN" /></span></li>
                 <li><strong><span className="count" data-count="4">4</span></strong><span><T vi="SẢN PHẨM KATA" en="KATA PRODUCTS" /></span></li>
                 <li><strong>0<span>→</span>1</strong><span><T vi="Ý TƯỞNG → VẬN HÀNH" en="IDEA → PRODUCTION" /></span></li>
               </ul>

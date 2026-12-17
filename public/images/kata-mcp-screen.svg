@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".58" stop-color="#0b1d33"/><stop offset="1" stop-color="#120d24"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity=".4"/></filter>
+  </defs>
+  <rect width="1200" height="1800" fill="url(#bg)"/>
+  <g stroke="#38bdf8" opacity=".13"><path d="M0 300H1200M0 600H1200M0 900H1200M0 1200H1200M0 1500H1200M200 0V1800M400 0V1800M600 0V1800M800 0V1800M1000 0V1800"/></g>
+  <circle cx="1050" cy="170" r="330" fill="#2563eb" opacity=".24"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="54" width="64" height="64" rx="16" fill="url(#accent)"/>
+    <path d="M84 94V74l12 13 12-13v20" stroke="#07111f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="148" y="98" font-size="34" font-weight="850" fill="#fff">KATA MCP</text>
+    <rect x="858" y="58" width="242" height="56" rx="28" fill="#22d3ee18" stroke="#22d3ee55"/>
+    <circle cx="892" cy="86" r="7" fill="#34d399"/>
+    <text x="914" y="94" font-size="23" font-weight="750" fill="#a5f3fc">Gateway verified</text>
+
+    <text x="72" y="238" font-size="24" font-weight="850" letter-spacing="4" fill="#67e8f9">CUSTOM GPT × MCP CONTROL PLANE</text>
+    <text x="70" y="330" font-size="72" font-weight="850" fill="#fff">Connect your Custom GPT</text>
+    <text x="70" y="416" font-size="72" font-weight="850" fill="#a5f3fc">to MCP services</text>
+    <text x="70" y="502" font-size="72" font-weight="850" fill="#fff">through one secure Gateway.</text>
+    <text x="72" y="574" font-size="29" fill="#cbd5e1">Dynamically discover and invoke MCP tools with</text>
+    <text x="72" y="620" font-size="29" fill="#cbd5e1">encrypted credentials and clean GPT context.</text>
+
+    <g filter="url(#shadow)">
+      <rect x="64" y="700" width="1072" height="620" rx="34" fill="#050b16e8" stroke="#38bdf84d"/>
+      <rect x="64" y="700" width="1072" height="78" rx="34" fill="#0f2238"/>
+      <rect x="64" y="744" width="1072" height="34" fill="#0f2238"/>
+    </g>
+    <circle cx="112" cy="739" r="10" fill="#fb7185"/><circle cx="148" cy="739" r="10" fill="#facc15"/><circle cx="184" cy="739" r="10" fill="#34d399"/>
+    <text x="228" y="750" font-size="23" font-weight="800" letter-spacing="2" fill="#bae6fd">LIVE MCP ROUTER CONSOLE</text>
+    <text x="1092" y="750" text-anchor="end" font-size="22" font-weight="800" fill="#34d399">TRAFFIC LIVE</text>
+
+    <g font-family="ui-monospace, Menlo, monospace" font-size="27">
+      <text x="112" y="850" fill="#64748b">01</text><text x="190" y="850" font-weight="800" fill="#67e8f9">GET</text><text x="300" y="850" fill="#e2e8f0">listMcpServices</text><text x="1048" y="850" text-anchor="end" fill="#34d399">200</text>
+      <text x="112" y="934" fill="#64748b">02</text><text x="190" y="934" font-weight="800" fill="#f0abfc">POST</text><text x="300" y="934" fill="#e2e8f0">listMcpTools · stitch</text><text x="1048" y="934" text-anchor="end" fill="#34d399">200</text>
+      <text x="112" y="1018" fill="#64748b">03</text><text x="190" y="1018" font-weight="800" fill="#f0abfc">POST</text><text x="300" y="1018" fill="#e2e8f0">getMcpToolSchema</text><text x="1048" y="1018" text-anchor="end" fill="#34d399">200</text>
+      <text x="112" y="1102" fill="#64748b">04</text><text x="190" y="1102" font-weight="800" fill="#f0abfc">POST</text><text x="300" y="1102" fill="#e2e8f0">callMcpTool · stitch</text><text x="1048" y="1102" text-anchor="end" fill="#34d399">200</text>
+      <text x="112" y="1186" fill="#64748b">05</text><text x="190" y="1186" font-weight="800" fill="#67e8f9">GET</text><text x="300" y="1186" fill="#e2e8f0">Open ID entitlement</text><text x="1048" y="1186" text-anchor="end" fill="#34d399">200</text>
+    </g>
+    <rect x="104" y="1238" width="992" height="48" rx="14" fill="#34d39918" stroke="#34d39944"/>
+    <text x="600" y="1270" text-anchor="middle" font-size="23" font-weight="750" fill="#a7f3d0">Tool invocation complete</text>
+
+    <text x="72" y="1438" font-size="36" font-weight="850" fill="#fff">Zero-trust route</text>
+    <g font-size="25">
+      <rect x="64" y="1484" width="330" height="220" rx="28" fill="#ffffff0d" stroke="#ffffff20"/>
+      <text x="102" y="1560" font-weight="850" fill="#67e8f9">01 · Connect</text><text x="102" y="1618" fill="#cbd5e1">MCP provider</text><text x="102" y="1662" fill="#94a3b8">Credentials held</text>
+      <rect x="435" y="1484" width="330" height="220" rx="28" fill="#ffffff0d" stroke="#ffffff20"/>
+      <text x="473" y="1560" font-weight="850" fill="#a5b4fc">02 · Authorize</text><text x="473" y="1618" fill="#cbd5e1">Open ID access</text><text x="473" y="1662" fill="#94a3b8">Entitlement active</text>
+      <rect x="806" y="1484" width="330" height="220" rx="28" fill="#ffffff0d" stroke="#ffffff20"/>
+      <text x="844" y="1560" font-weight="850" fill="#f0abfc">03 · Execute</text><text x="844" y="1618" fill="#cbd5e1">Dynamic tools</text><text x="844" y="1662" fill="#94a3b8">Verified outcome</text>
+    </g>
+    <text x="600" y="1762" text-anchor="middle" font-size="24" fill="#94a3b8">Gateway operational · Stitch available</text>
+  </g>
+</svg>

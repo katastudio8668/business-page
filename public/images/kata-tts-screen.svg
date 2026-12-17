@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 1200 1800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17102b"/><stop offset=".55" stop-color="#24133f"/><stop offset="1" stop-color="#0d1020"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c084fc"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="1800" fill="url(#bg)"/>
+  <circle cx="1030" cy="150" r="310" fill="#7c3aed" opacity=".28"/>
+  <circle cx="90" cy="760" r="280" fill="#4f46e5" opacity=".2"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="54" width="64" height="64" rx="18" fill="url(#accent)"/>
+    <path d="M88 72v28M88 86l22-14M90 88l22 14" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="148" y="98" font-size="34" font-weight="800" fill="#fff">KATA TTS</text>
+    <rect x="904" y="58" width="196" height="56" rx="28" fill="#ffffff14" stroke="#ffffff30"/>
+    <text x="1002" y="94" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Đăng nhập</text>
+
+    <text x="72" y="252" font-size="25" font-weight="800" letter-spacing="5" fill="#c4b5fd">TEXT TO SPEECH</text>
+    <text x="70" y="344" font-size="76" font-weight="850" fill="#fff">Biến văn bản</text>
+    <text x="70" y="430" font-size="76" font-weight="850" fill="#d8b4fe">thành giọng nói.</text>
+    <text x="72" y="492" font-size="29" fill="#cbd5e1">Nhập nội dung, chọn giọng đọc và tạo audio</text>
+    <text x="72" y="536" font-size="29" fill="#cbd5e1">cho video, bài học và nội dung số.</text>
+
+    <g filter="url(#shadow)">
+      <rect x="64" y="610" width="1072" height="610" rx="38" fill="#ffffff0d" stroke="#ffffff24"/>
+      <rect x="104" y="652" width="992" height="250" rx="26" fill="#0b0f1ecc" stroke="#ffffff1f"/>
+    </g>
+    <text x="140" y="716" font-size="29" fill="#e2e8f0">Xin chào, đây là giọng đọc được tạo</text>
+    <text x="140" y="766" font-size="29" fill="#e2e8f0">từ văn bản bằng KATA TTS.</text>
+    <rect x="140" y="824" width="170" height="8" rx="4" fill="#334155"/>
+    <text x="1018" y="866" text-anchor="end" font-size="22" fill="#94a3b8">0 / 5.000</text>
+
+    <g font-size="24" font-weight="700">
+      <rect x="104" y="944" width="300" height="72" rx="20" fill="#ffffff10" stroke="#ffffff22"/>
+      <text x="138" y="990" fill="#fff">Giọng nữ · Việt Nam</text>
+      <path d="m356 976 12 12 12-12" stroke="#c4b5fd" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="428" y="944" width="250" height="72" rx="20" fill="#ffffff10" stroke="#ffffff22"/>
+      <text x="462" y="990" fill="#fff">Tốc độ 1.0×</text>
+      <rect x="702" y="944" width="394" height="72" rx="20" fill="url(#accent)"/>
+      <path d="M790 966l24 14-24 14z" fill="#fff"/>
+      <text x="838" y="990" fill="#fff">Tạo giọng nói</text>
+    </g>
+
+    <rect x="104" y="1062" width="992" height="112" rx="26" fill="#ffffff0a" stroke="#ffffff1c"/>
+    <circle cx="168" cy="1118" r="34" fill="url(#accent)"/>
+    <path d="M158 1100l28 18-28 18z" fill="#fff"/>
+    <g fill="#c4b5fd">
+      <rect x="238" y="1104" width="10" height="28" rx="5"/><rect x="262" y="1092" width="10" height="52" rx="5"/><rect x="286" y="1078" width="10" height="80" rx="5"/><rect x="310" y="1096" width="10" height="44" rx="5"/><rect x="334" y="1086" width="10" height="64" rx="5"/><rect x="358" y="1108" width="10" height="20" rx="5"/><rect x="382" y="1094" width="10" height="48" rx="5"/><rect x="406" y="1082" width="10" height="72" rx="5"/><rect x="430" y="1100" width="10" height="36" rx="5"/><rect x="454" y="1090" width="10" height="56" rx="5"/><rect x="478" y="1106" width="10" height="24" rx="5"/><rect x="502" y="1098" width="10" height="40" rx="5"/>
+    </g>
+    <rect x="790" y="1088" width="238" height="60" rx="18" fill="#ffffff10" stroke="#ffffff22"/>
+    <text x="909" y="1127" text-anchor="middle" font-size="23" font-weight="750" fill="#fff">Tải audio</text>
+
+    <text x="72" y="1342" font-size="34" font-weight="800" fill="#fff">Thư viện giọng đọc</text>
+    <g font-size="25">
+      <rect x="64" y="1390" width="330" height="250" rx="30" fill="#ffffff0d" stroke="#ffffff20"/>
+      <circle cx="140" cy="1472" r="42" fill="#c084fc"/><text x="108" y="1562" font-weight="800" fill="#fff">Giọng nữ</text><text x="108" y="1604" fill="#94a3b8">Tự nhiên · rõ chữ</text>
+      <rect x="435" y="1390" width="330" height="250" rx="30" fill="#ffffff0d" stroke="#ffffff20"/>
+      <circle cx="511" cy="1472" r="42" fill="#818cf8"/><text x="479" y="1562" font-weight="800" fill="#fff">Giọng nam</text><text x="479" y="1604" fill="#94a3b8">Trầm ấm · ổn định</text>
+      <rect x="806" y="1390" width="330" height="250" rx="30" fill="#ffffff0d" stroke="#ffffff20"/>
+      <circle cx="882" cy="1472" r="42" fill="#f0abfc"/><text x="850" y="1562" font-weight="800" fill="#fff">Kể chuyện</text><text x="850" y="1604" fill="#94a3b8">Biểu cảm · mềm mại</text>
+    </g>
+    <text x="600" y="1746" text-anchor="middle" font-size="24" fill="#94a3b8">KATA TTS · Đang sử dụng</text>
+  </g>
+</svg>

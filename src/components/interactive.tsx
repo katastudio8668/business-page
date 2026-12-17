@@ -80,6 +80,8 @@ function Segmented({ options, value, onChange, ariaLabel, className }: {
   );
 }
 
+const ESTIMATOR_STORAGE_KEY = "kata-estimator-selection";
+
 export function Estimator() {
   const lang = useLang();
   const L = (vi: string, en: string) => (lang === "en" ? en : vi);
@@ -87,6 +89,40 @@ export function Estimator() {
   const [scaleId, setScaleId] = useState<string>("standard");
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(["auth", "dashboard"]));
   const [copyResult, setCopyResult] = useState<{ brief: string; state: "copied" | "failed" } | null>(null);
+  const [selectionRestored, setSelectionRestored] = useState(false);
+
+  // Language morphing must never look like a reset. Persist the exact
+  // selection for the tab session and restore it after hydration, so a
+  // VI/EN switch (or any remount during the transition) keeps the same
+  // project type, features and scale instead of returning to defaults.
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(ESTIMATOR_STORAGE_KEY) ?? "null") as {
+        typeId?: unknown; scaleId?: unknown; selected?: unknown;
+      } | null;
+      if (saved) {
+        if (typeof saved.typeId === "string" && projectTypes.some(item => item.id === saved.typeId)) setTypeId(saved.typeId);
+        if (typeof saved.scaleId === "string" && scales.some(item => item.id === saved.scaleId)) setScaleId(saved.scaleId);
+        if (Array.isArray(saved.selected)) {
+          setSelected(new Set(saved.selected.filter((id): id is string =>
+            typeof id === "string" && featureOptions.some(item => item.id === id))));
+        }
+      }
+    } catch { /* private mode / malformed storage: keep defaults */ }
+    setSelectionRestored(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!selectionRestored) return;
+    try {
+      sessionStorage.setItem(ESTIMATOR_STORAGE_KEY, JSON.stringify({
+        typeId, scaleId, selected: [...selected],
+      }));
+    } catch { /* private mode */ }
+  }, [selectionRestored, typeId, scaleId, selected]);
 
   const type = projectTypes.find(item => item.id === typeId) ?? projectTypes[0];
   const scale = scales.find(item => item.id === scaleId) ?? scales[1];

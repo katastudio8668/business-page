@@ -131,12 +131,23 @@ test("icons come from Lucide, not hand-drawn glyphs", () => {
   }
 });
 
-test("TTS and MCP cards use real UI screenshots with hover scroll", () => {
+test("TTS and MCP cards use local UI screen assets with hover scroll, never mShots", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.art-tts\{[^}]*mshots\/v1\/https%3A%2F%2Fkata-tts\.vercel\.app/);
-  assert.match(css, /\.art-mcp\{[^}]*mshots\/v1\/https%3A%2F%2Fkata-mcp\.vercel\.app/);
+  assert.match(css, /\.art-tts\{[^}]*url\("\/images\/kata-tts-screen\.svg"\)/);
+  assert.match(css, /\.art-mcp\{[^}]*url\("\/images\/kata-mcp-screen\.svg"\)/);
+  assert.doesNotMatch(css, /mshots\/v1\/https%3A%2F%2Fkata-(?:tts|mcp)\.vercel\.app/);
+  assert.match(read("public/images/kata-tts-screen.svg"), /KATA TTS/);
+  assert.match(read("public/images/kata-mcp-screen.svg"), /Connect your Custom GPT/);
   assert.match(css, /\.project-card:hover \.art-tts[\s\S]*?kata-thumb-scroll 7s/);
   assert.match(css, /\.project-card:hover \.art-mcp[\s\S]*?kata-thumb-scroll 7s/);
+});
+
+test("intro stat counts projects participated in, not engineers led", () => {
+  const page = read("src/app/page.tsx");
+  assert.match(page, /data-count="18">18<\/span><span>\+<\/span>/);
+  assert.match(page, /DỰ ÁN ĐÃ THAM GIA/);
+  assert.match(page, /PROJECTS PARTICIPATED IN/);
+  assert.doesNotMatch(page, /KỸ SƯ TỪNG DẪN DẮT|ENGINEERS LED/);
 });
 
 test("dynamic interactive layer: estimator, faq search, live github, no duplicate explorer or remote", () => {
@@ -155,6 +166,10 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   assert.match(interactive, /useState<string>\("saas"\)/);
   assert.match(interactive, /useState<string>\("standard"\)/);
   assert.match(interactive, /new Set\(\["auth", "dashboard"\]\)/);
+  // Selections survive VI/EN morphing and remounts in the same tab.
+  assert.match(interactive, /ESTIMATOR_STORAGE_KEY = "kata-estimator-selection"/);
+  assert.match(interactive, /sessionStorage\.getItem\(ESTIMATOR_STORAGE_KEY\)/);
+  assert.match(interactive, /sessionStorage\.setItem\(ESTIMATOR_STORAGE_KEY/);
   assert.doesNotMatch(interactive, /ProductExplorer|remote/i);
   assert.match(interactive, /FaqSearch/);
   assert.match(interactive, /aria-live="polite"/);
@@ -351,6 +366,7 @@ test("landing page cards come from the portfolio archive", () => {
 
 test("FAQ question text never rotates diagonally", () => {
   const css = read("src/app/globals.css");
-  assert.match(css, /\.faq-item summary>span\{transform:none\}/);
+  // Must outrank the legacy `.faq-item[open] summary span` rotation.
+  assert.match(css, /\.faq-item\[open\] summary>\.faq-number,\.faq-item\[open\] summary>\.faq-question\{transform:none;transition:none\}/);
   assert.match(css, /\.faq-item\[open\] summary>\.faq-toggle\{transform:rotate\(45deg\)\}/);
 });
