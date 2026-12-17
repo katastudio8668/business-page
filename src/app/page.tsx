@@ -105,6 +105,17 @@ export default async function Home() {
 
         <section className="contact-section section-pad" id="lien-he" aria-labelledby="contact-title">
           <div className="parallax-word parallax-word-contact" aria-hidden="true">BUILD</div>
+          <div className="contact-robo" aria-hidden="true">
+            <svg className="contact-robo-path" viewBox="0 0 430 430" fill="none"><path d="M178 150 C 240 96, 292 84, 338 104" stroke="currentColor" strokeWidth="2" strokeDasharray="3 9" strokeLinecap="round" /></svg>
+            <span className="contact-puzzle contact-puzzle-a"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="10" /><circle cx="50" cy="18" r="11" /><circle cx="82" cy="50" r="11" /></svg></span>
+            <span className="contact-puzzle contact-puzzle-b"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="10" /><circle cx="50" cy="18" r="11" /><circle cx="82" cy="50" r="11" /></svg></span>
+            <span className="contact-puzzle-slot"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="10" /><circle cx="50" cy="18" r="11" /><circle cx="82" cy="50" r="11" /></svg></span>
+            <span className="contact-puzzle contact-puzzle-final"><svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="10" /><circle cx="50" cy="18" r="11" /><circle cx="82" cy="50" r="11" /><circle className="contact-puzzle-core" cx="50" cy="50" r="7" /></svg></span>
+            <span className="contact-robo-spark" />
+            <span className="contact-robo-beam" />
+            <span className="contact-robo-figure" />
+            <span className="contact-robo-ground" />
+          </div>
           <div className="shell contact-inner">
             <div className="contact-eyebrow"><span className="live-dot" /> 05 / <T vi="KẾT NỐI VỚI KATA STUDIO" en="CONNECT WITH KATA STUDIO" /></div>
             <h2 id="contact-title"><T vi="Bạn có một" en="Have a" /><br /><span className="gradient-text"><T vi="bài toán khó?" en="hard problem?" /></span><br /><em><T vi="Cùng giải nhé." en="Let’s solve it." /></em></h2>

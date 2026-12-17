@@ -3457,3 +3457,59 @@ html[data-theme="light"] .estimator-brief-details summary{color:#7c4a12}
   .contact-actions,.contact-direct{justify-content:flex-end}
   .parallax-word-contact{right:auto;left:-1%}
 }
+
+/* Connect robo: on the left, the robo slides in as the section is scrolled
+   into view and slots the final gold puzzle piece into place — the visual
+   answer to "hard problem? let's solve it" on the right. A light beam then
+   runs from the completed puzzle toward the CTA. Final composed state is
+   the no-support / reduced-motion fallback. */
+.contact-robo{position:absolute;left:max(20px,3.5vw);bottom:34px;width:min(34vw,430px);height:430px;pointer-events:none;z-index:0;color:#e3c07866}
+.contact-robo-figure{position:absolute;left:6px;bottom:16px;width:190px;height:297px;background:url("/images/mini-robo-standing.svg") center bottom/contain no-repeat;transform:scaleX(-1);filter:drop-shadow(0 18px 22px #00000055)}
+.contact-robo-ground{position:absolute;left:0;bottom:8px;width:230px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#00000066,transparent 70%)}
+.contact-robo-ground::after{content:"";position:absolute;left:8px;right:8px;top:6px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#e3c07888,transparent)}
+.contact-robo-path{position:absolute;inset:0;width:100%;height:100%}
+.contact-puzzle,.contact-puzzle-slot{position:absolute;width:96px;height:96px}
+.contact-puzzle svg,.contact-puzzle-slot svg{width:100%;height:100%;overflow:visible}
+.contact-puzzle-a{left:238px;top:118px;transform:rotate(90deg)}
+.contact-puzzle-b{left:334px;top:118px;transform:rotate(180deg)}
+.contact-puzzle-a svg,.contact-puzzle-b svg{fill:#22303acc;stroke:#e3c07844;stroke-width:1.6}
+.contact-puzzle-slot{left:286px;top:22px}
+.contact-puzzle-slot svg{fill:none;stroke:#e3c07877;stroke-width:1.8;stroke-dasharray:5 6}
+.contact-puzzle-final{left:286px;top:22px;filter:drop-shadow(0 0 16px #e3c07866)}
+.contact-puzzle-final svg{fill:#e3c078;stroke:#8a6414;stroke-width:1.8}
+.contact-puzzle-final .contact-puzzle-core{fill:#fff3d6;stroke:none}
+.contact-robo-spark{position:absolute;left:322px;top:10px;width:26px;height:26px;opacity:0;background:
+  linear-gradient(#ffe9b8,#ffe9b8) center/2px 100% no-repeat,
+  linear-gradient(#ffe9b8,#ffe9b8) center/100% 2px no-repeat}
+.contact-robo-beam{position:absolute;left:388px;top:66px;width:120px;height:2px;border-radius:2px;transform-origin:0 50%;background:linear-gradient(90deg,#e3c078cc,transparent)}
+html[data-theme="light"] .contact-robo{color:#9a741f55}
+html[data-theme="light"] .contact-puzzle-a svg,html[data-theme="light"] .contact-puzzle-b svg{fill:#fffdf6cc;stroke:#9a741f55}
+html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
+@media(max-width:1100px){
+  .contact-robo{width:320px;height:360px;bottom:24px}
+  .contact-robo-figure{width:150px;height:234px}
+  .contact-puzzle,.contact-puzzle-slot{width:76px;height:76px}
+  .contact-puzzle-a{left:178px;top:104px}
+  .contact-puzzle-b{left:254px;top:104px}
+  .contact-puzzle-slot,.contact-puzzle-final{left:216px;top:28px}
+  .contact-robo-spark{left:244px;top:18px}
+  .contact-robo-beam{left:298px;top:64px;width:70px}
+  .contact-robo-ground{width:185px}
+}
+@media(max-width:860px){.contact-robo{display:none}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .contact-robo-figure{animation:kata-contact-robo-in linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .contact-robo-ground{animation:kata-contact-fade linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    .contact-robo-path{animation:kata-contact-fade linear both;animation-timeline:view();animation-range:entry 15% entry 60%}
+    .contact-puzzle-a,.contact-puzzle-b,.contact-puzzle-slot{animation:kata-contact-fade linear both;animation-timeline:view();animation-range:entry 10% entry 55%}
+    .contact-puzzle-final{animation:kata-contact-piece linear both;animation-timeline:view();animation-range:entry 25% entry 85%}
+    .contact-robo-spark{animation:kata-contact-spark linear both;animation-timeline:view();animation-range:entry 78% entry 100%}
+    .contact-robo-beam{animation:kata-contact-beam linear both;animation-timeline:view();animation-range:entry 82% entry 100%}
+  }
+}
+@keyframes kata-contact-robo-in{from{opacity:0;transform:scaleX(-1) translateX(46%) translateY(14px)}55%{opacity:1}82%{transform:scaleX(-1) translateX(0) translateY(-5px)}100%{opacity:1;transform:scaleX(-1) translateX(0) translateY(0)}}
+@keyframes kata-contact-fade{from{opacity:0}to{opacity:1}}
+@keyframes kata-contact-piece{0%{opacity:0;transform:translate(-128px,96px) rotate(-16deg) scale(.82)}22%{opacity:1}72%{transform:translate(4px,-6px) rotate(3deg) scale(1.04)}88%{transform:translate(0,2px) rotate(0) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes kata-contact-spark{0%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1}100%{opacity:0;transform:scale(1.25) rotate(45deg)}}
+@keyframes kata-contact-beam{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}

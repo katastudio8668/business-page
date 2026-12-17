@@ -526,3 +526,24 @@ test("Connect text sits on the right side of the page on desktop", () => {
   const css = read("src/app/globals.css");
   assert.match(css, /@media\(min-width:701px\)\{\s*\.contact-inner\{text-align:right\}\s*\.contact-eyebrow\{justify-content:flex-end\}\s*\.contact-actions,\.contact-direct\{justify-content:flex-end\}\s*\.parallax-word-contact\{right:auto;left:-1%\}/);
 });
+
+test("Connect robo slots the final puzzle piece on scroll into view", () => {
+  const page = read("src/app/page.tsx");
+  const css = read("src/app/globals.css");
+  // Scene sits left of the right-aligned Connect copy, decorative only.
+  assert.match(page, /<div className="contact-robo" aria-hidden="true">/);
+  assert.ok(page.indexOf("contact-robo") < page.indexOf("contact-inner"));
+  assert.match(page, /contact-puzzle-final/);
+  assert.match(page, /contact-robo-beam/);
+  assert.match(css, /\.contact-robo\{position:absolute;left:max\(20px,3\.5vw\);bottom:34px/);
+  // Same standing robo as back-to-top, flipped so its raised hand faces the text.
+  assert.match(css, /\.contact-robo-figure\{[^}]*mini-robo-standing\.svg[^}]*transform:scaleX\(-1\)/);
+  // Appearance is scroll-driven: robo slides in, piece flies into its slot,
+  // spark flashes, beam runs toward the CTA.
+  assert.match(css, /\.contact-robo-figure\{animation:kata-contact-robo-in linear both;animation-timeline:view\(\);animation-range:entry 0% entry 55%\}/);
+  assert.match(css, /\.contact-puzzle-final\{animation:kata-contact-piece linear both;animation-timeline:view\(\);animation-range:entry 25% entry 85%\}/);
+  assert.match(css, /@keyframes kata-contact-piece\{0%\{opacity:0;transform:translate\(-128px,96px\) rotate\(-16deg\)/);
+  assert.match(css, /\.contact-robo-beam\{animation:kata-contact-beam linear both;animation-timeline:view\(\)/);
+  // Mobile drops the scene; reduced motion keeps the composed final state.
+  assert.match(css, /@media\(max-width:860px\)\{\.contact-robo\{display:none\}\}/);
+});
