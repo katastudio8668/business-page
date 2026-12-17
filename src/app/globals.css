@@ -3068,13 +3068,13 @@ html[data-theme="light"] .feature-switch{background:#7a5a1218}
   .project-card:nth-child(13) .project-art{min-height:190px}
 }
 
-/* Hospital Command Center: supplied command-wall photo replaces the
-   striped ISOFH placeholder. Position favours the dashboard wall over
-   the ceiling/desks when the wide card crops the 3:2 photo. */
+/* Hospital Command Center: supplied dashboard UI replaces the striped
+   ISOFH placeholder. Centred so the KPI row, bed occupancy, department
+   status and alerts stay balanced when the wide card crops the 16:9 art. */
 .art-isofh{
   background-image:url("/images/hospital-command-center.svg") !important;
   background-size:cover !important;
-  background-position:58% 42% !important;
+  background-position:50% 50% !important;
   background-repeat:no-repeat !important;
 }
 
