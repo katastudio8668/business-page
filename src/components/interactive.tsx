@@ -23,10 +23,14 @@ const featureOptions = [
   { id: "branch", icon: Building2, label: "Đa chi nhánh", labelEn: "Multi-branch", weeks: 2 },
   { id: "i18n", icon: Languages, label: "Đa ngôn ngữ", labelEn: "Multi-language", weeks: 1 },
 ] as const;
+/* Review overhead on top of AI-assisted build time. An MVP trims scope
+   and keeps review light so it ships super fast; production-ready and
+   at-scale builds deliberately spend much longer on careful code review,
+   testing and hardening, so their estimates jump well past the MVP. */
 const scales = [
-  { id: "mvp", icon: Rocket, label: "MVP kiểm chứng", labelEn: "MVP validation", factor: 0.7 },
-  { id: "standard", icon: Gauge, label: "Bản chuẩn vận hành", labelEn: "Production-ready", factor: 1 },
-  { id: "scale", icon: Globe, label: "Quy mô mở rộng", labelEn: "At scale", factor: 1.5 },
+  { id: "mvp", icon: Rocket, label: "MVP kiểm chứng", labelEn: "MVP validation", reviewFactor: 0.55, complexityBonus: 5 },
+  { id: "standard", icon: Gauge, label: "Bản chuẩn vận hành", labelEn: "Production-ready", reviewFactor: 2, complexityBonus: 15 },
+  { id: "scale", icon: Globe, label: "Quy mô mở rộng", labelEn: "At scale", reviewFactor: 3, complexityBonus: 25 },
 ] as const;
 
 /* Single-select groups use a segmented track: one gold thumb is measured
@@ -87,12 +91,15 @@ export function Estimator() {
   const type = projectTypes.find(item => item.id === typeId) ?? projectTypes[0];
   const scale = scales.find(item => item.id === scaleId) ?? scales[1];
   const chosen = featureOptions.filter(item => selected.has(item.id));
-  // Calibrated elapsed time: the default SaaS + auth/dashboard,
-  // production-ready scope lands at 4–6 weeks.
-  const rawWeeks = (type.weeks + chosen.reduce((sum, item) => sum + item.weeks, 0)) * scale.factor * 0.55;
-  const low = Math.max(2, Math.round(rawWeeks * 0.85));
+  // Timed for coding with AI, not conventional hand-coding: AI build
+  // time is 0.35× the conventional base above, then each scale adds its
+  // review overhead. Default SaaS + auth/dashboard scope lands at
+  // 1–2 weeks (MVP), 5–8 weeks (production-ready, careful review) and
+  // 8–11 weeks (at scale, deepest review).
+  const rawWeeks = (type.weeks + chosen.reduce((sum, item) => sum + item.weeks, 0)) * 0.35 * scale.reviewFactor;
+  const low = Math.max(1, Math.round(rawWeeks * 0.85));
   const high = Math.max(low + 1, Math.round(rawWeeks * 1.2));
-  const complexity = Math.min(100, Math.round((chosen.length / featureOptions.length) * 70 + scale.factor * 20));
+  const complexity = Math.min(100, Math.round((chosen.length / featureOptions.length) * 70 + scale.complexityBonus));
 
   const brief = useMemo(() => lang === "en" ? [
     `Project type: ${type.labelEn}`,
@@ -167,7 +174,7 @@ export function Estimator() {
           </button>
           <span className="sr-only" role="status">{copyState === "copied" ? L("Brief đã được sao chép", "Brief copied") : copyState === "failed" ? L("Không sao chép được brief", "Could not copy the brief") : ""}</span>
         </div>
-        <p className="estimator-note">{L("Ước lượng tham khảo để bắt đầu trao đổi — phạm vi và chi phí chính xác được chốt sau bước tìm hiểu bài toán.", "A rough estimate to start the conversation — exact scope and cost are confirmed after discovery.")}</p>
+        <p className="estimator-note">{L("Tính theo nhịp code with AI: MVP cắt phạm vi để ra siêu nhanh; bản chuẩn và quy mô mở rộng cộng thêm nhiều thời gian review code, kiểm thử và hardening cẩn thận. Phạm vi và chi phí chính xác được chốt sau bước tìm hiểu bài toán.", "Timed for coding with AI: an MVP trims scope to ship super fast, while production-ready and at-scale builds add substantial time for careful code review, testing and hardening. Exact scope and cost are confirmed after discovery.")}</p>
       </div>
     </div>
   );

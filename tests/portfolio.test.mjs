@@ -143,8 +143,15 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   const interactive = read("src/components/interactive.tsx");
   const page = read("src/app/page.tsx");
   assert.match(interactive, /Estimator/);
-  // Default scope: (6 + 1 + 2) * 1 * 0.55 = 4.95, displayed as 4–6 weeks.
-  assert.match(interactive, /scale\.factor \* 0\.55/);
+  // AI-coding time, not conventional: build is 0.35× the base, then
+  // review overhead per scale. Default scope (6 + 1 + 2) lands at
+  // 1–2 weeks MVP (super fast), 5–8 production-ready and 8–11 at
+  // scale (much longer for careful code review).
+  assert.match(interactive, /0\.35 \* scale\.reviewFactor/);
+  assert.match(interactive, /id: "mvp"[^}]*reviewFactor: 0\.55/);
+  assert.match(interactive, /id: "standard"[^}]*reviewFactor: 2,/);
+  assert.match(interactive, /id: "scale"[^}]*reviewFactor: 3,/);
+  assert.match(interactive, /code with AI/);
   assert.match(interactive, /useState<string>\("saas"\)/);
   assert.match(interactive, /useState<string>\("standard"\)/);
   assert.match(interactive, /new Set\(\["auth", "dashboard"\]\)/);
