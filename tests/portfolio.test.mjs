@@ -361,8 +361,8 @@ test("philosophy aside is visited by the single guide robo, not copy", () => {
   assert.doesNotMatch(page, /philosophy-block|philosophy-foundation/);
   const css = read("src/app/globals.css");
   assert.doesNotMatch(css, /philosophy-block|philosophy-foundation|kata-philosophy-blocks/);
-  assert.match(css, /Philosophy core \(one button -> clutter folds -> solid core\)/);
-  assert.match(interactions, /const row = id === "contact" \? 1 : 2;/);
+  assert.match(css, /build\/core/);
+  assert.match(interactions, /philosophy: \{ action: "core", row: 2, end: 7/);
 });
 
 test("remaining sections use compact copy and spacing", () => {
@@ -577,11 +577,20 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   const css = read("src/app/globals.css");
   const interactions = read("src/components/interactions.tsx");
   assert.equal((page.match(/className="guide-robo"/g) || []).length, 1);
-  assert.equal((page.match(/data-guide-anchor=/g) || []).length, 3);
+  assert.equal((page.match(/data-guide-anchor=/g) || []).length, 10);
   assert.match(page, /guide-robo-actions-sprite\.svg/);
-  assert.match(css, /\.guide-robo-sprite\{[^}]*width:800%;height:400%/);
+  assert.match(css, /\.guide-robo-sprite\{[^}]*width:800%;height:500%/);
   assert.match(interactions, /data-guide-anchor/);
-  assert.match(interactions, /guide\.dataset\.action = id === "contact" \? "solve" : "core"/);
+  assert.match(page, /className="guide-ladder"/);
+  for (const anchor of ["about", "solutions", "estimator", "contact", "philosophy", "process", "technology", "github", "faq", "products"]) {
+    assert.match(page, new RegExp(`data-guide-anchor="${anchor}"`));
+  }
+  assert.match(interactions, /about: \{ action: "count"/);
+  assert.match(interactions, /solutions: \{ action: "build"/);
+  assert.match(interactions, /estimator: \{ action: "calculate"/);
+  assert.match(interactions, /contact: \{ action: "solve"/);
+  assert.match(interactions, /github: \{ action: "ship"/);
+  assert.match(interactions, /faq: \{ action: "think"/);
   // Transition path: one document-space parabola, constant size, no
   // seam lane / shrink / clip (that version jumped chaotically), with
   // overlap hysteresis so the target cannot flip-flop between sections.
@@ -598,26 +607,36 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   // repaint + drop-shadow (dropped frames read as frame jumping).
   assert.doesNotMatch(css, /\.guide-robo-sprite\{[^}]*background-image/);
   assert.doesNotMatch(css, /\.guide-robo-sprite\{[^}]*drop-shadow/);
-  assert.match(interactions, /translate3d\(\$\{-frame \/ 8 \* 100\}%, \$\{-row \/ 4 \* 100\}%/);
+  assert.match(interactions, /translate3d\(\$\{-frame \/ 8 \* 100\}%, \$\{-row \/ 5 \* 100\}%/);
   // Facing follows travel direction, mirrored smoothly through scaleX 0.
   assert.match(interactions, /const facingTarget = dx > 24 \? -1 : 1/);
-  assert.match(interactions, /facing = Math\.cos\(lerp\(turnFrom, turnTo, smooth\(air\)\)\)/);
+  // Guide speed matches scroll speed via tracked scroll velocity.
+  assert.match(interactions, /scrollVelocity = scrollVelocity \* \.65 \+ \(dy \/ dt\) \* \.35/);
+  assert.match(interactions, /const speedFactor = Math\.max\(\.68, Math\.min\(2\.2, \.68 \+ scrollVelocity \* \.62\)\)/);
+  assert.match(interactions, /progress = Math\.min\(1, progress \+ dt \/ duration \* speedFactor\)/);
   // Process companion card: robo climbs down aligned to the top border
   // (no parabola), sits with legs inside, climbs back up to leave.
   assert.match(page, /process-card-companion/);
   assert.match(page, /data-guide-anchor="process"/);
   assert.match(css, /\.guide-robo-anchor-process\{right:8px;top:-97px;width:160px;height:167px\}/);
-  assert.match(interactions, /const climbDown = id === "process"/);
-  assert.match(interactions, /const climbUp = prevId === "process"/);
-  assert.match(interactions, /guide\.dataset\.action = "sit"/);
+  assert.match(page, /data-guide-anchor="technology"/);
+  assert.match(css, /\.guide-robo-anchor-technology\{right:18px;top:-97px;width:160px;height:167px\}/);
+  assert.match(css, /\.guide-ladder\{position:fixed;left:0;top:0;z-index:54/);
+  assert.match(interactions, /const ladderIds = new Set\(\["process", "technology"\]\)/);
+  assert.match(interactions, /Drop the ladder down to the seat border/);
+  assert.match(interactions, /Climb down the ladder into the seat/);
+  assert.match(interactions, /Store the ladder, morphing into the seated greeting pose/);
+  assert.match(interactions, /Set the ladder again while still seated/);
+  assert.match(interactions, /Climb up the ladder, rung by rung/);
+  assert.match(interactions, /renderPose\(4, raw \* 7\)/);
+  assert.match(interactions, /renderPose\(4, 7 - raw \* 7\)/);
+  assert.match(interactions, /guide\.dataset\.action = id === "process" \? "sit" : id/);
   // Seated greeting happens once, then the wave pose is held still:
   // climb stops on the seated smile (frame 4), one wave to frame 5,
   // finite rAF, and no idle oscillation back through the wave frame.
-  assert.match(interactions, /const climbFrame = Math\.min\(4, t \/ \.82 \* 4\)/);
-  assert.match(interactions, /let processWaved = false/);
-  assert.match(interactions, /if \(reduced \|\| processWaved\) \{[\s\S]*?setFrame\(3, 5\)/);
-  assert.match(interactions, /else if \(elapsed < 1250\) renderPose\(3, 4\.55 \+ \.45 \* smooth\(\(elapsed - 900\) \/ 350\)\)/);
-  assert.match(interactions, /spriteRaf = 0;\s*actionDone = true;\s*setFrame\(3, 5\)/);
+  assert.match(interactions, /let greetedId: string \| null = null/);
+  assert.match(interactions, /if \(reduced \|\| greetedId === id\)/);
+  assert.match(interactions, /setFrame\(3, finalFrame\)/);
   assert.doesNotMatch(interactions, /const swing = 4 \+ Math\.sin/);
   assert.doesNotMatch(css, /leg-swing idle/);
   assert.doesNotMatch(css, /steps\(7,jump-none\)/);

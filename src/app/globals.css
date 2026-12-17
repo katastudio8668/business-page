@@ -3533,13 +3533,11 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 @media(max-width:900px){.philosophy-robo-scene{height:292px}}
 
 /* === One guide robo =====================================================
-   A single fixed robo travels between section anchors. Sprite sheet rows:
-   0 = jump cycle (crouch -> launch -> tuck -> land), 1 = Connect solve
-   (think -> calculate -> idea -> hold piece -> slot it -> solved),
-   2 = Philosophy core (one button -> clutter folds -> solid core),
-   3 = Process companion sit (climb down, sit on the card top border,
-   legs dangling inside the card, wave once, hold the wave pose).
-   The old per-section figures are gone; only invisible anchors remain. */
+   A single fixed robo travels between every section anchor. Sprite rows:
+   0 = jump, 1 = think/calculate/solve, 2 = build/core, 3 = seated
+   greeting, 4 = ladder climb (hands gripping rails, alternating feet).
+   Process and Technology drop a ladder, climb down, store the ladder,
+   then greet; leaving either section sets the ladder again and climbs up. */
 .guide-robo-anchor{position:absolute;display:block;pointer-events:none}
 .guide-robo-anchor-contact{left:0;bottom:14px;width:288px;height:300px}
 .guide-robo-anchor-philosophy{left:38px;bottom:18px;width:288px;height:300px}
@@ -3547,10 +3545,15 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
    the sprite cell) sits exactly on the border, upper body above the
    card, dangling legs inside it. Text keeps clear of the legs. */
 .guide-robo-anchor-process{right:8px;top:-97px;width:160px;height:167px}
+.intro-section,.capabilities-section,.estimator-section,.github-section,.faq-section,.work-section{position:relative}
+.guide-robo-anchor-heading{right:max(24px,calc((100% - 1320px)/2));top:34px;width:150px;height:156px}
+.tech-wall-wrap{position:relative}
+.guide-robo-anchor-technology{right:18px;top:-97px;width:160px;height:167px}
 .process-card-companion{overflow:visible}
 .process-card-companion .process-ico{right:auto;left:20px;top:46px}
 .process-card-companion h3,.process-card-companion p{padding-right:92px}
-@media(max-width:620px){.guide-robo-anchor-process{width:144px;height:150px;top:-87px}}
+@media(max-width:700px){.guide-robo-anchor-heading{right:10px;top:22px;width:118px;height:123px}section:has(>.guide-robo-anchor-heading) .section-heading-main{padding-right:104px}}
+@media(max-width:620px){.guide-robo-anchor-process,.guide-robo-anchor-technology{width:144px;height:150px;top:-87px}}
 @media(max-width:1100px){.guide-robo-anchor-contact{width:242px;height:252px}}
 @media(max-width:900px){.guide-robo-anchor-philosophy{left:8px;width:min(88vw,288px);height:min(92vw,300px)}}
 .guide-robo{position:fixed;left:0;top:0;z-index:55;width:288px;height:300px;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;will-change:transform;transform-origin:50% 100%}
@@ -3558,15 +3561,21 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
    composited), never background-position: repainting a 2304x900 sheet
    plus a drop-shadow filter every rAF dropped frames, and the
    wall-clock timeline then skipped poses — the visible frame jumping. */
-.guide-robo-sprite{position:absolute;left:0;top:0;width:800%;height:400%;max-width:none;pointer-events:none;user-select:none;will-change:transform,opacity;backface-visibility:hidden}
+.guide-robo-sprite{position:absolute;left:0;top:0;width:800%;height:500%;max-width:none;pointer-events:none;user-select:none;will-change:transform,opacity;backface-visibility:hidden}
 .guide-robo[data-state="jumping"],.guide-robo[data-state="landed"]{opacity:1;visibility:visible}
 .guide-robo-shadow{position:absolute;left:18%;right:18%;bottom:2px;height:14px;border-radius:50%;background:radial-gradient(ellipse,#00000066,transparent 70%)}
 .guide-robo-sprite-b{opacity:0}
-.guide-robo[data-action="sit"] .guide-robo-shadow,.guide-robo[data-action="climb"] .guide-robo-shadow{opacity:0}
+.guide-robo[data-action="sit"] .guide-robo-shadow,.guide-robo[data-action="climb"] .guide-robo-shadow,.guide-robo[data-action="ladder"] .guide-robo-shadow,.guide-robo[data-action="technology"] .guide-robo-shadow,.guide-robo[data-action="products"] .guide-robo-shadow{opacity:0}
+.guide-ladder{position:fixed;left:0;top:0;z-index:54;width:100px;height:360px;pointer-events:none;opacity:0;visibility:hidden;color:var(--accent);transform-origin:50% 0;will-change:transform,opacity;filter:drop-shadow(0 8px 14px #00000055)}
+.guide-ladder svg{display:block;width:100%;height:100%;overflow:visible}
+.guide-ladder-rails,.guide-ladder-hooks{stroke:currentColor;stroke-width:7;stroke-linecap:round}
+.guide-ladder-rungs{stroke:color-mix(in srgb,var(--accent) 72%,#fff3d6);stroke-width:6;stroke-linecap:round}
+.guide-ladder-roll{fill:color-mix(in srgb,var(--accent) 82%,#5c3d08);stroke:#ffe9b8;stroke-width:2}
 .guide-robo[data-state="jumping"] .guide-robo-shadow{animation:kata-guide-shadow var(--guide-jump-ms,.98s) ease-in-out both}
 @keyframes kata-guide-shadow{0%,18%{transform:scaleX(1);opacity:1}55%{transform:scaleX(.45);opacity:.35}88%{transform:scaleX(1.12);opacity:1}100%{transform:scaleX(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){
   .guide-robo{transition:none}
+  .guide-ladder{display:none}
   .guide-robo-sprite,.guide-robo-shadow{animation:none!important}
   .guide-robo-sprite-b{opacity:0!important}
 }

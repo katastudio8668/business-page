@@ -37,6 +37,7 @@ export default async function Home() {
       <a className="skip-link" href="#main"><T vi="Bỏ qua đến nội dung" en="Skip to content" /></a>
       <div className="scroll-progress" aria-hidden="true" />
       <Interactions />
+      <div className="guide-ladder" aria-hidden="true"><svg viewBox="0 0 100 360" fill="none"><path className="guide-ladder-hooks" d="M8 28C8 12 22 8 30 16M92 28C92 12 78 8 70 16" /><path className="guide-ladder-rails" d="M8 18V352M92 18V352" /><path className="guide-ladder-rungs" d="M8 54H92M8 92H92M8 130H92M8 168H92M8 206H92M8 244H92M8 282H92M8 320H92M8 352H92" /><rect className="guide-ladder-roll" x="18" y="4" width="64" height="14" rx="7" /></svg></div>
       {/* eslint-disable-next-line @next/next/no-img-element -- sprite strip moved by transform for GPU compositing */}
       <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><img className="guide-robo-sprite guide-robo-sprite-a" src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" /><img className="guide-robo-sprite guide-robo-sprite-b" src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" /></div>
       <SiteHeader />
@@ -69,6 +70,7 @@ export default async function Home() {
         </div>
 
         <section className="intro-section section-pad" id="gioi-thieu" aria-labelledby="intro-title">
+          <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="about" aria-hidden="true" />
           <div className="shell">
             <SectionHeading id="intro-title" index="02" labelEn="ABOUT US" titleEn={"Not just code.\nWe solve the problem."} label="VỀ CHÚNG TÔI" title={"Không chỉ viết code.\nChúng tôi giải quyết bài toán."} />
             <div className="intro-layout">
@@ -87,6 +89,7 @@ export default async function Home() {
         </section>
 
         <section className="capabilities-section section-pad" id="dich-vu" aria-labelledby="solutions-title">
+          <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="solutions" aria-hidden="true" />
           <div className="shell">
             <SectionHeading id="solutions-title" index="03" labelEn="SOLUTIONS" titleEn={"From problem\nto product, together."} label="GIẢI PHÁP" title={"Đồng hành từ\nbài toán đến sản phẩm."} />
             <div className="capabilities-list">
@@ -99,6 +102,7 @@ export default async function Home() {
         </section>
 
         <section className="estimator-section section-pad" id="uoc-luong" aria-labelledby="estimator-title">
+          <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="estimator" aria-hidden="true" />
           <div className="shell">
             <SectionHeading id="estimator-title" index="04" labelEn="PROJECT ESTIMATOR" titleEn={"How long will\nyour project take?"} label="ƯỚC LƯỢNG DỰ ÁN" title={"Bài toán của bạn\ncần bao lâu?"} />
             <Estimator />
@@ -161,7 +165,7 @@ export default async function Home() {
               <span className="section-index"><span className="index-dot" /> 08 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span>
               <h2 className="stack-title" id="stack-title"><T vi="Công cụ là phương tiện." en="Tools are the means." /> <span><T vi="Hiệu quả là mục tiêu." en="Impact is the goal." /></span></h2>
             </div>
-            <TechStack />
+            <div className="tech-wall-wrap"><span className="guide-robo-anchor guide-robo-anchor-technology" data-guide-anchor="technology" aria-hidden="true" /><TechStack /></div>
           </div>
         </section>
 
@@ -184,6 +188,7 @@ export default async function Home() {
 
         {repos.length > 0 ? (
         <section className="github-section section-pad" aria-labelledby="github-title">
+          <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="github" aria-hidden="true" />
           <div className="shell">
             <SectionHeading id="github-title" index="09" labelEn="NOW BUILDING" titleEn={"Recent activity\non GitHub."} label="ĐANG XÂY DỰNG" title={"Hoạt động gần đây\ntrên GitHub."} />
             <div className="repo-grid">
@@ -200,6 +205,7 @@ export default async function Home() {
         ) : null}
 
         <section className="faq-section section-pad" id="hoi-dap" aria-labelledby="faq-title">
+          <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="faq" aria-hidden="true" />
           <div className="shell">
             <SectionHeading id="faq-title" index={repos.length > 0 ? "10" : "09"} labelEn="FAQ" titleEn={"Clear answers\nbefore we start."} label="HỎI ĐÁP" title={"Rõ ràng trước khi\nbắt đầu."} />
             <FaqSearch faqs={faqs} />
@@ -207,6 +213,7 @@ export default async function Home() {
         </section>
 
         <section className="work-section section-pad" id="san-pham" aria-labelledby="products-title">
+          <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="products" aria-hidden="true" />
           <div className="parallax-word" aria-hidden="true">KATA</div>
           <div className="shell">
             <SectionHeading id="products-title" index={repos.length > 0 ? "11" : "10"} labelEn="PRODUCT ECOSYSTEM" titleEn={"Real products.\nPractical solutions."} label="HỆ SINH THÁI SẢN PHẨM" title={"Sản phẩm thật.\nGiải pháp thực tế."} />

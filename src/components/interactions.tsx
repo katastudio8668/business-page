@@ -81,16 +81,20 @@ export function Interactions() {
       let actionTimer = 0;
       let actionDone = true;
       let leftBand = false;
-      let processWaved = false;
+      let greetedId: string | null = null;
+      let scrollVelocity = 0;
+      let lastScrollY = window.scrollY;
+      let lastScrollTime = performance.now();
       const puzzleScene = document.querySelector<HTMLElement>(".contact-robo");
+      const ladder = document.querySelector<HTMLElement>(".guide-ladder");
       const layerA = guide.querySelector<HTMLElement>(".guide-robo-sprite-a");
       const layerB = guide.querySelector<HTMLElement>(".guide-robo-sprite-b");
       const smooth = (t: number) => t * t * (3 - 2 * t);
       // One pose on one strip layer, moved by transform only. Percent
-      // translates are relative to the strip itself (8 frames x 3 rows).
+      // translates are relative to the strip itself (8 frames x 5 rows).
       const setLayer = (layer: HTMLElement | null, row: number, frame: number) => {
         if (!layer) return;
-        layer.style.transform = `translate3d(${-frame / 8 * 100}%, ${-row / 4 * 100}%, 0)`;
+        layer.style.transform = `translate3d(${-frame / 8 * 100}%, ${-row / 5 * 100}%, 0)`;
       };
       // Continuous pose at fractional frame position. The blend window
       // is short (last 35% of each interval): holding two different AI
@@ -119,10 +123,11 @@ export function Interactions() {
       const setFrame = (row: number, frame: number) => renderPose(row, frame);
       // Play a row; optionally morph in from a previous pose and turn
       // facing back to 1 over the same blend-in window.
-      const playSprite = (row: number, duration: number, from?: { row: number; frame: number }, onDone?: () => void) => {
+      const playSprite = (row: number, duration: number, from?: { row: number; frame: number }, onDone?: () => void, endFrame = 7) => {
         if (spriteRaf) cancelAnimationFrame(spriteRaf);
         spriteRaf = 0;
-        if (reduced) { facing = 1; setFrame(row, 7); onDone?.(); return; }
+        if (reduced) { facing = 1; setFrame(row, endFrame); onDone?.(); return; }
+        duration = duration / Math.max(.82, Math.min(1.65, .82 + scrollVelocity * .32));
         const blendMs = from ? 340 : 0;
         const facingFrom = facing;
         let start: number | undefined;
@@ -133,15 +138,15 @@ export function Interactions() {
           if (from && elapsed < blendMs) {
             const k = elapsed / blendMs;
             facing = Math.cos(Math.acos(Math.max(-1, Math.min(1, facingFrom))) * (1 - smooth(k)));
-            renderPose(row, t * 7, from, k);
+            renderPose(row, t * endFrame, from, k);
           } else {
             facing = 1;
-            renderPose(row, t * 7);
+            renderPose(row, t * endFrame);
           }
           if (t < 1) { spriteRaf = requestAnimationFrame(tick); return; }
           spriteRaf = 0;
           facing = 1;
-          setFrame(row, 7);
+          setFrame(row, endFrame);
           onDone?.();
         };
         spriteRaf = requestAnimationFrame(tick);
@@ -170,66 +175,82 @@ export function Interactions() {
         // with section overlaps for the hysteresis check.
         const box = id === "process"
           ? el.closest(".process-card")?.getBoundingClientRect()
-          : el.closest("section")?.getBoundingClientRect();
+          : id === "technology"
+            ? el.closest(".tech-wall-wrap")?.getBoundingClientRect()
+            : el.closest("section")?.getBoundingClientRect();
         const raw = box
           ? Math.max(0, Math.min(box.bottom, bandBottom) - Math.max(box.top, bandTop))
           : 0;
-        return { id, rect, overlap: id === "process" ? raw * 1.8 : raw };
+        return { id, rect, overlap: id === "process" || id === "technology" ? raw * 1.8 : raw };
       }).filter(({ rect }) => rect.width > 0);
+      const hideLadder = () => {
+        if (!ladder) return;
+        ladder.style.opacity = "0";
+        ladder.style.visibility = "hidden";
+      };
       const playAction = (id: string) => {
         guide.dataset.state = "landed";
+        hideLadder();
         const token = ++actionToken;
         if (actionTimer) window.clearTimeout(actionTimer);
         actionTimer = 0;
         actionDone = false;
-        if (id === "process") {
-          // Arrived by climbing down into the seat (the climb stops on
-          // the seated smile, frame 4). Wave exactly once — raise to
-          // frame 5, one small dip, back to frame 5 — then hold the
-          // wave pose still. No idle loop: the old leg-swing oscillated
-          // through the wave frame forever, so the robo kept greeting.
-          // Re-entering the band while still seated does not re-wave;
-          // processWaved resets only when the robo leaves Process.
-          guide.dataset.action = "sit";
-          landedPose = { row: 3, frame: 5 };
+        // Seated greetings: Process and Products wave exactly once and
+        // hold the wave; Technology gives one thumbs-up and holds it.
+        // Re-entering the band while still seated never repeats it.
+        if (id === "process" || id === "technology" || id === "products") {
+          const finalFrame = id === "technology" ? 7 : 5;
+          const startFrame = id === "technology" ? 6 : 4;
+          guide.dataset.action = id === "process" ? "sit" : id;
+          landedPose = { row: 3, frame: finalFrame };
           facing = 1;
-          if (reduced || processWaved) {
-            processWaved = true;
+          if (reduced || greetedId === id) {
+            greetedId = id;
             actionDone = true;
-            setFrame(3, 5);
+            setFrame(3, finalFrame);
             return;
           }
-          processWaved = true;
+          greetedId = id;
           if (spriteRaf) cancelAnimationFrame(spriteRaf);
+          const duration = 1250 / Math.max(.82, Math.min(1.65, .82 + scrollVelocity * .32));
           let start: number | undefined;
           const tick = (now: number) => {
             if (token !== actionToken || current !== id) { spriteRaf = 0; return; }
             start ??= now;
-            const elapsed = now - start;
+            const t = Math.min(1, (now - start) / duration);
             facing = 1;
-            if (elapsed < 220) renderPose(3, 4);
-            else if (elapsed < 620) renderPose(3, 4 + smooth((elapsed - 220) / 400));
-            else if (elapsed < 900) renderPose(3, 5 - .45 * smooth((elapsed - 620) / 280));
-            else if (elapsed < 1250) renderPose(3, 4.55 + .45 * smooth((elapsed - 900) / 350));
-            else {
-              spriteRaf = 0;
-              actionDone = true;
-              setFrame(3, 5);
-              return;
-            }
-            spriteRaf = requestAnimationFrame(tick);
+            if (id === "technology") {
+              renderPose(3, startFrame + smooth(t) * (finalFrame - startFrame));
+            } else if (t < .18) {
+              // Products arrives standing; morph into the seat first.
+              if (id === "products") renderPose(3, startFrame, { row: 0, frame: 7 }, t / .18);
+              else renderPose(3, startFrame);
+            } else if (t < .5) renderPose(3, startFrame + smooth((t - .18) / .32));
+            else if (t < .72) renderPose(3, finalFrame - .45 * smooth((t - .5) / .22));
+            else if (t < 1) renderPose(3, finalFrame - .45 + .45 * smooth((t - .72) / .28));
+            if (t < 1) { spriteRaf = requestAnimationFrame(tick); return; }
+            spriteRaf = 0;
+            actionDone = true;
+            setFrame(3, finalFrame);
           };
           spriteRaf = requestAnimationFrame(tick);
           return;
         }
-        guide.dataset.action = id === "contact" ? "solve" : "core";
-        const row = id === "contact" ? 1 : 2;
-        // The DOM puzzle piece is driven by the landing, not only by
-        // its scroll-timeline: stopping the scroll before entry 85%
-        // left the slots empty forever while the robo held the piece.
-        // Restart its 2.6s slot-in with the sprite row, then hold the
-        // completed puzzle. Reflow restarts the CSS animation on
-        // every landing, including scroll up/down re-entry.
+        // Every other section gets its own action from the sprite rows:
+        // About counts/thinks, Solutions builds, Estimator calculates,
+        // Connect solves the puzzle, Philosophy reveals the core,
+        // GitHub hops and points, FAQ thinks to an idea.
+        const actions: Record<string, { action: string; row: number; end: number; duration: number }> = {
+          about: { action: "count", row: 1, end: 3, duration: 2200 },
+          solutions: { action: "build", row: 2, end: 7, duration: 2400 },
+          estimator: { action: "calculate", row: 1, end: 3, duration: 2200 },
+          contact: { action: "solve", row: 1, end: 7, duration: 2600 },
+          philosophy: { action: "core", row: 2, end: 7, duration: 2600 },
+          github: { action: "ship", row: 0, end: 7, duration: 1500 },
+          faq: { action: "think", row: 1, end: 3, duration: 2200 },
+        };
+        const spec = actions[id] ?? actions.about;
+        guide.dataset.action = spec.action;
         if (id === "contact" && puzzleScene) {
           delete puzzleScene.dataset.puzzle;
           void puzzleScene.offsetWidth;
@@ -240,48 +261,41 @@ export function Interactions() {
           actionDone = true;
           if (id === "contact" && puzzleScene) puzzleScene.dataset.puzzle = "solved";
         };
-        // Morph from the jump's final standing pose and turn back to
-        // face the content while the action starts: no row snap.
-        playSprite(row, 2600, { row: 0, frame: 7 }, finish);
-        landedPose = { row, frame: 7 };
-        // Safety net: if rAF stalls (heavy frame drops), still settle
-        // on the final pose instead of holding a mid-action frame.
+        playSprite(spec.row, spec.duration, { row: 0, frame: 7 }, finish, spec.end);
+        landedPose = { row: spec.row, frame: spec.end };
         if (!reduced) {
           actionTimer = window.setTimeout(() => {
             if (token !== actionToken || current !== id || jumping) return;
             facing = 1;
-            setFrame(row, 7);
+            setFrame(spec.row, spec.end);
             finish();
-          }, 2850);
+          }, spec.duration + 300);
         }
       };
       const jumpTo = (id: string, rect: DOMRect) => {
         const wasHidden = current === null;
         const prevId = current;
-        const from = guide.getBoundingClientRect();
         const prevPose = wasHidden ? undefined : landedPose ?? undefined;
+        const ladderIds = new Set(["process", "technology"]);
+        const fromLadder = !!prevId && ladderIds.has(prevId);
+        const toLadder = ladderIds.has(id);
         current = id;
         landedPose = null;
         leftBand = false;
-        if (id !== "process") processWaved = false;
+        if (prevId && prevId !== id) greetedId = null;
         actionToken++;
         if (actionTimer) window.clearTimeout(actionTimer);
         actionTimer = 0;
         if (spriteRaf) cancelAnimationFrame(spriteRaf);
         spriteRaf = 0;
+        hideLadder();
         if (reduced) { facing = 1; lean = 0; place(rect); playAction(id); return; }
         jumping = true;
         guide.dataset.state = "jumping";
-        guide.dataset.action = id === "process" || prevId === "process" ? "climb" : "jump";
-        // Document-space feet points: glued to the page, so scrolling
-        // during the trip cannot drag the robo off its landing spot.
+        guide.dataset.action = fromLadder || toLadder ? "ladder" : "jump";
         const sx = window.scrollX;
         const sy = window.scrollY;
         const endFeet = { x: rect.left + sx + rect.width / 2, y: rect.bottom + sy };
-        // Start from the previous anchor's document position, not the
-        // fixed guide's current screen box: after an instant scroll
-        // (anchor link, scrollbar drag) that box is stale and the
-        // jump would start floating over the new section's copy.
         const prevRect = prevId
           ? anchors.find(el => el.dataset.guideAnchor === prevId)?.getBoundingClientRect()
           : undefined;
@@ -290,146 +304,154 @@ export function Interactions() {
           : { x: prevRect.left + sx + prevRect.width / 2, y: prevRect.bottom + sy };
         const startScale = wasHidden || !prevRect ? rect.width / 288 : prevRect.width / 288;
         const endScale = rect.width / 288;
-        const dx = endFeet.x - startFeet.x;
-        const dist = Math.hypot(dx, endFeet.y - startFeet.y);
         const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
         const clamp01 = (t: number) => Math.max(0, Math.min(1, t));
-        // Seat line of the companion card top border (58% of the cell).
+        const segment = (t: number, a: number, b: number) => smooth(clamp01((t - a) / (b - a)));
+        const stepped = (raw: number, steps = 6) => {
+          if (raw >= 1) return 1;
+          const x = raw * steps;
+          return (Math.floor(x) + smooth(x - Math.floor(x))) / steps;
+        };
+        // Ladder geometry: rails align with the gripping hands in the
+        // ladder sprite row; the ladder hangs from above the seat to
+        // the card/wall top border, and the robo climbs it rung by rung
+        // into the seated pose (butt on the border, legs inside).
         const endSeatY = rect.top + sy + rect.height * .58;
-        const startSeatY = (prevRect ?? from).top + sy + (prevRect ?? from).height * .58;
-        // Process arrival is a climb, not a jump: travel to a point
-        // aligned vertically above the seat, then climb straight down
-        // the border line into the sitting pose, legs inside the card.
-        // Leaving Process climbs straight up that same line first.
-        const climbDown = id === "process";
-        const climbUp = prevId === "process" && !climbDown;
-        const duration = climbDown || climbUp
-          ? 1500
+        const startSeatY = prevRect ? prevRect.top + sy + prevRect.height * .58 : endSeatY;
+        const endHover = { x: endFeet.x, y: endSeatY - 333 * endScale };
+        const startHover = { x: startFeet.x, y: startSeatY - 333 * startScale };
+        const renderLadder = (centerX: number, seatY: number, scale: number, deploy: number) => {
+          if (!ladder) return;
+          if (deploy <= .001) { hideLadder(); return; }
+          const width = 170 * scale;
+          const height = 612 * scale;
+          ladder.style.visibility = "visible";
+          ladder.style.opacity = String(Math.min(1, deploy * 3));
+          ladder.style.transform = `translate3d(${centerX - 50 - window.scrollX}px, ${seatY - height - window.scrollY}px, 0) scale(${width / 100}, ${height / 360 * deploy})`;
+        };
+        const dropDeploy = (raw: number) => Math.min(1.04, smooth(raw) + Math.sin(raw * Math.PI) * .035 * (1 - raw));
+        const dist = Math.hypot(endFeet.x - startFeet.x, endFeet.y - startFeet.y);
+        const duration = fromLadder && toLadder ? 3200
+          : fromLadder || toLadder ? 2400
           : Math.round(Math.max(720, Math.min(1150, 680 + dist * .45)));
-        // Peak is capped by the headroom under the sticky header: the
-        // arc tops out at the midpoint of the two anchor tops, and
-        // that point must stay below the header so the antenna/hat
-        // is not cut by it at jump start. The 44px floor keeps the
-        // crouch -> launch -> tuck -> land read even when an anchor
-        // already sits partly under the header.
         const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 83;
         const midTop = ((wasHidden || !prevRect ? rect.top : prevRect.top) + rect.top) / 2;
         const peak = Math.max(44, Math.min(
           Math.max(110, Math.min(190, 90 + dist * .12)),
           midTop - headerBottom - 10,
         ));
-        // Horizontal travel is phase-shifted against the arc so the
-        // transit passes below the Connect email/button instead of
-        // across them: travelling right (down-page) the robo rises
-        // first and crosses on the descent; travelling left
-        // (up-page) it crosses low first, then rises at the anchor.
-        // Same single parabola, anchors and scale; composing with
-        // the ease-in-out keeps soft take-off and landing velocity.
-        const travelX = (eased: number) => dx > 24
-          ? Math.pow(eased, 2.4)
-          : dx < -24
-            ? 1 - Math.pow(1 - eased, 2.4)
-            : eased;
         guide.style.setProperty("--guide-jump-ms", `${duration}ms`);
-        // Face the travel direction: rightward travel mirrors the
-        // left-leading sprite; leftward/in-place keeps it native.
-        const facingTarget = dx > 24 ? -1 : 1;
-        const turnFrom = Math.acos(Math.max(-1, Math.min(1, facing)));
-        const turnTo = Math.acos(facingTarget);
-        // Place at the start feet immediately: one stale frame at the
-        // old screen box could cover the new section's copy.
+        // Phase boundaries. Ladder arrival: travel above the seat ->
+        // drop the ladder -> climb down -> store the ladder -> greet.
+        // Ladder departure: set the ladder again -> climb up -> store
+        // it -> travel on. Both ladder sections do the full sequence.
+        const phases = fromLadder && toLadder
+          ? { set: .10, up: .34, storeUp: .42, travel: .58, drop: .68, down: .90 }
+          : toLadder
+            ? { set: 0, up: 0, storeUp: 0, travel: .26, drop: .40, down: .80 }
+            : fromLadder
+              ? { set: .14, up: .48, storeUp: .60, travel: 1, drop: 1, down: 1 }
+              : { set: 0, up: 0, storeUp: 0, travel: 1, drop: 1, down: 1 };
         lean = 0;
         applyTransform(startFeet.x - sx - 144, startFeet.y - sy - 300, startScale);
-        let start: number | undefined;
+        let progress = 0;
+        const facingFrom = facing;
+        let lastNow: number | undefined;
         const frame = (now: number) => {
-          start ??= now;
-          const elapsed = now - start;
-          const t = Math.min(1, elapsed / duration);
+          const dt = lastNow === undefined ? 16 : Math.min(64, now - lastNow);
+          lastNow = now;
+          // Guide speed matches scroll speed: fast scrolling hurries
+          // the robo along, slow scrolling lets it take its time, and
+          // stopping still completes the trip at a gentle pace.
+          scrollVelocity *= Math.exp(-dt / 220);
+          const speedFactor = Math.max(.68, Math.min(2.2, .68 + scrollVelocity * .62));
+          progress = Math.min(1, progress + dt / duration * speedFactor);
+          const t = progress;
           let feetX = endFeet.x;
           let feetY = endFeet.y;
           let scale = endScale;
-          if (climbDown) {
-            // Phase A: glide/climb across to above the seat, aligned.
-            // Phase B: straight vertical climb down the border line.
-            const hoverFeetY = endSeatY - 185;
-            const travelFrom = wasHidden
-              ? { x: endFeet.x, y: hoverFeetY }
-              : startFeet;
-            const a = smooth(clamp01(t / .48));
-            const b = smooth(clamp01((t - .48) / .52));
-            feetX = lerp(travelFrom.x, endFeet.x, travelX(a));
-            feetY = t < .48
-              ? lerp(travelFrom.y, hoverFeetY, a)
-              : lerp(hoverFeetY, endFeet.y, b);
-            scale = lerp(startScale, endScale, a);
-            // Sitting row through the seated smile (frame 4) only:
-            // legs kick while climbing down, morphing in from the
-            // previous landed pose first. Frames 5-7 (wave / neutral /
-            // thumbs-up) belong to the seated greeting, not the climb,
-            // so the wave is not spent mid-descent.
-            const climbFrame = Math.min(4, t / .82 * 4);
-            if (prevPose && elapsed < 340) renderPose(3, climbFrame, prevPose, elapsed / 340);
-            else renderPose(3, climbFrame);
-            // Face travel while crossing, turn to face the viewer/card
-            // during the aligned descent.
-            facing = t < .48
-              ? Math.cos(lerp(turnFrom, turnTo, a))
-              : Math.cos(lerp(turnTo, 0, b));
-            lean = t < .48
-              ? (facingTarget < 0 ? -1 : 1) * Math.sign(dx) * Math.sin(a * Math.PI) * 3
-              : 0;
-          } else if (climbUp) {
-            // Phase A: climb straight up the border line, sitting row
-            // in reverse. Phase B: jump on to the next section.
-            const hoverFeetY = startSeatY - 185;
-            const a = smooth(clamp01(t / .42));
-            const jumpT = clamp01((t - .42) / .58);
-            const air = clamp01((jumpT - .28) / .54);
+          const travel = (raw: number, from: { x: number; y: number }, to: { x: number; y: number }, fromScale: number, toScale: number, fromPose?: { row: number; frame: number }) => {
+            const dx = to.x - from.x;
+            const air = clamp01((raw - .18) / .64);
             const eased = air < .5 ? 2 * air * air : 1 - Math.pow(-2 * air + 2, 2) / 2;
-            if (t < .42) {
-              feetX = startFeet.x;
-              feetY = lerp(startFeet.y, hoverFeetY, a);
-              scale = startScale;
-              facing = 1;
-              lean = 0;
-              // Leave from the held wave pose (frame 5), tucking the
-              // legs back to the climb pose — no snap to thumbs-up.
-              renderPose(3, 5 - a * 3);
-            } else {
-              feetX = lerp(startFeet.x, endFeet.x, travelX(eased));
-              feetY = lerp(hoverFeetY, endFeet.y, eased)
-                - Math.pow(Math.sin(air * Math.PI), 1.5) * peak;
-              scale = lerp(startScale, endScale, eased);
-              facing = Math.cos(lerp(0, turnTo, smooth(air)));
-              lean = (facingTarget < 0 ? -1 : 1) * Math.sign(dx) * Math.sin(air * Math.PI) * 3;
-              renderPose(0, jumpT * 7, { row: 3, frame: 2 }, clamp01((elapsed - duration * .42) / 300));
-            }
-          } else {
-            // Sprite and path share this one clock (separate rAF loops
-            // started a frame apart and drifted out of phase). First
-            // 340ms morphs from the previous landed pose into the jump.
-            if (prevPose && elapsed < 340) renderPose(0, t * 7, prevPose, elapsed / 340);
-            else renderPose(0, t * 7);
-            // Phase-locked: crouch planted, airborne travel, landing
-            // planted. Only the airborne window moves the feet.
-            const air = clamp01((t - .28) / .54);
-            const eased = air < .5 ? 2 * air * air : 1 - Math.pow(-2 * air + 2, 2) / 2;
-            feetX = lerp(startFeet.x, endFeet.x, travelX(eased));
-            // sin^1.5: vertical velocity is zero at take-off and
-            // landing, so the robo eases off the ground.
-            feetY = lerp(startFeet.y, endFeet.y, eased)
-              - Math.pow(Math.sin(air * Math.PI), 1.5) * peak;
-            scale = lerp(startScale, endScale, eased);
-            // Turn to face travel during the airborne window, lean
-            // into the direction of travel, straighten before landing.
-            facing = Math.cos(lerp(turnFrom, turnTo, smooth(air)));
+            const travelX = dx > 24 ? Math.pow(eased, 2.4) : dx < -24 ? 1 - Math.pow(1 - eased, 2.4) : eased;
+            feetX = lerp(from.x, to.x, travelX);
+            feetY = lerp(from.y, to.y, eased) - Math.pow(Math.sin(air * Math.PI), 1.5) * peak * .8;
+            scale = lerp(fromScale, toScale, eased);
+            const facingTarget = dx > 24 ? -1 : 1;
+            facing = air > .85
+              ? Math.cos(lerp(Math.acos(facingTarget), 0, smooth((air - .85) / .15)))
+              : Math.cos(lerp(Math.acos(Math.max(-1, Math.min(1, facingFrom))), Math.acos(facingTarget), smooth(clamp01(air / .45))));
             lean = (facingTarget < 0 ? -1 : 1) * Math.sign(dx) * Math.sin(air * Math.PI) * 3;
+            if (fromPose && raw < .3) renderPose(0, raw * 7, fromPose, raw / .3);
+            else renderPose(0, raw * 7);
+          };
+          if (fromLadder && t < phases.set) {
+            // Set the ladder again while still seated.
+            const raw = segment(t, 0, phases.set);
+            feetX = startFeet.x; feetY = startFeet.y; scale = startScale; facing = 1; lean = 0;
+            renderPose(4, 7, prevPose ?? { row: 3, frame: 5 }, raw);
+            renderLadder(startFeet.x, startSeatY, startScale, dropDeploy(raw));
+          } else if (fromLadder && t < phases.up) {
+            // Climb up the ladder, rung by rung, facing the rails.
+            const raw = clamp01((t - phases.set) / (phases.up - phases.set));
+            feetX = startFeet.x + Math.sin(raw * Math.PI * 6) * 2.2 * raw;
+            feetY = lerp(startFeet.y, startHover.y, stepped(raw));
+            scale = startScale; facing = 1;
+            lean = Math.sin(raw * Math.PI * 6) * 1.1;
+            renderPose(4, 7 - raw * 7);
+            renderLadder(startFeet.x, startSeatY, startScale, 1);
+          } else if (fromLadder && t < phases.storeUp) {
+            // Store the ladder (retract upward) before travelling on.
+            const raw = segment(t, phases.up, phases.storeUp);
+            feetX = startHover.x; feetY = startHover.y; scale = startScale; facing = 1; lean = 0;
+            renderPose(0, 0, { row: 4, frame: 0 }, raw);
+            renderLadder(startFeet.x, startSeatY, startScale, 1 - raw);
+          } else if (t < phases.travel) {
+            hideLadder();
+            const travelStart = fromLadder && toLadder ? phases.storeUp : 0;
+            const raw = clamp01((t - travelStart) / Math.max(.001, phases.travel - travelStart));
+            if (wasHidden && toLadder) {
+              feetX = endHover.x; feetY = endHover.y; scale = endScale; facing = 1; lean = 0;
+              renderPose(4, 0);
+            } else {
+              travel(
+                raw,
+                fromLadder ? startHover : startFeet,
+                toLadder ? endHover : endFeet,
+                startScale,
+                endScale,
+                fromLadder ? { row: 4, frame: 0 } : prevPose,
+              );
+            }
+          } else if (toLadder && t < phases.drop) {
+            // Drop the ladder down to the seat border.
+            const raw = segment(t, phases.travel, phases.drop);
+            feetX = endHover.x; feetY = endHover.y; scale = endScale; facing = 1; lean = 0;
+            renderPose(4, 0, wasHidden ? undefined : { row: 0, frame: 7 }, raw);
+            renderLadder(endFeet.x, endSeatY, endScale, dropDeploy(raw));
+          } else if (toLadder && t < phases.down) {
+            // Climb down the ladder into the seat.
+            const raw = clamp01((t - phases.drop) / (phases.down - phases.drop));
+            feetX = endFeet.x + Math.sin(raw * Math.PI * 6) * 2.2 * (1 - raw);
+            feetY = lerp(endHover.y, endFeet.y, stepped(raw));
+            scale = endScale; facing = 1;
+            lean = Math.sin(raw * Math.PI * 6) * 1.1 * (1 - raw);
+            renderPose(4, raw * 7);
+            renderLadder(endFeet.x, endSeatY, endScale, 1);
+          } else if (toLadder) {
+            // Store the ladder, morphing into the seated greeting pose.
+            const raw = segment(t, phases.down, 1);
+            feetX = endFeet.x; feetY = endFeet.y; scale = endScale; facing = 1; lean = 0;
+            renderPose(3, id === "technology" ? 6 : 4, { row: 4, frame: 7 }, clamp01(raw / .55));
+            renderLadder(endFeet.x, endSeatY, endScale, 1 - clamp01(raw / .72));
           }
           applyTransform(feetX - window.scrollX - 144, feetY - window.scrollY - 300, scale);
           if (t < 1) { jumpRaf = requestAnimationFrame(frame); return; }
           jumpRaf = 0;
           jumping = false;
           lean = 0;
+          hideLadder();
           const target = anchors.find(el => el.dataset.guideAnchor === current);
           if (target) place(target.getBoundingClientRect());
           playAction(id);
@@ -451,7 +473,8 @@ export function Interactions() {
             current = null;
             landedPose = null;
             leftBand = false;
-            processWaved = false;
+            greetedId = null;
+            hideLadder();
             actionToken++;
             if (actionTimer) window.clearTimeout(actionTimer);
             actionTimer = 0;
@@ -490,11 +513,20 @@ export function Interactions() {
         }
       };
       const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+      const onScroll = () => {
+        const now = performance.now();
+        const dy = Math.abs(window.scrollY - lastScrollY);
+        const dt = Math.max(16, now - lastScrollTime);
+        scrollVelocity = scrollVelocity * .65 + (dy / dt) * .35;
+        lastScrollY = window.scrollY;
+        lastScrollTime = now;
+        schedule();
+      };
       update();
-      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
       cleanups.push(() => {
-        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", schedule);
         if (raf) cancelAnimationFrame(raf);
         if (jumpRaf) cancelAnimationFrame(jumpRaf);
