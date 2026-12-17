@@ -378,3 +378,14 @@ test("Hospital Command Center uses the supplied command-wall photo", () => {
   assert.match(asset, /^<svg[^>]+width="1400" height="931"[^>]*><image[^>]+href="data:image\/webp;base64,/);
   assert.ok(asset.length < 300_000, "optimized card photo stays under 300KB");
 });
+
+test("banner scales with viewport height and never clips the headline", () => {
+  const css = read("src/app/globals.css");
+  // Hero grows past 100svh instead of fixed-height clipping under header.
+  assert.match(css, /\.hero\{height:auto;min-height:100svh;max-height:none\}/);
+  assert.match(css, /\.hero-inner\{height:auto;min-height:100svh\}/);
+  assert.match(css, /\.hero h1\{font-size:clamp\(42px,min\(5\.9vw,8\.4svh\),88px\) !important/);
+  assert.match(css, /@media\(min-width:901px\) and \(max-height:900px\)/);
+  assert.match(css, /@media\(min-width:901px\) and \(max-height:660px\)/);
+  assert.match(css, /@media\(max-width:900px\) and \(max-height:700px\)/);
+});

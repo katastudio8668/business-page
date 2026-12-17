@@ -3079,3 +3079,43 @@ html[data-theme="light"] .feature-switch{background:#7a5a1218}
   background-position:58% 42% !important;
   background-repeat:no-repeat !important;
 }
+
+/* === Banner responsive by viewport height ===
+   The hero was locked to height:100svh with centred content, so on
+   short viewports (laptop + browser chrome/bookmarks bar) the copy
+   block overflowed both ends and the eyebrow + first headline line
+   slid under the sticky header. Now the hero may grow past 100svh
+   instead of clipping, the headline scales with svh as well as vw,
+   and short-height breakpoints tighten padding/margins/buttons. */
+.hero{height:auto;min-height:100svh;max-height:none}
+.hero-inner{height:auto;min-height:100svh}
+.hero h1{font-size:clamp(42px,min(5.9vw,8.4svh),88px) !important;max-width:min(620px,46vw)}
+@media(min-width:901px) and (max-height:900px){
+  .hero-inner{padding-top:96px;padding-bottom:22px}
+  .hero h1{margin:16px 0 14px}
+  .hero-foot p{font-size:14.5px;line-height:1.55}
+  .hero .button{min-height:46px;padding:12px 18px}
+  .hero-bottom-bar{margin-top:18px;padding-top:12px}
+}
+@media(min-width:901px) and (max-height:760px){
+  .hero-inner{padding-top:92px;padding-bottom:16px}
+  .hero h1{margin:12px 0 10px}
+  .hero-foot{gap:14px}
+  .hero-bottom-bar{margin-top:12px;padding-top:10px}
+}
+@media(min-width:901px) and (max-height:660px){
+  .hero h1{font-size:clamp(36px,min(5.2vw,7.8svh),64px) !important}
+  .hero-foot p{font-size:13.5px;line-height:1.5}
+  .hero .button{min-height:44px;padding:10px 16px}
+  .hero-bottom-bar{display:none}
+}
+@media(max-width:900px){
+  .hero h1{font-size:clamp(36px,min(10.5vw,9svh),56px) !important;max-width:94vw}
+}
+@media(max-width:900px) and (max-height:700px){
+  .hero-inner{padding-top:86px;padding-bottom:36svh}
+  .hero h1{margin:12px 0 12px}
+  .hero-foot p{font-size:13.5px;line-height:1.55}
+  .hero .button{min-height:44px;padding:11px 16px}
+  .ws-scene{width:min(104vw,calc(46svh*1.35))}
+}
