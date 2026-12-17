@@ -2035,3 +2035,18 @@ html[data-theme="dark"] .lamp-svg{filter:drop-shadow(0 0 16px #f59e0b66)}
  .ws-plant{left:80%;bottom:1%;width:17%}
  .ws-scene .hero-robot{left:40%;width:30% !important;bottom:0 !important}
 }
+
+/* === Interior front wall: desk parallel to glass, inside the room ===
+   Background is a front-elevation room (solid wall left, flat glass
+   wall right, horizontal sill, wood floor foreground), so the
+   horizontal desk is parallel to the glass wall. Scene is pulled
+   in from the right/bottom edges and lifted onto the floor plane
+   with a rug trapezoid + contact shadow, not perched on a balcony. */
+html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-size:cover !important;background-position:58% 54% !important}
+.ws-scene{right:1.5%;bottom:3.2%;width:min(58vw,920px,calc((100svh - 104px)*1.3))}
+.ws-scene::before{content:"";position:absolute;left:8%;right:-1%;bottom:-2.6%;height:9%;z-index:0;pointer-events:none;background:linear-gradient(180deg,#33415526,#0f172a38);clip-path:polygon(7% 0,96% 0,100% 100%,0 100%);border-radius:4px;filter:blur(.4px)}
+html[data-theme="dark"] .ws-scene::before{background:linear-gradient(180deg,#fbbf2414,#02061755)}
+@media(max-width:900px){
+ .ws-scene{right:-2%;bottom:2%;width:min(104vw,calc(56svh*1.35))}
+ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg{background-position:66% 54% !important}
+}
