@@ -3617,16 +3617,13 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 /* Production clone deterrents (see clone-guard.tsx). Scoped to the
    production marker so development rendering/printing is untouched.
    Content itself stays selectable and readable; blocking is silent
-   (no popup/overlay/blur for normal visitors; the lockdown notice
-   below is reachable only via DevTools + deactivated breakpoints)
-   are obstructed, and screenshots carry a faint watermark. */
+   (no popup/overlay/blur/watermark for normal visitors; the
+   lockdown notice below is reachable only via DevTools +
+   deactivated breakpoints). */
 html[data-clone-guard="production"] img,
 html[data-clone-guard="production"] video,
 html[data-clone-guard="production"] canvas,
 html[data-clone-guard="production"] picture{-webkit-user-drag:none;user-select:none}
-.clone-watermark{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:none}
-.clone-watermark-grid{position:absolute;inset:-32%;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-around;justify-items:center;gap:9vh 4vw;transform:rotate(-24deg);color:var(--accent);opacity:.05;font-size:13px;font-weight:800;letter-spacing:.34em;white-space:nowrap}
-html[data-theme="light"] .clone-watermark-grid{opacity:.07}
 .clone-print-notice{display:none}
 /* Last-resort lockdown notice (clone-guard.tsx): replaces the whole
    body only after DevTools was opened and breakpoints deactivated.

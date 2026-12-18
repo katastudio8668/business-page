@@ -18,10 +18,11 @@ builds are untouched.
    shortcuts and the ContextMenu/Shift+F10 keys; the right-click
    menu (the usual Inspect route) is suppressed everywhere except
    form fields; image/media drag is blocked; long copied passages
-   get an attribution line; a faint diagonal watermark with a
-   per-session code rides along in screenshots; print output is a
-   text notice pointing at /content.json and /llms.txt. Normal
-   visitors never see a popup, overlay or blur.
+   get an attribution line; print output is a text notice pointing
+   at /content.json and /llms.txt. Normal visitors never see a
+   popup, overlay, blur or watermark — the visible diagonal
+   session watermark was removed on Trần's feedback (2026-12-18)
+   because it dirtied the design.
 3. **Debugger loop** — a 1s watchdog checks whether DevTools is
    open: docked panels shrink the viewport against the outer
    window, and the console formatting a probe element fires its
@@ -59,9 +60,9 @@ builds are untouched.
 ## Honest limits (trade-offs)
 - Nothing sent to a browser can be made un-copyable. View-source
   via browser menu, curl, a headless browser, a phone camera or an
-  OS screenshot will still work. This layer stops casual copying,
-  makes DevTools use painful, and makes screenshots traceable; it
-  is not DRM and must not be sold as such.
+  OS screenshot will still work. This layer stops casual copying
+  and makes DevTools use painful; it is not DRM and must not be
+  sold as such.
 - Undocked DevTools are detected via the console probe, which is
   reliable in Chromium; in browsers where the probe does not fire
   (some Safari/Firefox panel states), the debugger loop still
@@ -74,9 +75,9 @@ builds are untouched.
 - Blocking training crawlers may reduce how often models know the
   brand from training data; search/answer agents remain allowed,
   so cited answers still work. Revisit if AI visibility drops.
-- Watermark opacity is a balance: stronger deters more but
-  visibly dirties the design; current 5–7% is barely visible to
-  humans and still present in screenshots.
+- No visible watermark: Trần rejected the faint diagonal session
+  watermark as ugly, so screenshots are no longer traceable by
+  session code. Design cleanliness wins over that deterrent.
 
 ## Stronger options if clone risk grows (not implemented)
 1. Make the GitHub repo private — a public repo is the easiest

@@ -734,16 +734,17 @@ test("production clone guard deters copying while AI content stays readable", ()
   assert.match(layout, /<CloneGuard \/>/);
   assert.match(layout, /data-clone-guard=\{process\.env\.NODE_ENV === "production"/);
   // DevTools / view-source / save / print / screenshot deterrents.
-  for (const token of ["F12", "PrintScreen", "contextmenu", "dragstart", "clone-watermark"]) {
+  for (const token of ["F12", "PrintScreen", "contextmenu", "dragstart"]) {
     assert.ok(guard.includes(token) || css.includes(token), token);
   }
   // Right-click Inspect route closed outside form fields.
   assert.match(guard, /closest\("input, textarea, select/);
   assert.ok(!guard.includes("data-allow-context"));
-  // Silent for normal visitors: no popup/overlay/blur. The single
-  // exception is the lockdown notice, reachable only after DevTools
-  // was opened AND breakpoints deactivated (debugger loop bypassed).
-  for (const banned of ["clone-shield", "alertdialog", "cloneBlur", "data-clone-blur"]) {
+  // Silent for normal visitors: no popup/overlay/blur/watermark.
+  // The single exception is the lockdown notice, reachable only
+  // after DevTools was opened AND breakpoints deactivated
+  // (debugger loop bypassed).
+  for (const banned of ["clone-shield", "alertdialog", "cloneBlur", "data-clone-blur", "clone-watermark"]) {
     assert.ok(!guard.includes(banned) && !css.includes(banned), banned);
   }
   assert.match(guard, /^\s*debugger;/m);

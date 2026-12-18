@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect } from "react";
 
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -9,26 +9,6 @@ const isProduction = process.env.NODE_ENV === "production";
 // probe below intact.
 const rawConsole = typeof console !== "undefined" ? console : undefined;
 
-// Short per-session canary in the faint watermark so a leaked
-// screenshot can be tied back to the session that took it. Generated
-// once on the client via useSyncExternalStore so SSR markup (no code)
-// hydrates cleanly and then gains the code.
-let cachedSessionCode = "";
-function sessionCodeSnapshot(): string {
-  if (!cachedSessionCode) {
-    const bytes = new Uint8Array(4);
-    window.crypto?.getRandomValues?.(bytes);
-    cachedSessionCode =
-      Array.from(bytes, (byte) => byte.toString(36).padStart(2, "0"))
-        .join("")
-        .slice(0, 6)
-        .toUpperCase() || "KATA";
-  }
-  return cachedSessionCode;
-}
-const subscribeNever = () => () => {};
-const serverSessionCode = () => "";
-
 /**
  * Production-only clone deterrents, layered (Trần, 2026-12-18):
  *
@@ -36,9 +16,9 @@ const serverSessionCode = () => "";
  *    visitor: F12 / console shortcuts / view-source / save / print /
  *    screenshot shortcuts are swallowed, the right-click menu (the
  *    usual route to Inspect) is suppressed outside form fields,
- *    media drag is blocked, long copies gain an attribution line, a
- *    near-invisible session watermark rides along in screenshots,
- *    and print output is a text notice.
+ *    media drag is blocked, long copies gain an attribution line,
+ *    and print output is a text notice. No visible watermark is
+ *    rendered over the design.
  * 2. Debugger loop — if DevTools is opened anyway (docked viewport
  *    shrink, or the console formatting a probe object), a `debugger`
  *    statement runs every second, pausing execution continuously
@@ -63,8 +43,6 @@ const serverSessionCode = () => "";
  * Development builds are completely untouched.
  */
 export function CloneGuard() {
-  const sessionCode = useSyncExternalStore(subscribeNever, sessionCodeSnapshot, serverSessionCode);
-
   useEffect(() => {
     if (!isProduction) return;
     document.documentElement.dataset.cloneGuard = "production";
@@ -233,24 +211,14 @@ export function CloneGuard() {
 
   if (!isProduction) return null;
 
-  const watermark = `KATA STUDIO ©${sessionCode ? ` · ${sessionCode}` : ""}`;
   return (
-    <>
-      <div className="clone-watermark" aria-hidden="true">
-        <div className="clone-watermark-grid">
-          {Array.from({ length: 24 }, (_, index) => (
-            <span key={index}>{watermark}</span>
-          ))}
-        </div>
-      </div>
-      <div className="clone-print-notice" aria-hidden="true">
-        <strong>KATA Studio</strong>
-        <p>
-          Nội dung trang: https://katastudio.vercel.app/ · JSON cho AI/search:
-          https://katastudio.vercel.app/content.json · Bản text:
-          https://katastudio.vercel.app/llms.txt · Liên hệ: thanhtai.itwork@gmail.com
-        </p>
-      </div>
-    </>
+    <div className="clone-print-notice" aria-hidden="true">
+      <strong>KATA Studio</strong>
+      <p>
+        Nội dung trang: https://katastudio.vercel.app/ · JSON cho AI/search:
+        https://katastudio.vercel.app/content.json · Bản text:
+        https://katastudio.vercel.app/llms.txt · Liên hệ: thanhtai.itwork@gmail.com
+      </p>
+    </div>
   );
 }

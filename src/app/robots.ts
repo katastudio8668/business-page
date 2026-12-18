@@ -14,7 +14,7 @@ import { site } from "@/config/site";
  * Disallowed: training/dataset crawlers (GPTBot, Google-Extended,
  * Applebot-Extended, CCBot, ClaudeBot, Meta-ExternalAgent, …).
  * robots.txt is voluntary — it is a policy signal, not enforcement;
- * the clone-guard, headers and watermark cover the visual layer.
+ * the clone-guard and headers cover the visual layer silently.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
