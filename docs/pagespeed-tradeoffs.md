@@ -1,91 +1,92 @@
-# PageSpeed / Lighthouse — fixes applied and trade-offs awaiting approval
+# PageSpeed / Lighthouse — phần đã sửa và các đánh đổi chờ Trần duyệt
 
-Baseline supplied 2026-12-19: mobile Performance 73, Accessibility 93,
-Best Practices 100, SEO 100, LCP 6.8s; desktop Performance 90.
-No push was made for this pass.
+Số đo gốc ngày 19/12/2026: mobile Hiệu năng **73**, Hỗ trợ tiếp cận **93**,
+Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệu năng **90**.
 
-## Non-tradeoff fixes applied locally
+## Phần đã sửa, không đánh đổi UI/UX
 
-- Guide robo sprite (~1.6 MB SVG wrapper, hidden in the hero) no longer
-  loads in the critical path. It starts on first scroll, on a deep-link /
-  restored scroll position, or in idle time after load, at low priority.
-- Mobile hero room uses a same-aspect 1024×768 variant
-  (`room-night-mobile.svg` ~80 KB / `room-day-mobile.svg` ~102 KB)
-  instead of the 1600×1200 desktop file (~140/185 KB); the preload in
-  `layout.tsx` selects the same variant the CSS uses.
-- Hero robot sprite preload demoted to low priority so the room/LCP
-  image wins bandwidth; header logo also low priority.
-- Header/footer logos resized 1080px → 540px wide (still >2× their
-  largest display size): ~113 KB → ~42 KB each. Plant sprite resized
-  632px → 384px wide (>2× display size).
-- `/images/*` gets `Cache-Control: public, max-age=86400,
-  stale-while-revalidate=604800` (bounded, because filenames are not
-  content-hashed) for repeat visits.
-- `dns-prefetch` for the Simple Icons CDN (tech icons are lazy/below fold).
-- Font stacks gained generic fallbacks (`system-ui, sans-serif` /
+- Sprite guide robo (khoảng **1,6 MB**, ẩn ở hero) không còn tải trong đường
+  tới hạn/LCP. Sprite chỉ bắt đầu tải khi cuộn lần đầu, khi mở deep-link/vị trí
+  cuộn được khôi phục, hoặc lúc trình duyệt rảnh sau khi tải trang, với mức ưu
+  tiên thấp.
+- Hero mobile dùng ảnh phòng riêng **1024×768** cùng tỉ lệ
+  (`room-night-mobile.svg` khoảng **80 KB** / `room-day-mobile.svg` khoảng
+  **102 KB**) thay cho bản desktop 1600×1200 (khoảng 140/185 KB); phần preload
+  trong `layout.tsx` chọn đúng variant mà CSS sử dụng.
+- Preload sprite robo hero hạ xuống ưu tiên thấp để ảnh phòng/LCP được ưu tiên
+  băng thông; logo header cũng ở ưu tiên thấp.
+- Logo header/footer giảm từ 1080px xuống 540px chiều rộng (vẫn hơn 2 lần kích
+  thước hiển thị lớn nhất): khoảng **113 KB → 42 KB** mỗi bản. Sprite chậu cây
+  giảm từ 632px xuống 384px chiều rộng (hơn 2 lần kích thước hiển thị).
+- `/images/*` có `Cache-Control: public, max-age=86400,
+  stale-while-revalidate=604800` (cache có giới hạn vì tên file không gắn hash
+  nội dung) để các lần truy cập sau nhanh hơn.
+- Thêm `dns-prefetch` cho CDN Simple Icons (icon công nghệ tải lười, nằm dưới
+  màn hình đầu).
+- Font stack có font dự phòng chung (`system-ui, sans-serif` /
   `Georgia, serif`).
 
-## Accessibility fixes applied locally
+## Phần hỗ trợ tiếp cận đã sửa
 
-- Hero robot button was inside an `aria-hidden="true"` container
-  (aria-hidden-focus). The atmosphere container is no longer hidden;
-  only the decorative background is.
-- FAQ topic chips container gained `role="group"` for its `aria-label`.
-- Language buttons' accessible names now include the visible text
-  (`VI — Tiếng Việt`, `EN — English`) — label/content match.
-- Estimator radio groups: roving tabindex plus Arrow/Home/End keys.
-- Intro flow no longer uses `role="img"` over meaningful text nodes.
-- Contrast: dark muted text brightened (`#9ca5b2` → `#aeb8c4`), light
-  muted darkened, light-theme small accent text (section index, card
-  numbers/meta/status, estimator label, active FAQ chips) darkened to
-  `#7c5a12`, FAQ placeholder contrast raised in both themes.
-- Visible focus ring for button/input/select/textarea; FAQ clear/topic
-  targets raised to 40px.
+- Nút robo hero từng nằm trong container `aria-hidden="true"`
+  (lỗi aria-hidden-focus). Container không khí hero không còn bị ẩn; chỉ phần
+  nền trang trí mới bị ẩn khỏi cây hỗ trợ tiếp cận.
+- Container chip chủ đề FAQ có thêm `role="group"` cho `aria-label` của nó.
+- Tên hỗ trợ tiếp cận của nút ngôn ngữ nay khớp chữ hiển thị
+  (`VI — Tiếng Việt`, `EN — English`).
+- Nhóm radio của Estimator: roving tabindex và phím Arrow/Home/End.
+- Sơ đồ giới thiệu không còn dùng `role="img"` phủ lên chữ có ý nghĩa.
+- Độ tương phản: chữ muted ở dark sáng hơn (`#9ca5b2` → `#aeb8c4`), chữ muted
+  ở light đậm hơn, chữ accent nhỏ ở light theme (số thứ tự section, số/meta/
+  trạng thái thẻ, nhãn estimator, chip FAQ đang chọn) đậm hơn thành `#7c5a12`,
+  placeholder FAQ tăng tương phản ở cả hai theme.
+- Vòng focus rõ cho button/input/select/textarea; nút xóa/chip chủ đề FAQ tăng
+  vùng chạm lên 40px.
 
-## Trade-offs — NOT applied, need Trần's decision
+## Các đánh đổi — CHƯA áp dụng, cần Trần quyết
 
-1. **Guide/hero sprite recompression or downscale.** Guide sheet is
-   2304×3300 for a 288×300 display box; hero turn sheet cell is 192×240
-   shown up to ~248px wide. Re-encoding at lower quality or 0.75× size
-   would cut hundreds of KB but can soften sprite edges/alpha detail.
-   Deferred loading (above) already removes it from LCP; this is now a
-   total-payload / scroll-time decision.
-2. **Hero room quality.** Mobile variant is q85. Going lower (q70–75)
-   or 768px wide saves more but risks visible banding/softness in the
-   room artwork, especially on high-DPR phones.
-3. **Inline CSS (`experimental.inlineCss`).** HTML is ~1.0 MB raw /
-   ~187 KB gzip, including ~247 KB raw CSS inlined. External CSS would
-   cache across visits and shrink HTML, but adds a render-blocking
-   request on first visit and may move LCP either way. Needs a measured
-   A/B on the live URL, not a guess.
-4. **Client JS splitting.** Estimator, FAQ, card robots, guide
-   interactions and preferences ship in the initial bundle (~600 KB raw
-   JS chunks). `next/dynamic` / idle hydration would cut TBT and unused
-   JS, but controls below the fold could be briefly inert on a fast
-   scroll or anchor jump.
-5. **Font strategy.** `font-display: swap` keeps brand fonts; switching
-   hero weights to `optional` or dropping Playfair/extra Be Vietnam Pro
-   weights improves text LCP/CLS on slow networks but can change the
-   headline look. Preloading more font subsets trades against image LCP.
-6. **Language pill target size.** VI/EN options are 36×36px inside the
-   gear pill Trần specified. Enlarging to 44px changes header geometry
-   and the gear alignment; needs approval.
-7. **Content-visibility sections.** Below-fold sections use
-   `content-visibility:auto` with a 900px estimate. Removing it improves
-   find-in-page/screen-reader completeness but increases initial layout
-   cost; keeping it is the current performance choice.
-8. **Immutable image caching.** `max-age=31536000, immutable` would help
-   repeat visits most, but same-name asset updates (sprites/logos) would
-   stay stale for returning visitors until the URL changes.
-9. **Anti-clone guard cost.** CloneGuard + debugger watchdog run on the
-   main thread in production. Throttling/removing parts improves TBT
-   slightly but weakens the anti-clone behaviour Trần asked for.
-10. **Marquee/AOS/guide animation load.** Pausing or simplifying
-    continuous animations on mobile saves main-thread/compositor work but
-    changes the living-page feel Trần asked for.
+1. **Nén lại hoặc hạ kích thước sprite guide/hero.** Sheet guide là 2304×3300
+   cho khung hiển thị 288×300; ô sheet quay hero là 192×240, hiển thị rộng tối
+   đa khoảng 248px. Mã hóa lại chất lượng thấp hơn hoặc kích thước 0,75 lần sẽ
+   cắt hàng trăm KB nhưng có thể làm mềm mép sprite/chi tiết alpha. Việc tải
+   muộn ở trên đã đưa sprite ra khỏi LCP; đây nay là quyết định về tổng dung
+   lượng tải và thời gian tải khi cuộn.
+2. **Chất lượng ảnh phòng hero.** Variant mobile đang ở chất lượng 85. Hạ
+   xuống 70–75 hoặc rộng 768px tiết kiệm thêm nhưng rủi ro thấy vệt màu/mềm
+   hình trong tranh phòng, nhất là trên điện thoại DPR cao.
+3. **CSS inline (`experimental.inlineCss`).** HTML khoảng **1,0 MB** thô /
+   khoảng **187 KB** gzip, gồm khoảng **247 KB** CSS thô inline. CSS ngoài sẽ
+   cache được giữa các lần truy cập và làm HTML nhẹ hơn, nhưng thêm một request
+   chặn render ở lần truy cập đầu và LCP có thể tốt lên hoặc xấu đi. Cần đo
+   A/B trên URL live, không đoán.
+4. **Tách JavaScript phía client.** Estimator, FAQ, robo thẻ, tương tác guide
+   và preferences nằm trong bundle ban đầu (khoảng **600 KB** chunk JS thô).
+   `next/dynamic` / hydrate lúc rảnh sẽ cắt TBT và JS không dùng, nhưng các điều
+   khiển dưới màn hình đầu có thể trơ trong chốc lát khi cuộn nhanh hoặc nhảy
+   anchor.
+5. **Chiến lược font.** `font-display: swap` giữ font thương hiệu; chuyển các
+   weight hero sang `optional` hoặc bỏ Playfair/weight thừa của Be Vietnam Pro
+   cải thiện LCP chữ/CLS trên mạng chậm nhưng có thể đổi diện mạo tiêu đề.
+   Preload thêm subset font thì tranh băng thông với LCP ảnh.
+6. **Kích thước vùng chạm pill ngôn ngữ.** Lựa chọn VI/EN đang là 36×36px
+   trong pill bánh răng Trần chỉ định. Tăng lên 44px làm thay đổi hình học
+   header và căn chỉnh bánh răng; cần Trần duyệt.
+7. **Section dùng content-visibility.** Các section dưới màn hình đầu dùng
+   `content-visibility:auto` với ước lượng 900px. Bỏ đi cải thiện tìm-trong-
+   trang và độ đầy đủ cho trình đọc màn hình nhưng tăng chi phí layout ban đầu;
+   giữ lại là lựa chọn hiệu năng hiện tại.
+8. **Cache ảnh immutable.** `max-age=31536000, immutable` giúp các lần truy cập
+   sau nhiều nhất, nhưng asset cập nhật cùng tên (sprite/logo) sẽ cũ với khách
+   quay lại cho tới khi URL đổi.
+9. **Chi phí chống clone.** CloneGuard + watchdog debugger chạy trên luồng
+   chính ở production. Giảm tần suất/bỏ bớt phần cải thiện TBT một chút nhưng
+   làm yếu hành vi chống clone Trần yêu cầu.
+10. **Tải animation marquee/AOS/guide.** Tạm dừng hoặc đơn giản hóa animation
+    liên tục trên mobile tiết kiệm việc cho luồng chính/compositor nhưng đổi cảm
+    giác trang sống động Trần yêu cầu.
 
-## Verification
+## Kiểm chứng
 
-Local only: lint, typecheck, tests and production build (results in the
-handoff). Scores must be re-measured on the deployed URL after push;
-local build success is not a PageSpeed result.
+Chỉ kiểm chứng local: lint, typecheck, test và production build (kết quả trong
+báo cáo bàn giao). Điểm số phải đo lại trên URL đã deploy sau khi push; build
+local thành công không phải là kết quả PageSpeed.
