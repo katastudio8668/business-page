@@ -64,8 +64,23 @@ export default async function Home() {
 
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
-            {[0, 1].map(copy => <div className="marquee-group" key={copy}>
-              {[["Phần mềm","Software"],["Số hóa","Digitization"],["AI ứng dụng","Applied AI"],["SaaS · MCP","SaaS · MCP"]].map(([vi,en]) => <span key={vi}><T vi={vi} en={en} /><i className="marquee-separator" aria-hidden="true" /></span>)}
+            {[0, 1, 2].map(copy => <div className="marquee-group" key={copy}>
+              {[
+                ["Phần mềm", "Software"],
+                ["Số hóa", "Digitization"],
+                ["AI ứng dụng", "Applied AI"],
+                ["SaaS · MCP", "SaaS · MCP"],
+                ["Web app", "Web apps"],
+                ["Dashboard", "Dashboards"],
+                ["Tự động hóa", "Automation"],
+                ["Tích hợp API", "API integration"],
+                ["Dữ liệu thời gian thực", "Real-time data"],
+                ["Bảo mật", "Security"],
+                ["Cloud", "Cloud"],
+                ["Mobile app", "Mobile apps"],
+                ["Phân quyền", "Access control"],
+                ["Báo cáo", "Reporting"],
+              ].map(([vi, en]) => <span key={vi}><T vi={vi} en={en} /><i className="marquee-separator" aria-hidden="true" /></span>)}
             </div>)}
           </div>
         </div>

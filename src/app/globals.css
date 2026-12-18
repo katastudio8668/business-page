@@ -197,7 +197,7 @@ html { scroll-padding-top: 84px; }
   .marquee-track { animation: kata-marquee 30s linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
 }
-@keyframes kata-marquee { to { transform: translateX(-50%); } }
+@keyframes kata-marquee { to { transform: translateX(-33.333333%); } }
 
 /* Nav underline + brand play */
 .desktop-nav a { position: relative; }
@@ -2683,8 +2683,9 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
    Hero and the project mosaic keep their own scale; everything after the
    marquee shares one compact heading system and tighter card geometry. */
 .marquee{padding:16px 0}
-.marquee-group{gap:2.2rem;padding-right:2.2rem}
-.marquee-group span{gap:2.2rem;font-size:11px;letter-spacing:.14em}
+.marquee-track{animation-duration:58s}
+.marquee-group{gap:1.9rem;padding-right:1.9rem}
+.marquee-group span{gap:1.9rem;font-size:12px;letter-spacing:.14em}
 .section-pad{padding:clamp(64px,7vw,104px) 0}
 .section-heading{
   grid-template-columns:minmax(150px,.62fr) minmax(0,2fr);

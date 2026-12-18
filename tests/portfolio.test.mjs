@@ -120,6 +120,11 @@ test("animation system is rich but motion-safe", () => {
   }
   assert.match(css, /prefers-reduced-motion: no-preference/);
   assert.match(page, /marquee-track/);
+  assert.match(page, /\[0, 1, 2\]\.map\(copy => <div className="marquee-group"/);
+  for (const term of ["Tự động hóa", "Tích hợp API", "Dữ liệu thời gian thực", "Mobile app", "Báo cáo"]) {
+    assert.match(page, new RegExp(term), "Missing marquee term: " + term);
+  }
+  assert.match(css, /translateX\(-33\.333333%\)/);
   assert.match(page, /className="marquee-separator"/);
   assert.doesNotMatch(page, /Asterisk|marquee-icon/);
   assert.match(css, /kata-separator-orbit/);
