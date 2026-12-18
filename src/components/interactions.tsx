@@ -70,6 +70,46 @@ export function Interactions() {
     }
 
 
+    // AOS-style entrances: the scroll-scrubbed view() timeline version
+    // was barely visible (progress tied to scroll position, and large
+    // cards inside content-visibility sections could sit dimmed), so
+    // entrances are now time-based transitions triggered once by an
+    // IntersectionObserver, like AOS itself. Initial poses only apply
+    // under html.kata-aos-init/.kata-aos-ready, which this effect adds,
+    // so no-JS and reduced-motion visitors always see final content.
+    const aosEls = Array.from(document.querySelectorAll<HTMLElement>("[data-kata-aos]"));
+    if (!reduced && aosEls.length) {
+      const root = document.documentElement;
+      root.classList.add("kata-aos-init");
+      // Paint the initial poses without a transition, then enable the
+      // transition and start observing on the next frame.
+      const raf = requestAnimationFrame(() => {
+        root.classList.replace("kata-aos-init", "kata-aos-ready");
+        if (!("IntersectionObserver" in window)) {
+          aosEls.forEach(el => el.classList.add("kata-aos-in"));
+          return;
+        }
+        const io = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            const el = entry.target as HTMLElement;
+            // Trigger on entry, and also settle anything already above
+            // the viewport (anchor jump / fast scroll past it) so no
+            // card can stay dimmed behind the reader.
+            if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+              el.classList.add("kata-aos-in");
+              io.unobserve(el);
+            }
+          }
+        }, { threshold: 0.08, rootMargin: "120px 0px -8% 0px" });
+        aosEls.forEach(el => io.observe(el));
+        cleanups.push(() => io.disconnect());
+      });
+      cleanups.push(() => {
+        cancelAnimationFrame(raf);
+        root.classList.remove("kata-aos-init", "kata-aos-ready");
+      });
+    }
+
     // One guide robo for the whole page. Invisible anchors mark the
     // sections that need it (Connect = solve the puzzle, Philosophy =
     // solve a 2x2 Rubik's cube); scrolling to one makes the same robo jump there with the

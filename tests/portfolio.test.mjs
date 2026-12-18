@@ -824,11 +824,24 @@ test("AOS-style entrances are native CSS only, with no AOS package or script", (
     read("src/components/tech-stack.tsx"),
     read("src/components/interactive.tsx"),
   ].join("\n");
+  const interactions = read("src/components/interactions.tsx");
 
   assert.equal(pkg.dependencies.aos, undefined);
   assert.equal(pkg.devDependencies.aos, undefined);
   assert.doesNotMatch(sources + css, /unpkg\.com\/aos|from ["']aos["']|AOS\.init/);
-  assert.match(css, /@supports \(animation-timeline:view\(\)\)[\s\S]*?\[data-kata-aos\]\{[\s\S]*?animation-timeline:view\(\);[\s\S]*?animation-range:entry var\(--kata-aos-delay\) entry calc\(var\(--kata-aos-delay\) \+ var\(--kata-aos-span\)\)/);
+  // Trigger: one-shot IntersectionObserver in Interactions, initial
+  // poses only under html classes it adds (no-JS/reduced-motion see
+  // final content), already-passed elements settle immediately.
+  assert.match(interactions, /querySelectorAll<HTMLElement>\("\[data-kata-aos\]"\)/);
+  assert.match(interactions, /kata-aos-init/);
+  assert.match(interactions, /kata-aos-ready/);
+  assert.match(interactions, /entry\.isIntersecting \|\| entry\.boundingClientRect\.bottom < 0/);
+  assert.match(interactions, /classList\.add\("kata-aos-in"\);\s*io\.unobserve\(el\)/);
+  const aosBlock = css.slice(css.indexOf("/* AOS-style scroll entrances"));
+  assert.match(aosBlock, /html\.kata-aos-ready \[data-kata-aos\]\{[\s\S]*?transition:opacity \.9s/);
+  assert.match(aosBlock, /html\.kata-aos-ready \[data-kata-aos\]\.kata-aos-in\{opacity:1;translate:0 0;scale:1;rotate:y 0deg\}/);
+  // The old scroll-scrubbed view() entrances were barely visible.
+  assert.doesNotMatch(aosBlock, /animation-timeline:view\(\)|animation-range:entry/);
   for (const variant of [
     "fade-up", "fade-down", "fade-right", "fade-left",
     "fade-up-right", "fade-up-left", "fade-down-right", "fade-down-left",
@@ -836,14 +849,17 @@ test("AOS-style entrances are native CSS only, with no AOS package or script", (
     "zoom-in", "zoom-in-up", "zoom-in-down", "zoom-in-right", "zoom-in-left",
     "zoom-out", "zoom-out-up", "zoom-out-down", "zoom-out-right", "zoom-out-left",
   ]) {
-    assert.match(css, new RegExp(`\\[data-kata-aos="${variant}"\\]\\{animation-name:kata-aos-${variant}\\}`), variant);
-    assert.match(css, new RegExp(`@keyframes kata-aos-${variant}\\{`), variant);
+    assert.match(aosBlock, new RegExp(`html\\.kata-aos-ready \\[data-kata-aos="${variant}"\\]`), variant);
   }
   for (const used of ["fade-right", "fade-left", "flip-left", "flip-up", "zoom-in", "zoom-in-up", "zoom-out-up"]) {
     assert.match(sources, new RegExp(used), "unused entrance: " + used);
   }
-  const aosBlock = css.slice(css.indexOf("/* AOS-style scroll entrances"));
-  assert.doesNotMatch(aosBlock, /will-change|filter:|box-shadow|backdrop-filter/);
-  assert.match(aosBlock, /@media\(prefers-reduced-motion:reduce\)\{\s*\[data-kata-aos\]\{animation:none\}/);
+  assert.doesNotMatch(aosBlock, /will-change|filter:|box-shadow:|backdrop-filter/);
+  assert.match(aosBlock, /@media\(prefers-reduced-motion:reduce\)\{\s*html\.kata-aos-init \[data-kata-aos\]/);
   assert.match(aosBlock, /@media\(max-width:700px\)\{\s*\[data-kata-aos\]\{--kata-aos-distance:26px;--kata-aos-flip:52deg/);
+  // Large product cards: no stagger and a brighter starting opacity, so
+  // an on-screen card (Hospital Command Center) never reads as a dark
+  // overlay while its entrance runs.
+  assert.match(aosBlock, /\.project-card\[data-kata-aos\]\{--kata-aos-delay:0ms;--kata-aos-opacity:\.52\}/);
+  assert.doesNotMatch(aosBlock, /\.project-card\[data-kata-aos\]:nth-child/);
 });

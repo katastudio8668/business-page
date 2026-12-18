@@ -266,7 +266,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
         {visible.map(item => {
           const index = faqs.indexOf(item);
           return (
-            <details className="faq-item" key={item.question} open={normalized.length > 0} data-kata-aos="fade-left" style={{ "--kata-aos-delay": `${index * 4}%` } as CSSProperties}>
+            <details className="faq-item" key={item.question} open={normalized.length > 0} data-kata-aos="fade-left" style={{ "--kata-aos-delay": `${index * 70}ms` } as CSSProperties}>
               <summary>
                 <span className="faq-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="faq-question">{lang === "en" && item.questionEn ? item.questionEn : item.question}</span>
