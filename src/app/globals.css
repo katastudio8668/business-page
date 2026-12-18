@@ -3616,9 +3616,9 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 
 /* Production clone deterrents (see clone-guard.tsx). Scoped to the
    production marker so development rendering/printing is untouched.
-   Content itself stays selectable and readable; only media drag,
-   print output and the visual layer under DevTools/screenshot
-   conditions are obstructed, and screenshots carry a watermark. */
+   Content itself stays selectable and readable; blocking is silent
+   (no popup/overlay/blur ever) — only media drag and print output
+   are obstructed, and screenshots carry a faint watermark. */
 html[data-clone-guard="production"] img,
 html[data-clone-guard="production"] video,
 html[data-clone-guard="production"] canvas,
@@ -3627,28 +3627,6 @@ html[data-clone-guard="production"] picture{-webkit-user-drag:none;user-select:n
 .clone-watermark-grid{position:absolute;inset:-32%;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-around;justify-items:center;gap:9vh 4vw;transform:rotate(-24deg);color:var(--accent);opacity:.05;font-size:13px;font-weight:800;letter-spacing:.34em;white-space:nowrap}
 html[data-theme="light"] .clone-watermark-grid{opacity:.07}
 .clone-print-notice{display:none}
-.clone-shield{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(6px)}
-.clone-shield-card{max-width:460px;padding:28px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:20px;background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 24px 70px #00000066;text-align:center}
-.clone-shield-card strong{display:block;margin-bottom:12px;color:var(--accent);font-size:22px;letter-spacing:.08em}
-.clone-shield-card p{margin:0 0 10px;color:var(--muted);line-height:1.6}
-.clone-shield-card a{color:var(--accent);font-weight:700}
-.clone-shield-card button{margin-top:10px;min-height:44px;padding:10px 18px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:700;cursor:pointer}
-.clone-shield-card button:hover,.clone-shield-card button:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent)}
-html[data-clone-shield] main,
-html[data-clone-shield] .site-header,
-html[data-clone-shield] .footer,
-html[data-clone-blur="true"] main,
-html[data-clone-blur="true"] .site-header,
-html[data-clone-blur="true"] .footer{filter:blur(14px) brightness(.72) saturate(.75)}
-html[data-clone-shield] .guide-robo,
-html[data-clone-shield] .guide-ladder,
-html[data-clone-shield] .to-top,
-html[data-clone-blur="true"] .guide-robo,
-html[data-clone-blur="true"] .guide-ladder,
-html[data-clone-blur="true"] .to-top{opacity:.12!important;filter:blur(10px)}
-@media(prefers-reduced-motion:no-preference){
-  main,.site-header,.footer{transition:filter .25s ease}
-}
 @media print{
   html[data-clone-guard="production"] body>*:not(.clone-print-notice){display:none!important}
   html[data-clone-guard="production"] .clone-print-notice{display:block;padding:48px;color:#111;font-family:sans-serif}

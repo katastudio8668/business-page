@@ -1,12 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-type Shield = "devtools" | "capture" | null;
+import { useEffect, useSyncExternalStore } from "react";
 
 const isProduction = process.env.NODE_ENV === "production";
 
-// Short per-session canary shown in the watermark so a leaked
+// Short per-session canary in the faint watermark so a leaked
 // screenshot can be tied back to the session that took it. Generated
 // once on the client via useSyncExternalStore so SSR markup (no code)
 // hydrates cleanly and then gains the code.
@@ -27,28 +25,27 @@ const subscribeNever = () => () => {};
 const serverSessionCode = () => "";
 
 /**
- * Production-only clone deterrents.
+ * Production-only clone deterrents — silent by design.
  *
- * This is deliberately a deterrent layer, not a security boundary: any
+ * Trần's rule (2026-12-18): no popup, no overlay, no blur, nothing
+ * visible ever interrupts the visitor. Every blocker works
+ * underneath: shortcut/context-menu/drag events are swallowed, long
+ * copies gain an attribution line, a near-invisible session watermark
+ * rides along in screenshots, and print output is a text notice.
+ *
+ * This is a deterrent layer, not a security boundary: any
  * HTML/CSS/JS/image sent to a browser can ultimately be saved by a
- * determined visitor, and no web page can stop an OS-level screenshot.
- * The goal is to raise the cost of casual copying (F12 / view-source /
- * right-click / drag / print / screenshot shortcuts), blur the UI when
- * DevTools is docked or the window loses focus, and leave a faint
- * session watermark in screenshots — while the actual content stays
- * readable as semantic HTML, JSON-LD and /llms.txt for search and AI
- * answer engines. Development builds are completely untouched.
+ * determined visitor, and no web page can stop an OS-level
+ * screenshot. Content stays readable as semantic HTML, JSON-LD and
+ * /llms.txt for search and AI answer engines. Development builds are
+ * completely untouched.
  */
 export function CloneGuard() {
-  const [shield, setShield] = useState<Shield>(null);
   const sessionCode = useSyncExternalStore(subscribeNever, sessionCodeSnapshot, serverSessionCode);
-  const captureTimer = useRef(0);
-  const dismissedUntil = useRef(0);
 
   useEffect(() => {
     if (!isProduction) return;
-    const root = document.documentElement;
-    root.dataset.cloneGuard = "production";
+    document.documentElement.dataset.cloneGuard = "production";
 
     console.warn(
       "%cKATA Studio%c\nGiao diện, mascot và asset của trang này thuộc về KATA Studio. " +
@@ -57,42 +54,21 @@ export function CloneGuard() {
       "font-size:13px",
     );
 
-    const showCaptureShield = () => {
-      setShield("capture");
-      window.clearTimeout(captureTimer.current);
-      captureTimer.current = window.setTimeout(() => setShield(null), 1600);
-    };
-
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       const mod = event.ctrlKey || event.metaKey;
-
-      // Screenshot shortcuts: the OS may still capture first, but the
-      // blur lands immediately after and covers snipping-tool flows.
-      if (
+      const blocked =
         event.key === "PrintScreen" ||
         (event.metaKey && event.shiftKey && ["3", "4", "5", "s"].includes(key)) ||
-        (event.ctrlKey && event.shiftKey && key === "s")
-      ) {
-        event.preventDefault();
-        showCaptureShield();
-        return;
-      }
-
-      const devToolsShortcut =
+        (event.ctrlKey && event.shiftKey && key === "s") ||
         event.key === "F12" ||
         (mod && event.shiftKey && ["i", "j", "c", "k", "m"].includes(key)) ||
         (event.metaKey && event.altKey && ["i", "j", "c", "u"].includes(key)) ||
         (mod && ["u", "s", "p"].includes(key)); // view-source / save / print
-      if (devToolsShortcut) {
+      if (blocked) {
         event.preventDefault();
         event.stopPropagation();
-        showCaptureShield();
       }
-    };
-
-    const onKeyUp = (event: KeyboardEvent) => {
-      if (event.key === "PrintScreen") showCaptureShield();
     };
 
     const onContextMenu = (event: MouseEvent) => {
@@ -121,71 +97,18 @@ export function CloneGuard() {
       );
     };
 
-    // Docked DevTools shrinks the viewport relative to the window.
-    // Undocked DevTools cannot be detected this way; the focus blur
-    // below still covers clicking into it. A dismiss button guards
-    // against false positives (browser sidebars, unusual chrome).
-    const checkDevTools = () => {
-      if (Date.now() < dismissedUntil.current) return;
-      const widthGap = window.outerWidth - window.innerWidth;
-      const heightGap = window.outerHeight - window.innerHeight;
-      const docked = widthGap > 170 || heightGap > 190;
-      setShield((current) => {
-        if (docked) return "devtools";
-        return current === "devtools" ? null : current;
-      });
-    };
-    const devToolsTimer = window.setInterval(checkDevTools, 900);
-    window.addEventListener("resize", checkDevTools);
-
-    // Losing focus (snipping tool, DevTools window, another app)
-    // blurs the UI so a capture taken from outside shows a blurred
-    // page; returning focus restores it immediately.
-    const onBlur = () => {
-      root.dataset.cloneBlur = "true";
-    };
-    const onFocus = () => {
-      delete root.dataset.cloneBlur;
-    };
-    const onVisibility = () => {
-      if (document.hidden) root.dataset.cloneBlur = "true";
-      else delete root.dataset.cloneBlur;
-    };
-    const onBeforePrint = () => showCaptureShield();
-
     document.addEventListener("keydown", onKeyDown, true);
-    document.addEventListener("keyup", onKeyUp, true);
     document.addEventListener("contextmenu", onContextMenu);
     document.addEventListener("dragstart", onDragStart);
     document.addEventListener("copy", onCopy);
-    window.addEventListener("blur", onBlur);
-    window.addEventListener("focus", onFocus);
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("beforeprint", onBeforePrint);
 
     return () => {
       document.removeEventListener("keydown", onKeyDown, true);
-      document.removeEventListener("keyup", onKeyUp, true);
       document.removeEventListener("contextmenu", onContextMenu);
       document.removeEventListener("dragstart", onDragStart);
       document.removeEventListener("copy", onCopy);
-      window.removeEventListener("blur", onBlur);
-      window.removeEventListener("focus", onFocus);
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("beforeprint", onBeforePrint);
-      window.removeEventListener("resize", checkDevTools);
-      window.clearInterval(devToolsTimer);
-      window.clearTimeout(captureTimer.current);
-      delete root.dataset.cloneBlur;
-      delete root.dataset.cloneShield;
     };
   }, []);
-
-  useEffect(() => {
-    if (!isProduction) return;
-    if (shield) document.documentElement.dataset.cloneShield = shield;
-    else delete document.documentElement.dataset.cloneShield;
-  }, [shield]);
 
   if (!isProduction) return null;
 
@@ -206,32 +129,6 @@ export function CloneGuard() {
           https://katastudio.vercel.app/llms.txt · Liên hệ: thanhtai.itwork@gmail.com
         </p>
       </div>
-      {shield ? (
-        <div className="clone-shield" role="alertdialog" aria-live="polite" aria-label="KATA Studio">
-          <div className="clone-shield-card">
-            <strong>KATA Studio</strong>
-            <p>
-              Giao diện, mascot và asset của trang được bảo vệ bản quyền. AI và công cụ tìm kiếm
-              có thể đọc nội dung tại <a href="/llms.txt">/llms.txt</a> thay vì chụp giao diện.
-            </p>
-            <p lang="en">
-              This UI, mascot and its assets are copyrighted. AI and search tools can read the
-              content at <a href="/llms.txt">/llms.txt</a> instead of screenshotting the interface.
-            </p>
-            {shield === "devtools" ? (
-              <button
-                type="button"
-                onClick={() => {
-                  dismissedUntil.current = Date.now() + 5 * 60 * 1000;
-                  setShield(null);
-                }}
-              >
-                Tôi không mở DevTools — tiếp tục / Continue
-              </button>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
     </>
   );
 }

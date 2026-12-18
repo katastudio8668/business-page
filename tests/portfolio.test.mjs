@@ -733,11 +733,14 @@ test("production clone guard deters copying while AI content stays readable", ()
   assert.match(layout, /<CloneGuard \/>/);
   assert.match(layout, /data-clone-guard=\{process\.env\.NODE_ENV === "production"/);
   // DevTools / view-source / save / print / screenshot deterrents.
-  for (const token of ["F12", "PrintScreen", "contextmenu", "dragstart", "beforeprint", "clone-watermark"]) {
+  for (const token of ["F12", "PrintScreen", "contextmenu", "dragstart", "clone-watermark"]) {
     assert.ok(guard.includes(token) || css.includes(token), token);
   }
   assert.match(guard, /data-allow-context/);
-  assert.match(css, /html\[data-clone-shield\] main/);
+  // Silent only: never a popup/overlay/blur interrupting the visitor.
+  for (const banned of ["clone-shield", "alertdialog", "cloneBlur", "data-clone-blur"]) {
+    assert.ok(!guard.includes(banned) && !css.includes(banned), banned);
+  }
   assert.match(css, /@media print/);
   // No source maps, no console noise, framing/hotlink hardening.
   assert.match(config, /productionBrowserSourceMaps: false/);
