@@ -356,13 +356,13 @@ test("philosophy aside is visited by the single guide robo, not copy", () => {
   assert.match(page, /className="philosophy-robo-scene"/);
   assert.match(page, /data-guide-anchor="philosophy"/);
   assert.doesNotMatch(page, /philosophy-robo-figure/);
-  // No cubes: the old modular blocks are gone from markup and CSS; the
-  // philosophy action is one button folding complexity into a solid core.
+  // No modular blocks: the old cubes/foundation are gone from markup and
+  // CSS; the philosophy action is solving a 2x2 Rubik's cube.
   assert.doesNotMatch(page, /philosophy-block|philosophy-foundation/);
   const css = read("src/app/globals.css");
   assert.doesNotMatch(css, /philosophy-block|philosophy-foundation|kata-philosophy-blocks/);
-  assert.match(css, /Philosophy core/);
-  assert.match(interactions, /philosophy: \{ action: "core", row: 2, end: 7/);
+  assert.match(css, /Philosophy Rubik 2x2/);
+  assert.match(interactions, /philosophy: \{ action: "rubik", row: 2, end: 7/);
 });
 
 test("remaining sections use compact copy and spacing", () => {
@@ -589,7 +589,7 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   // no action row is shared between two sections.
   const sectionRows = {
     about: ["timeline", 5], solutions: ["gateway", 6], estimator: ["estimate", 7],
-    contact: ["solve", 1], philosophy: ["core", 2], github: ["branch", 8],
+    contact: ["solve", 1], philosophy: ["rubik", 2], github: ["branch", 8],
     faq: ["answer", 9], products: ["showcase", 10],
   };
   for (const [section, [action, row]] of Object.entries(sectionRows)) {
@@ -648,4 +648,29 @@ test("exactly one guide robo jumps between sections with action sprites", () => 
   assert.match(css, /\.guide-robo\{[^}]*z-index:55[^}]*transform-origin:50% 100%\}/);
   assert.match(css, /\.guide-robo-anchor-philosophy\{left:38px;bottom:18px;width:288px;height:300px\}/);
   assert.doesNotMatch(css, /data-facing/);
+});
+
+test("mini card robots only cycle human and egg, never fly to the logo or stick", () => {
+  const robot = read("src/components/card-robot.tsx");
+  const css = read("src/app/globals.css");
+  // Exactly two forms: no logo trip, no hidden state.
+  assert.match(robot, /type State = "idle" \| "curl" \| "egg" \| "unroll";/);
+  assert.doesNotMatch(robot, /toLogo|fromLogo|"hidden"/);
+  assert.doesNotMatch(css, /\.card-robot-(toLogo|fromLogo|hidden)/);
+  assert.doesNotMatch(css, /kata-card-robot-out/);
+  // Deterministic cycle with bounded holds: idle always curls and egg
+  // always unrolls (no random self-loop that can park it in one pose).
+  assert.doesNotMatch(robot, /Math\.random/);
+  assert.match(robot, /setTimeout\(\(\) => setState\("curl"\), held \? 120 : 2800\)/);
+  assert.match(robot, /setTimeout\(\(\) => setState\("unroll"\), 2200\)/);
+  assert.match(robot, /setState\(state === "curl" \? "egg" : "idle"\)/);
+  // Hover is heard on the card (the robot is pointer-events:none, so
+  // handlers on the robot itself never fired and it looked stuck).
+  assert.match(robot, /closest\("\.project-card"\)/);
+  assert.match(robot, /card\.addEventListener\("mouseenter", on\)/);
+  assert.match(robot, /card\.addEventListener\("mouseleave", off\)/);
+  assert.doesNotMatch(robot, /onMouseEnter|onMouseLeave/);
+  // Reduced motion: static human form, no bob.
+  assert.match(robot, /prefers-reduced-motion: reduce/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.card-robot-sprite \{ animation: none; \} \}/);
 });

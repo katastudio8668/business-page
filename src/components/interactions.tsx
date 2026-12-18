@@ -39,9 +39,9 @@ export function Interactions() {
     }
 
 
-    // One guide robo for the whole page. Invisible anchors mark the two
-    // sections that need it (Connect = solve the puzzle, Philosophy = one button
-    // folds complexity into a solid core); scrolling to one makes the same robo jump there with the
+    // One guide robo for the whole page. Invisible anchors mark the
+    // sections that need it (Connect = solve the puzzle, Philosophy =
+    // solve a 2x2 Rubik's cube); scrolling to one makes the same robo jump there with the
     // sprite jump cycle, land, then play that section's action. Scrolling
     // back reverses the trip. No second guide figure exists in the DOM.
     //
@@ -67,7 +67,7 @@ export function Interactions() {
       // left, so native scaleX(1) faces left. Travelling right mirrors
       // to -1 so the robo faces where it is going, never backwards; the
       // mirror is animated through scaleX 0 (a turn in the air), never
-      // snapped, and eases back to 1 on landing so the solve/core props
+      // snapped, and eases back to 1 on landing so the solve/Rubik props
       // end up on the content side again.
       let facing = 1;
       let lean = 0;
@@ -236,8 +236,8 @@ export function Interactions() {
         // its content, so no action repeats across sections: About
         // unfurls the journey timeline, Solutions assembles four modules
         // into a gateway, Estimator works the abacus/calendar into a
-        // schedule bar, Connect solves the puzzle, Philosophy reveals
-        // the core, GitHub pushes commits through a branch merge and
+        // schedule bar, Connect solves the puzzle, Philosophy solves a
+        // 2x2 Rubik's cube, GitHub pushes commits through a branch merge and
         // plants a flag, FAQ sorts question bubbles into a checked
         // answer, Products opens the showcase case and presents it.
         // (Process/Technology above share only the ladder climb the
@@ -247,7 +247,7 @@ export function Interactions() {
           solutions: { action: "gateway", row: 6, end: 7, duration: 2600 },
           estimator: { action: "estimate", row: 7, end: 7, duration: 2600 },
           contact: { action: "solve", row: 1, end: 7, duration: 2600 },
-          philosophy: { action: "core", row: 2, end: 7, duration: 2600 },
+          philosophy: { action: "rubik", row: 2, end: 7, duration: 2600 },
           github: { action: "branch", row: 8, end: 7, duration: 2600 },
           faq: { action: "answer", row: 9, end: 7, duration: 2600 },
           products: { action: "showcase", row: 10, end: 7, duration: 2600 },

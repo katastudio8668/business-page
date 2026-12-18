@@ -1,49 +1,73 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-type State = "idle" | "curl" | "egg" | "unroll" | "toLogo" | "hidden" | "fromLogo";
-const nextStates: Record<State, State[]> = {
-  idle: ["curl", "toLogo", "idle"],
-  curl: ["egg"],
-  egg: ["unroll"],
-  unroll: ["idle"],
-  toLogo: ["hidden"],
-  hidden: ["fromLogo"],
-  fromLogo: ["idle"],
-};
+// Mini card robots have exactly two forms: human and egg. They cycle
+// deterministically (human -> curl -> egg -> unroll -> human) so a robot
+// can never sit in one pose forever waiting on a random draw, and they
+// never fly off to the logo. Hovering/focusing the card holds the egg;
+// leaving unrolls back to human and resumes the cycle.
+type State = "idle" | "curl" | "egg" | "unroll";
 
 export function CardRobot({ sprite, label, mode = "roll16" }: { sprite: string; label: string; mode?: "roll16" | "transform72" }) {
+  const humanFrame = mode === "transform72" ? 47 : 0;
+  const eggFrame = mode === "transform72" ? 0 : 15;
   const [state, setState] = useState<State>("idle");
-  const [frame, setFrame] = useState(0);
+  const [frame, setFrame] = useState(humanFrame);
+  const [held, setHeld] = useState(false);
+  const rootRef = useRef<HTMLSpanElement>(null);
+
+  // The robot itself is pointer-events:none inside a link card, so hover
+  // must be heard on the card; listening on the robot never fires.
+  useEffect(() => {
+    const card = rootRef.current?.closest(".project-card");
+    if (!card) return;
+    const on = () => setHeld(true);
+    const off = () => setHeld(false);
+    card.addEventListener("mouseenter", on);
+    card.addEventListener("mouseleave", off);
+    card.addEventListener("focusin", on);
+    card.addEventListener("focusout", off);
+    return () => {
+      card.removeEventListener("mouseenter", on);
+      card.removeEventListener("mouseleave", off);
+      card.removeEventListener("focusin", on);
+      card.removeEventListener("focusout", off);
+    };
+  }, []);
 
   useEffect(() => {
-    const wait = 3000 + Math.random() * 7000;
-    const timer = window.setTimeout(() => {
-      const options = nextStates[state];
-      setState(options[Math.floor(Math.random() * options.length)]);
-    }, state === "idle" || state === "egg" || state === "hidden" ? wait : mode === "transform72" ? 47 * 90 : 15 * 55);
-    return () => window.clearTimeout(timer);
-  }, [state, mode]);
-
-  useEffect(() => {
-    if (state !== "curl" && state !== "unroll" && state !== "fromLogo" && state !== "toLogo") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (state === "idle") {
+      const timer = window.setTimeout(() => setState("curl"), held ? 120 : 2800);
+      return () => window.clearTimeout(timer);
+    }
+    if (state === "egg") {
+      if (held) return;
+      const timer = window.setTimeout(() => setState("unroll"), 2200);
+      return () => window.clearTimeout(timer);
+    }
+    // curl: human -> egg, unroll: egg -> human. One interval drives the
+    // frames and the phase change, so the two can never drift apart.
+    const from = state === "curl" ? humanFrame : eggFrame;
+    const to = state === "curl" ? eggFrame : humanFrame;
+    const steps = Math.abs(to - from);
     let index = 0;
-    const total = mode === "transform72" ? 47 : 15;
     const timer = window.setInterval(() => {
       index += 1;
-      if (mode === "transform72") setFrame(state === "curl" || state === "toLogo" ? 47 - Math.min(index, 47) : Math.min(index, 47));
-      else setFrame(state === "curl" || state === "toLogo" ? Math.min(index, 15) : Math.max(15 - index, 0));
-      if (index >= total) window.clearInterval(timer);
-    }, mode === "transform72" ? 90 : 55);
+      setFrame(from + Math.sign(to - from) * Math.min(index, steps));
+      if (index >= steps) {
+        window.clearInterval(timer);
+        setState(state === "curl" ? "egg" : "idle");
+      }
+    }, mode === "transform72" ? 60 : 55);
     return () => window.clearInterval(timer);
-  }, [state, mode]);
+  }, [state, held, mode, humanFrame, eggFrame]);
 
-  const shownFrame = mode === "transform72" ? (state === "egg" || state === "hidden" ? 0 : state === "curl" || state === "unroll" || state === "fromLogo" || state === "toLogo" ? frame : 47) : (state === "egg" || state === "hidden" ? 15 : state === "curl" || state === "unroll" || state === "fromLogo" || state === "toLogo" ? frame : 0);
   const cols = mode === "transform72" ? 8 : 4;
-  const col = shownFrame % cols;
-  const row = Math.floor(shownFrame / cols);
+  const col = frame % cols;
+  const row = Math.floor(frame / cols);
   return (
-    <span className={"card-robot card-robot-" + state} aria-hidden="true" title={label} onMouseEnter={() => setState("curl")} onMouseLeave={() => setState("unroll")}>
+    <span ref={rootRef} className={"card-robot card-robot-" + state} aria-hidden="true" title={label}>
       <span className="card-robot-sprite" style={{ backgroundImage: `url("${sprite}")`, backgroundPosition: mode === "transform72" ? `${col * 14.2857}% ${row * 12.5}%` : `${col * 33.333}% ${row * 33.333}%`, backgroundSize: mode === "transform72" ? "800% 900%" : "400% 400%" }} />
     </span>
   );
