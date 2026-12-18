@@ -3617,7 +3617,8 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
 /* Production clone deterrents (see clone-guard.tsx). Scoped to the
    production marker so development rendering/printing is untouched.
    Content itself stays selectable and readable; blocking is silent
-   (no popup/overlay/blur ever) — only media drag and print output
+   (no popup/overlay/blur for normal visitors; the lockdown notice
+   below is reachable only via DevTools + deactivated breakpoints)
    are obstructed, and screenshots carry a faint watermark. */
 html[data-clone-guard="production"] img,
 html[data-clone-guard="production"] video,
@@ -3627,6 +3628,16 @@ html[data-clone-guard="production"] picture{-webkit-user-drag:none;user-select:n
 .clone-watermark-grid{position:absolute;inset:-32%;display:grid;grid-template-columns:repeat(4,1fr);align-content:space-around;justify-items:center;gap:9vh 4vw;transform:rotate(-24deg);color:var(--accent);opacity:.05;font-size:13px;font-weight:800;letter-spacing:.34em;white-space:nowrap}
 html[data-theme="light"] .clone-watermark-grid{opacity:.07}
 .clone-print-notice{display:none}
+/* Last-resort lockdown notice (clone-guard.tsx): replaces the whole
+   body only after DevTools was opened and breakpoints deactivated.
+   Normal visitors never see it. */
+.clone-lockdown-notice{min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text)}
+.clone-lockdown-card{max-width:560px;padding:40px 44px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:20px;background:var(--panel);text-align:center;box-shadow:0 30px 80px -30px #000000aa}
+.clone-lockdown-card strong{display:block;margin-bottom:18px;color:var(--accent);font-size:30px;font-weight:800;letter-spacing:.02em}
+.clone-lockdown-card p{margin:0 0 16px;line-height:1.65;color:var(--muted)}
+.clone-lockdown-card a{color:var(--accent);font-weight:700}
+.clone-lockdown-reload{margin-top:8px;padding:14px 26px;border:1px solid var(--accent);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+.clone-lockdown-reload:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
 @media print{
   html[data-clone-guard="production"] body>*:not(.clone-print-notice){display:none!important}
   html[data-clone-guard="production"] .clone-print-notice{display:block;padding:48px;color:#111;font-family:sans-serif}

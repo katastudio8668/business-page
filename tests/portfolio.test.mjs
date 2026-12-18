@@ -728,6 +728,7 @@ test("production clone guard deters copying while AI content stays readable", ()
   const robots = read("src/app/robots.ts");
   const llms = read("public/llms.txt");
   const ai = read("public/ai.txt");
+  const contentJson = read("src/app/content.json/route.ts");
   // Production only: development is never obstructed.
   assert.match(guard, /process\.env\.NODE_ENV === "production"/);
   assert.match(layout, /<CloneGuard \/>/);
@@ -736,11 +737,22 @@ test("production clone guard deters copying while AI content stays readable", ()
   for (const token of ["F12", "PrintScreen", "contextmenu", "dragstart", "clone-watermark"]) {
     assert.ok(guard.includes(token) || css.includes(token), token);
   }
-  assert.match(guard, /data-allow-context/);
-  // Silent only: never a popup/overlay/blur interrupting the visitor.
+  // Right-click Inspect route closed outside form fields.
+  assert.match(guard, /closest\("input, textarea, select/);
+  assert.ok(!guard.includes("data-allow-context"));
+  // Silent for normal visitors: no popup/overlay/blur. The single
+  // exception is the lockdown notice, reachable only after DevTools
+  // was opened AND breakpoints deactivated (debugger loop bypassed).
   for (const banned of ["clone-shield", "alertdialog", "cloneBlur", "data-clone-blur"]) {
     assert.ok(!guard.includes(banned) && !css.includes(banned), banned);
   }
+  assert.match(guard, /^\s*debugger;/m);
+  assert.match(guard, /setInterval\(watchdog, 1000\)/);
+  assert.match(guard, /instantProbes >= 3/);
+  assert.match(guard, /document\.body\.replaceChildren\(notice\)/);
+  assert.match(guard, /clone-lockdown-notice/);
+  assert.match(guard, /đóng DevTools \(F12\) rồi tải lại/);
+  assert.match(css, /\.clone-lockdown-card\{/);
   assert.match(css, /@media print/);
   // No source maps, no console noise, framing/hotlink hardening.
   assert.match(config, /productionBrowserSourceMaps: false/);
@@ -758,6 +770,14 @@ test("production clone guard deters copying while AI content stays readable", ()
   assert.match(llms, /không cần chụp màn hình giao diện/);
   assert.match(ai, /NOT ALLOWED/);
   assert.match(layout, /\/llms\.txt/);
+  // Bots get structured JSON content instead of the UI.
+  assert.match(layout, /"application\/json": \[\{ url: "\/content\.json"/);
+  assert.match(contentJson, /aiGuidance/);
+  assert.match(contentJson, /thay vì chụp màn hình hoặc dựng lại giao diện/);
+  assert.match(contentJson, /projects: projects\.map/);
+  assert.match(llms, /content\.json/);
+  assert.match(ai, /content\.json/);
+  assert.match(config, /source: "\/content\.json"/);
 });
 
 test("solution cards use polished miniature UI scenes and icon medallions", () => {

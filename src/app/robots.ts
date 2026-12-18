@@ -8,8 +8,8 @@ import { site } from "@/config/site";
  * Allowed: classic search plus the search/user-fetch agents that
  * answer a person's question with attribution (OAI-SearchBot,
  * ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot,
- * Perplexity-User). They should read /llms.txt and the semantic
- * HTML/JSON-LD instead of screenshotting the visual UI.
+ * Perplexity-User). They should read /content.json and /llms.txt
+ * (plus semantic HTML/JSON-LD) instead of screenshotting the UI.
  *
  * Disallowed: training/dataset crawlers (GPTBot, Google-Extended,
  * Applebot-Extended, CCBot, ClaudeBot, Meta-ExternalAgent, …).

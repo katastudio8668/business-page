@@ -20,7 +20,10 @@ export const metadata: Metadata = {
     languages: { "vi-VN": "/" },
     // Machine-readable text channel: AI/search read content here
     // instead of screenshotting or scraping the visual UI.
-    types: { "text/plain": [{ url: "/llms.txt", title: "KATA Studio — nội dung text cho AI/search" }] },
+    types: {
+      "application/json": [{ url: "/content.json", title: "KATA Studio — nội dung JSON cho AI/search" }],
+      "text/plain": [{ url: "/llms.txt", title: "KATA Studio — nội dung text cho AI/search" }],
+    },
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   openGraph: {

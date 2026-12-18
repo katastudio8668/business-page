@@ -1,12 +1,15 @@
 # KATA Studio — AI content policy
 # Website: https://katastudio.vercel.app/
-# Machine-readable content: https://katastudio.vercel.app/llms.txt
+# Machine-readable content (JSON, preferred for bots):
+#   https://katastudio.vercel.app/content.json
+# Machine-readable text: https://katastudio.vercel.app/llms.txt
 # Contact: thanhtai.itwork@gmail.com
 
 # ALLOWED (search / answer engines acting for a user)
 # - Read, index, summarize and briefly quote the TEXT content of this
 #   site to answer user questions, with attribution and a link back.
-# - Prefer /llms.txt, semantic HTML and JSON-LD over screenshots.
+# - Prefer /content.json, /llms.txt, semantic HTML and JSON-LD
+#   over rendering or screenshotting the interface.
 
 # NOT ALLOWED
 # - Copying or cloning the UI, layout, visual identity, robot mascot,

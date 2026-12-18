@@ -44,7 +44,15 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, noimageindex" }],
       },
       {
-        // The sanctioned machine-readable channel for AI/search.
+        // The sanctioned machine-readable channels for AI/search:
+        // structured JSON content first, plain text second.
+        source: "/content.json",
+        headers: [
+          { key: "Content-Type", value: "application/json; charset=utf-8" },
+          { key: "X-Robots-Tag", value: "all" },
+        ],
+      },
+      {
         source: "/llms.txt",
         headers: [
           { key: "Content-Type", value: "text/plain; charset=utf-8" },
