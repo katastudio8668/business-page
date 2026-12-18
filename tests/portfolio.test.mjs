@@ -878,10 +878,23 @@ test("PageSpeed pass: guide sprite deferred, mobile room, aria and contrast fixe
   assert.doesNotMatch(page, /guide-robo-sprite-[ab]" src=/);
   assert.match(interactions, /ensureGuideSprite/);
   assert.match(interactions, /requestIdleCallback/);
-  // Mobile room variant + priority discipline.
+  // Mobile room variant + priority discipline: a real <picture> picks
+  // the 1024w mobile plate or 1600w desktop plate by viewport, the
+  // pre-paint preload fetches the same variant, and the legacy CSS
+  // background layer is neutralised so nothing downloads twice.
+  const heroRoom = read("src/components/hero-room.tsx");
+  assert.match(page, /<HeroRoom \/>/);
+  assert.match(heroRoom, /<picture className="hero-bg"/);
+  assert.match(heroRoom, /media="\(max-width: 700px\)"[\s\S]*?-mobile\.svg 1024w/);
+  assert.match(heroRoom, /media="\(min-width: 701px\)"[\s\S]*?\.svg 1600w/);
+  assert.match(heroRoom, /srcSet=\{`\/images\/\$\{plate\}-mobile\.svg 1024w, \/images\/\$\{plate\}\.svg 1600w`\}/);
+  assert.match(heroRoom, /fetchPriority="high"/);
+  assert.match(preferences, /export function useTheme/);
   assert.match(layout, /room-night-mobile\.svg/);
   assert.match(layout, /robot-anime-turn-sprite\.svg" fetchPriority="low"/);
-  assert.match(css, /@media\(max-width:700px\)\{[^}]*room-night-mobile\.svg/);
+  assert.match(css, /\.hero-bg\{display:block;background-image:none !important\}/);
+  assert.match(css, /\.hero-bg-img\{[^}]*object-fit:cover;object-position:58% 54%\}/);
+  assert.match(css, /@media\(min-width:901px\)\{\s*\.hero-bg-img\{object-position:58% 82%\}/);
   assert.match(config, /stale-while-revalidate=604800/);
   // Accessibility: no focusable inside aria-hidden, named group,
   // label/content match, radio keyboard support, contrast overrides.
@@ -892,5 +905,5 @@ test("PageSpeed pass: guide sprite deferred, mobile room, aria and contrast fixe
   assert.match(preferences, /EN — English/);
   assert.match(css, /--muted:#aeb8c4/);
   assert.match(css, /button:focus-visible,input:focus-visible/);
-  assert.match(read("docs/pagespeed-tradeoffs.md"), /Trade-offs — NOT applied/);
+  assert.match(read("docs/pagespeed-tradeoffs.md"), /Các đánh đổi — CHƯA áp dụng/);
 });

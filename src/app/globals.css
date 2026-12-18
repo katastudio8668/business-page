@@ -3832,3 +3832,26 @@ html[data-theme="light"] .faq-search input::placeholder{color:#5d5747;opacity:1}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .faq-clear{width:40px;height:40px}
 .faq-topics button{min-height:40px}
+
+/* Hero room plate is a <picture> now (mobile 1024w / desktop 1600w via
+   <source media>), not a CSS background: kill the legacy background
+   layers so the plate is never downloaded twice, and mirror the old
+   background-position cascade as object-position so the floor line and
+   desk anchoring stay pixel-identical at every aspect ratio. */
+html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{display:block;background-image:none !important}
+.hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 54%}
+@media(max-width:900px){
+  .hero-bg-img{object-position:66% 54%}
+}
+@media(min-width:901px){
+  .hero-bg-img{object-position:58% 82%}
+}
+@media(min-width:901px) and (min-aspect-ratio:2/1){
+  .hero-bg-img{object-position:58% 84%}
+}
+@media(min-width:901px) and (min-aspect-ratio:21/9){
+  .hero-bg-img{object-position:58% 85%}
+}
+@media(max-width:900px) and (min-aspect-ratio:4/3){
+  .hero-bg-img{object-position:66% 82%}
+}

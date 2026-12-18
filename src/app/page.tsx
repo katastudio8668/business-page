@@ -3,6 +3,7 @@ import { Interactions } from "@/components/interactions";
 import { Estimator, FaqSearch, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
 import { SiteHeader } from "@/components/site-header";
+import { HeroRoom } from "@/components/hero-room";
 import { ProjectCard } from "@/components/project-card";
 import { SolutionVisual } from "@/components/solution-visual";
 import { SectionHeading } from "@/components/section-heading";
@@ -45,7 +46,7 @@ export default async function Home() {
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
           <div className="hero-atmosphere">
-            <div className="hero-bg" aria-hidden="true" />
+            <HeroRoom />
             <RobotMascot />
           </div>
           <div className="shell hero-inner">

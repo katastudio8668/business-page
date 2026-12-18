@@ -11,8 +11,18 @@ Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệ
   tiên thấp.
 - Hero mobile dùng ảnh phòng riêng **1024×768** cùng tỉ lệ
   (`room-night-mobile.svg` khoảng **80 KB** / `room-day-mobile.svg` khoảng
-  **102 KB**) thay cho bản desktop 1600×1200 (khoảng 140/185 KB); phần preload
-  trong `layout.tsx` chọn đúng variant mà CSS sử dụng.
+  **102 KB**) thay cho bản desktop 1600×1200 (khoảng 140/185 KB). Ảnh phòng
+  nay là thẻ `<picture>` thật (`src/components/hero-room.tsx`):
+  `<source media="(max-width: 700px)">` chọn bản mobile 1024w,
+  `<source media="(min-width: 701px)">` chọn bản desktop 1600w, `srcset`/
+  `sizes="100vw"` trên `<img>` làm dự phòng; theme chọn ngày/đêm và phần
+  preload trong `layout.tsx` tải đúng variant đó nên không tải trùng. Lớp
+  `background-image` cũ đã tắt, vị trí cắt ảnh chuyển sang `object-position`
+  theo đúng các breakpoint cũ để bàn/robo vẫn neo sàn. Đánh đổi còn lại:
+  HTML máy chủ render bản tối (mặc định), nên khách quay lại với theme sáng
+  đã lưu có thể tải thừa bản tối trước khi hydrate chuyển sang bản ngày
+  (bản ngày đã được preload đúng variant); khách mặc định tối và PageSpeed
+  không bị ảnh hưởng.
 - Preload sprite robo hero hạ xuống ưu tiên thấp để ảnh phòng/LCP được ưu tiên
   băng thông; logo header cũng ở ưu tiên thấp.
 - Logo header/footer giảm từ 1080px xuống 540px chiều rộng (vẫn hơn 2 lần kích

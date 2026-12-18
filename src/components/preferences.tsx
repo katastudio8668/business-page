@@ -55,6 +55,17 @@ export function useLang(): Lang {
   );
 }
 
+export type Theme = "dark" | "light";
+
+/** Active theme, kept in sync with the pre-paint script and toggleTheme. */
+export function useTheme(): Theme {
+  return useSyncExternalStore(
+    callback => { window.addEventListener("kata-theme", callback); return () => window.removeEventListener("kata-theme", callback); },
+    () => (document.documentElement.dataset.theme === "light" ? "light" : "dark") as Theme,
+    () => "dark" as const,
+  );
+}
+
 /** Visible leaf text blocks, so a language switch can morph the words
  *  themselves instead of flashing the whole page to the other language. */
 const LANG_TEXT_SELECTOR = [
