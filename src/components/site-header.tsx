@@ -42,7 +42,7 @@ export function SiteHeader() {
       <div className="shell header-inner">
         <a className="brand" href="#top" aria-label={lang === "en" ? "KATA Studio - back to top" : "KATA Studio - về đầu trang"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="brand-logo" src="/images/logo-horizontal.svg" alt="" aria-hidden="true" width={540} height={151} />
+          <img className="brand-logo" src="/images/logo-horizontal.svg" alt="" aria-hidden="true" width={540} height={151} fetchPriority="low" />
         </a>
         <nav className="desktop-nav" aria-label={lang === "en" ? "Main navigation" : "Điều hướng chính"}>
           {links.map(link => <a href={link.href} key={link.href}><T vi={link.label} en={link.labelEn} /></a>)}

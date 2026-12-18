@@ -41,7 +41,12 @@ const nextConfig: NextConfig = {
         // Visual assets are not meant to be indexed or hotlinked as
         // standalone images; the page and its text stay indexable.
         source: "/images/:path*",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, noimageindex" }],
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, noimageindex" },
+          // Filenames are stable rather than content-hashed, so use a
+          // bounded cache with stale revalidation instead of immutable.
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
       },
       {
         // The sanctioned machine-readable channels for AI/search:

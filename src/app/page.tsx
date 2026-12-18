@@ -40,12 +40,12 @@ export default async function Home() {
       <Interactions />
       <div className="guide-ladder" aria-hidden="true"><svg viewBox="0 0 100 360" fill="none"><path className="guide-ladder-hooks" d="M8 28C8 12 22 8 30 16M92 28C92 12 78 8 70 16" /><path className="guide-ladder-rails" d="M8 18V352M92 18V352" /><path className="guide-ladder-rungs" d="M8 54H92M8 92H92M8 130H92M8 168H92M8 206H92M8 244H92M8 282H92M8 320H92M8 352H92" /><rect className="guide-ladder-roll" x="18" y="4" width="64" height="14" rx="7" /></svg></div>
       {/* eslint-disable-next-line @next/next/no-img-element -- sprite strip moved by transform for GPU compositing */}
-      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><img className="guide-robo-sprite guide-robo-sprite-a" src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" /><img className="guide-robo-sprite guide-robo-sprite-b" src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" /></div>
+      <div className="guide-robo" data-state="hidden" data-action="idle" aria-hidden="true"><span className="guide-robo-shadow" /><img className="guide-robo-sprite guide-robo-sprite-a" data-src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" fetchPriority="low" /><img className="guide-robo-sprite guide-robo-sprite-b" data-src="/images/guide-robo-actions-sprite.svg" alt="" draggable={false} decoding="async" fetchPriority="low" /></div>
       <SiteHeader />
       <main id="main">
         <section className="hero kata-hero" id="top" aria-labelledby="hero-title">
-          <div className="hero-atmosphere" aria-hidden="true">
-            <div className="hero-bg" />
+          <div className="hero-atmosphere">
+            <div className="hero-bg" aria-hidden="true" />
             <RobotMascot />
           </div>
           <div className="shell hero-inner">
@@ -91,7 +91,7 @@ export default async function Home() {
             <SectionHeading aos="fade-right" id="intro-title" index="02" labelEn="ABOUT US" titleEn="We solve the problem." label="VỀ CHÚNG TÔI" title="Giải quyết bài toán." />
             <div className="intro-layout">
               <div className="intro-statement">
-                <div className="intro-flow" data-kata-aos="fade-right" role="img" aria-label="Quy trình phức tạp thành hệ thống rõ ràng, sẵn sàng phát triển lâu dài">
+                <div className="intro-flow" data-kata-aos="fade-right">
                   <span className="intro-flow-node"><Workflow size={26} aria-hidden="true" /><b><T vi="Quy trình rối" en="Complex workflow" /></b></span>
                   <ArrowRight className="intro-flow-arrow" size={22} aria-hidden="true" />
                   <span className="intro-flow-node is-clear"><LayoutDashboard size={26} aria-hidden="true" /><b><T vi="Hệ thống rõ" en="Clear system" /></b></span>

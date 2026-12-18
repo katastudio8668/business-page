@@ -69,8 +69,22 @@ function Segmented({ options, value, onChange, ariaLabel, className }: {
         const Icon = item.icon;
         return (
           <button key={item.id} type="button" role="radio" aria-checked={value === item.id}
+            tabIndex={value === item.id ? 0 : -1}
             ref={node => { if (node) buttonRefs.current.set(item.id, node); else buttonRefs.current.delete(item.id); }}
             className={value === item.id ? "choice segment is-active" : "choice segment"}
+            onKeyDown={event => {
+              const index = options.findIndex(option => option.id === item.id);
+              let nextIndex: number | null = null;
+              if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % options.length;
+              if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + options.length) % options.length;
+              if (event.key === "Home") nextIndex = 0;
+              if (event.key === "End") nextIndex = options.length - 1;
+              if (nextIndex === null) return;
+              event.preventDefault();
+              const next = options[nextIndex];
+              onChange(next.id);
+              buttonRefs.current.get(next.id)?.focus();
+            }}
             onClick={() => onChange(item.id)}>
             <Icon size={16} aria-hidden="true" /><span>{item.label}</span>
           </button>
@@ -255,7 +269,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
             </button>
           ) : null}
         </label>
-        <div className="faq-topics" aria-label={lang === "en" ? "Popular topics" : "Chủ đề phổ biến"}>
+        <div className="faq-topics" role="group" aria-label={lang === "en" ? "Popular topics" : "Chủ đề phổ biến"}>
           {topics.map(topic => (
             <button type="button" key={topic} className={query === topic ? "is-active" : undefined} onClick={() => setQuery(query === topic ? "" : topic)}>{topic}</button>
           ))}

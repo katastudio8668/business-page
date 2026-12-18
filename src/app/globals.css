@@ -3807,3 +3807,28 @@ html.kata-aos-ready [data-kata-aos].kata-aos-in{opacity:1;translate:0 0;scale:1;
 @media(prefers-reduced-motion:reduce){
   html.kata-aos-init [data-kata-aos],html.kata-aos-ready [data-kata-aos]{opacity:1;translate:none;scale:none;rotate:none;transition:none}
 }
+
+/* PageSpeed pass (mobile 73 / desktop 90, LCP 6.8s, a11y 93):
+   non-tradeoff fixes only. Mobile gets a same-aspect 1024px room
+   variant instead of the 1600px desktop file; small muted/accent text
+   is brightened/darkened just enough for WCAG AA; every interactive
+   element gets a visible focus ring; FAQ chips/clear reach 40px. */
+@media(max-width:700px){
+  html[data-theme="dark"] .hero-bg{background-image:url("/images/room-night-mobile.svg") !important}
+  html[data-theme="light"] .hero-bg{background-image:url("/images/room-day-mobile.svg") !important}
+}
+:root{--muted:#aeb8c4}
+html[data-theme="light"]{--muted:#4f4938}
+html[data-theme="light"] .section-index,
+html[data-theme="light"] .cap-number,
+html[data-theme="light"] .project-meta,
+html[data-theme="light"] .status-tag,
+html[data-theme="light"] .estimator-label,
+html[data-theme="light"] .faq-topics button:hover,
+html[data-theme="light"] .faq-topics button.is-active{color:#7c5a12}
+.faq-search input::placeholder{color:#aeb8c4;opacity:1}
+html[data-theme="light"] .faq-search input::placeholder{color:#5d5747;opacity:1}
+.estimator-note,.group-hint,.repo-meta,.faq-count{color:var(--muted)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.faq-clear{width:40px;height:40px}
+.faq-topics button{min-height:40px}

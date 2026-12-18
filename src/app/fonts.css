@@ -5,8 +5,8 @@
    next/font/google loader and removes the build-time dependency on
    Google Fonts, so Vercel builds are deterministic and offline-safe. */
 :root {
-  --font-sans: "Be Vietnam Pro", "Be Vietnam Pro Fallback";
-  --font-serif: "Playfair Display", "Playfair Display Fallback";
+  --font-sans: "Be Vietnam Pro", "Be Vietnam Pro Fallback", system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Playfair Display Fallback", Georgia, serif;
 }
 
 @font-face {

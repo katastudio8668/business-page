@@ -863,3 +863,34 @@ test("AOS-style entrances are native CSS only, with no AOS package or script", (
   assert.match(aosBlock, /\.project-card\[data-kata-aos\]\{--kata-aos-delay:0ms;--kata-aos-opacity:\.52\}/);
   assert.doesNotMatch(aosBlock, /\.project-card\[data-kata-aos\]:nth-child/);
 });
+
+test("PageSpeed pass: guide sprite deferred, mobile room, aria and contrast fixes", () => {
+  const page = read("src/app/page.tsx");
+  const layout = read("src/app/layout.tsx");
+  const css = read("src/app/globals.css");
+  const interactions = read("src/components/interactions.tsx");
+  const interactive = read("src/components/interactive.tsx");
+  const preferences = read("src/components/preferences.tsx");
+  const config = read("next.config.ts");
+
+  // Hidden guide sheet stays out of the LCP critical path.
+  assert.match(page, /guide-robo-sprite-a" data-src="\/images\/guide-robo-actions-sprite\.svg"/);
+  assert.doesNotMatch(page, /guide-robo-sprite-[ab]" src=/);
+  assert.match(interactions, /ensureGuideSprite/);
+  assert.match(interactions, /requestIdleCallback/);
+  // Mobile room variant + priority discipline.
+  assert.match(layout, /room-night-mobile\.svg/);
+  assert.match(layout, /robot-anime-turn-sprite\.svg" fetchPriority="low"/);
+  assert.match(css, /@media\(max-width:700px\)\{[^}]*room-night-mobile\.svg/);
+  assert.match(config, /stale-while-revalidate=604800/);
+  // Accessibility: no focusable inside aria-hidden, named group,
+  // label/content match, radio keyboard support, contrast overrides.
+  assert.doesNotMatch(page, /hero-atmosphere" aria-hidden="true"/);
+  assert.match(interactive, /className="faq-topics" role="group"/);
+  assert.match(interactive, /ArrowRight/);
+  assert.match(preferences, /VI — Tiếng Việt/);
+  assert.match(preferences, /EN — English/);
+  assert.match(css, /--muted:#aeb8c4/);
+  assert.match(css, /button:focus-visible,input:focus-visible/);
+  assert.match(read("docs/pagespeed-tradeoffs.md"), /Trade-offs — NOT applied/);
+});

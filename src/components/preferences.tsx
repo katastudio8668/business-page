@@ -189,14 +189,14 @@ export function LangToggle() {
       <button type="button" lang="vi"
         className={`lang-option${lang === "vi" ? " is-on" : ""}`}
         aria-pressed={lang === "vi"}
-        aria-label={lang === "en" ? "Vietnamese" : "Tiếng Việt"}
+        aria-label={lang === "en" ? "VI — Vietnamese" : "VI — Tiếng Việt"}
         title={lang === "vi" ? "Chuyển sang tiếng Anh" : "Switch to Vietnamese"}>
         VI
       </button>
       <button type="button" lang="en"
         className={`lang-option${lang === "en" ? " is-on" : ""}`}
         aria-pressed={lang === "en"}
-        aria-label={lang === "en" ? "English" : "Tiếng Anh"}
+        aria-label={lang === "en" ? "EN — English" : "EN — Tiếng Anh"}
         title={lang === "en" ? "Switch to Vietnamese" : "Chuyển sang tiếng Anh"}>
         EN
       </button>

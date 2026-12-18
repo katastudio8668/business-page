@@ -158,8 +158,37 @@ export function Interactions() {
       let lastScrollTime = performance.now();
       const puzzleScene = document.querySelector<HTMLElement>(".contact-robo");
       const ladder = document.querySelector<HTMLElement>(".guide-ladder");
-      const layerA = guide.querySelector<HTMLElement>(".guide-robo-sprite-a");
-      const layerB = guide.querySelector<HTMLElement>(".guide-robo-sprite-b");
+      const layerA = guide.querySelector<HTMLImageElement>(".guide-robo-sprite-a");
+      const layerB = guide.querySelector<HTMLImageElement>(".guide-robo-sprite-b");
+      // The 11-row guide sheet is ~1.6 MB in its SVG wrapper and is not
+      // visible in the hero. Keep it out of the LCP/network critical path:
+      // start it on first scroll (well before the first guide section),
+      // on a deep-link/restored scroll position, or during idle time.
+      let guideSpriteRequested = false;
+      const ensureGuideSprite = () => {
+        if (guideSpriteRequested) return;
+        guideSpriteRequested = true;
+        for (const layer of [layerA, layerB]) {
+          const src = layer?.dataset.src;
+          if (layer && src && !layer.getAttribute("src")) layer.src = src;
+        }
+      };
+      let guideIdleTimer = 0;
+      let guideIdleCallback = 0;
+      const scheduleGuideSprite = () => {
+        const idle = window as Window & {
+          requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+          cancelIdleCallback?: (id: number) => void;
+        };
+        if (idle.requestIdleCallback) {
+          guideIdleCallback = idle.requestIdleCallback(ensureGuideSprite, { timeout: 5000 });
+        } else {
+          guideIdleTimer = window.setTimeout(ensureGuideSprite, 5000);
+        }
+      };
+      if (window.scrollY > 40 || window.location.hash.length > 1) ensureGuideSprite();
+      else if (document.readyState === "complete") scheduleGuideSprite();
+      else window.addEventListener("load", scheduleGuideSprite, { once: true });
       const smooth = (t: number) => t * t * (3 - 2 * t);
       // One pose on one strip layer, moved by transform only. Percent
       // translates are relative to the strip itself (8 frames x 11 rows).
@@ -588,6 +617,7 @@ export function Interactions() {
       };
       const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
       const onScroll = () => {
+        ensureGuideSprite();
         const now = performance.now();
         const dy = Math.abs(window.scrollY - lastScrollY);
         const dt = Math.max(16, now - lastScrollTime);
@@ -606,6 +636,10 @@ export function Interactions() {
         if (jumpRaf) cancelAnimationFrame(jumpRaf);
         if (spriteRaf) cancelAnimationFrame(spriteRaf);
         if (actionTimer) window.clearTimeout(actionTimer);
+        window.removeEventListener("load", scheduleGuideSprite);
+        if (guideIdleTimer) window.clearTimeout(guideIdleTimer);
+        const idle = window as Window & { cancelIdleCallback?: (id: number) => void };
+        if (guideIdleCallback) idle.cancelIdleCallback?.(guideIdleCallback);
       });
     }
 
