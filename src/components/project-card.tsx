@@ -3,7 +3,9 @@ import type { Project } from "@/data/portfolio";
 import { T } from "@/components/preferences";
 import { CardRobot } from "@/components/card-robot";
 
-export function ProjectCard({ project }: { project: Project }) {
+const aosVariants = ["zoom-in-up", "fade-up-left", "flip-left", "zoom-out-up", "fade-up-right", "flip-right"] as const;
+
+export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const content = (
     <>
       <div className={"project-art art-" + project.visual} aria-hidden="true">
@@ -28,9 +30,9 @@ export function ProjectCard({ project }: { project: Project }) {
   );
   const cls = "project-card " + (project.featured ? "project-featured " : "") + (project.href ? "project-linked" : "project-static") + (["rental", "novel"].includes(project.visual) ? " project-has-robot" : "") + (project.companyLogo ? " project-has-company-logo" : "");
   return project.href ? (
-    <a className={cls} href={project.href} target="_blank" rel="noopener noreferrer">
+    <a className={cls} href={project.href} target="_blank" rel="noopener noreferrer" data-kata-aos={aosVariants[index % aosVariants.length]}>
       {content}
       <span className="sr-only"><T vi="(mở trong tab mới)" en="(opens in a new tab)" /></span>
     </a>
-  ) : <article className={cls}>{content}</article>;
+  ) : <article className={cls} data-kata-aos={aosVariants[index % aosVariants.length]}>{content}</article>;
 }

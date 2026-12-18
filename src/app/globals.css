@@ -3731,3 +3731,94 @@ html[data-theme="light"] .sv-service{background:linear-gradient(150deg,color-mix
 @keyframes kata-sv-blink{0%,55%{opacity:1}56%,100%{opacity:0}}
 @keyframes kata-sv-spin{to{transform:rotate(360deg)}}
 @keyframes kata-sv-grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+
+/* AOS-style scroll entrances, rewritten as native CSS (no AOS package,
+   no extra JavaScript, no CDN). The reference vocabulary is fade in
+   eight directions, flip on either axis and zoom in/out in four
+   directions; here each variant is a compositor-only opacity +
+   individual translate/scale/rotate animation driven by view().
+   Individual transform properties are deliberate: the finished state
+   does not override hover transforms on cards/tiles. Unsupported
+   browsers and reduced-motion users simply see the final content, so
+   nothing is hidden waiting for a script and the hero/LCP is untouched. */
+[data-kata-aos]{
+  --kata-aos-distance:44px;
+  --kata-aos-flip:72deg;
+  --kata-aos-delay:0%;
+  --kata-aos-span:68%;
+  --kata-aos-opacity:.14;
+}
+.section-heading[data-kata-aos],.contact-inner[data-kata-aos],.philosophy-inner>[data-kata-aos],.stack-intro[data-kata-aos]{--kata-aos-opacity:.38}
+.capabilities-list,.process-grid,.project-grid{perspective:1200px}
+.intro-stats>[data-kata-aos]:nth-child(2),.capability[data-kata-aos]:nth-child(2),.process-card[data-kata-aos]:nth-child(2),.repo-card[data-kata-aos]:nth-child(2){--kata-aos-delay:5%}
+.intro-stats>[data-kata-aos]:nth-child(3),.capability[data-kata-aos]:nth-child(3),.process-card[data-kata-aos]:nth-child(3),.repo-card[data-kata-aos]:nth-child(3){--kata-aos-delay:10%}
+.intro-stats>[data-kata-aos]:nth-child(4),.capability[data-kata-aos]:nth-child(4),.process-card[data-kata-aos]:nth-child(4){--kata-aos-delay:15%}
+.tech-tile[data-kata-aos]:nth-child(4n+2){--kata-aos-delay:4%}
+.tech-tile[data-kata-aos]:nth-child(4n+3){--kata-aos-delay:8%}
+.tech-tile[data-kata-aos]:nth-child(4n){--kata-aos-delay:12%}
+.project-card[data-kata-aos]:nth-child(3n+2){--kata-aos-delay:4%}
+.project-card[data-kata-aos]:nth-child(3n){--kata-aos-delay:8%}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    [data-kata-aos]{
+      animation-duration:auto;
+      animation-timing-function:cubic-bezier(.22,1,.36,1);
+      animation-fill-mode:both;
+      animation-timeline:view();
+      animation-range:entry var(--kata-aos-delay) entry calc(var(--kata-aos-delay) + var(--kata-aos-span));
+      backface-visibility:hidden;
+    }
+    [data-kata-aos="fade"]{animation-name:kata-aos-fade}
+    [data-kata-aos="fade-up"]{animation-name:kata-aos-fade-up}
+    [data-kata-aos="fade-down"]{animation-name:kata-aos-fade-down}
+    [data-kata-aos="fade-right"]{animation-name:kata-aos-fade-right}
+    [data-kata-aos="fade-left"]{animation-name:kata-aos-fade-left}
+    [data-kata-aos="fade-up-right"]{animation-name:kata-aos-fade-up-right}
+    [data-kata-aos="fade-up-left"]{animation-name:kata-aos-fade-up-left}
+    [data-kata-aos="fade-down-right"]{animation-name:kata-aos-fade-down-right}
+    [data-kata-aos="fade-down-left"]{animation-name:kata-aos-fade-down-left}
+    [data-kata-aos="flip-left"]{animation-name:kata-aos-flip-left}
+    [data-kata-aos="flip-right"]{animation-name:kata-aos-flip-right}
+    [data-kata-aos="flip-up"]{animation-name:kata-aos-flip-up}
+    [data-kata-aos="flip-down"]{animation-name:kata-aos-flip-down}
+    [data-kata-aos="zoom-in"]{animation-name:kata-aos-zoom-in}
+    [data-kata-aos="zoom-in-up"]{animation-name:kata-aos-zoom-in-up}
+    [data-kata-aos="zoom-in-down"]{animation-name:kata-aos-zoom-in-down}
+    [data-kata-aos="zoom-in-right"]{animation-name:kata-aos-zoom-in-right}
+    [data-kata-aos="zoom-in-left"]{animation-name:kata-aos-zoom-in-left}
+    [data-kata-aos="zoom-out"]{animation-name:kata-aos-zoom-out}
+    [data-kata-aos="zoom-out-up"]{animation-name:kata-aos-zoom-out-up}
+    [data-kata-aos="zoom-out-down"]{animation-name:kata-aos-zoom-out-down}
+    [data-kata-aos="zoom-out-right"]{animation-name:kata-aos-zoom-out-right}
+    [data-kata-aos="zoom-out-left"]{animation-name:kata-aos-zoom-out-left}
+  }
+}
+@keyframes kata-aos-fade{from{opacity:var(--kata-aos-opacity)}to{opacity:1}}
+@keyframes kata-aos-fade-up{from{opacity:var(--kata-aos-opacity);translate:0 var(--kata-aos-distance)}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-down{from{opacity:var(--kata-aos-opacity);translate:0 calc(var(--kata-aos-distance) * -1)}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-right{from{opacity:var(--kata-aos-opacity);translate:calc(var(--kata-aos-distance) * -1) 0}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-left{from{opacity:var(--kata-aos-opacity);translate:var(--kata-aos-distance) 0}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-up-right{from{opacity:var(--kata-aos-opacity);translate:calc(var(--kata-aos-distance) * -1) var(--kata-aos-distance)}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-up-left{from{opacity:var(--kata-aos-opacity);translate:var(--kata-aos-distance) var(--kata-aos-distance)}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-down-right{from{opacity:var(--kata-aos-opacity);translate:calc(var(--kata-aos-distance) * -1) calc(var(--kata-aos-distance) * -1)}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-fade-down-left{from{opacity:var(--kata-aos-opacity);translate:var(--kata-aos-distance) calc(var(--kata-aos-distance) * -1)}to{opacity:1;translate:0 0}}
+@keyframes kata-aos-flip-left{from{opacity:var(--kata-aos-opacity);rotate:y calc(var(--kata-aos-flip) * -1)}to{opacity:1;rotate:y 0deg}}
+@keyframes kata-aos-flip-right{from{opacity:var(--kata-aos-opacity);rotate:y var(--kata-aos-flip)}to{opacity:1;rotate:y 0deg}}
+@keyframes kata-aos-flip-up{from{opacity:var(--kata-aos-opacity);rotate:x var(--kata-aos-flip)}to{opacity:1;rotate:x 0deg}}
+@keyframes kata-aos-flip-down{from{opacity:var(--kata-aos-opacity);rotate:x calc(var(--kata-aos-flip) * -1)}to{opacity:1;rotate:x 0deg}}
+@keyframes kata-aos-zoom-in{from{opacity:var(--kata-aos-opacity);scale:.82}to{opacity:1;scale:1}}
+@keyframes kata-aos-zoom-in-up{from{opacity:var(--kata-aos-opacity);translate:0 var(--kata-aos-distance);scale:.88}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-in-down{from{opacity:var(--kata-aos-opacity);translate:0 calc(var(--kata-aos-distance) * -1);scale:.88}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-in-right{from{opacity:var(--kata-aos-opacity);translate:calc(var(--kata-aos-distance) * -1) 0;scale:.88}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-in-left{from{opacity:var(--kata-aos-opacity);translate:var(--kata-aos-distance) 0;scale:.88}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-out{from{opacity:var(--kata-aos-opacity);scale:1.14}to{opacity:1;scale:1}}
+@keyframes kata-aos-zoom-out-up{from{opacity:var(--kata-aos-opacity);translate:0 var(--kata-aos-distance);scale:1.1}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-out-down{from{opacity:var(--kata-aos-opacity);translate:0 calc(var(--kata-aos-distance) * -1);scale:1.1}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-out-right{from{opacity:var(--kata-aos-opacity);translate:calc(var(--kata-aos-distance) * -1) 0;scale:1.1}to{opacity:1;translate:0 0;scale:1}}
+@keyframes kata-aos-zoom-out-left{from{opacity:var(--kata-aos-opacity);translate:var(--kata-aos-distance) 0;scale:1.1}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:700px){
+  [data-kata-aos]{--kata-aos-distance:26px;--kata-aos-flip:52deg;--kata-aos-span:58%}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-kata-aos]{animation:none}
+}

@@ -813,3 +813,37 @@ test("solution cards use polished miniature UI scenes and icon medallions", () =
   // The crude bar-only placeholder markup is gone from the page.
   assert.doesNotMatch(page, /cap-visual cap-visual-\$\{index \+ 1\}[^>]*><i \/>/);
 });
+
+test("AOS-style entrances are native CSS only, with no AOS package or script", () => {
+  const css = read("src/app/globals.css");
+  const pkg = JSON.parse(read("package.json"));
+  const sources = [
+    read("src/app/page.tsx"),
+    read("src/components/section-heading.tsx"),
+    read("src/components/project-card.tsx"),
+    read("src/components/tech-stack.tsx"),
+    read("src/components/interactive.tsx"),
+  ].join("\n");
+
+  assert.equal(pkg.dependencies.aos, undefined);
+  assert.equal(pkg.devDependencies.aos, undefined);
+  assert.doesNotMatch(sources + css, /unpkg\.com\/aos|from ["']aos["']|AOS\.init/);
+  assert.match(css, /@supports \(animation-timeline:view\(\)\)[\s\S]*?\[data-kata-aos\]\{[\s\S]*?animation-timeline:view\(\);[\s\S]*?animation-range:entry var\(--kata-aos-delay\) entry calc\(var\(--kata-aos-delay\) \+ var\(--kata-aos-span\)\)/);
+  for (const variant of [
+    "fade-up", "fade-down", "fade-right", "fade-left",
+    "fade-up-right", "fade-up-left", "fade-down-right", "fade-down-left",
+    "flip-left", "flip-right", "flip-up", "flip-down",
+    "zoom-in", "zoom-in-up", "zoom-in-down", "zoom-in-right", "zoom-in-left",
+    "zoom-out", "zoom-out-up", "zoom-out-down", "zoom-out-right", "zoom-out-left",
+  ]) {
+    assert.match(css, new RegExp(`\\[data-kata-aos="${variant}"\\]\\{animation-name:kata-aos-${variant}\\}`), variant);
+    assert.match(css, new RegExp(`@keyframes kata-aos-${variant}\\{`), variant);
+  }
+  for (const used of ["fade-right", "fade-left", "flip-left", "flip-up", "zoom-in", "zoom-in-up", "zoom-out-up"]) {
+    assert.match(sources, new RegExp(used), "unused entrance: " + used);
+  }
+  const aosBlock = css.slice(css.indexOf("/* AOS-style scroll entrances"));
+  assert.doesNotMatch(aosBlock, /will-change|filter:|box-shadow|backdrop-filter/);
+  assert.match(aosBlock, /@media\(prefers-reduced-motion:reduce\)\{\s*\[data-kata-aos\]\{animation:none\}/);
+  assert.match(aosBlock, /@media\(max-width:700px\)\{\s*\[data-kata-aos\]\{--kata-aos-distance:26px;--kata-aos-flip:52deg/);
+});

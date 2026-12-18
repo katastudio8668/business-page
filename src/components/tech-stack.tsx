@@ -22,6 +22,7 @@ export function TechStack() {
         return (
           <li
             className="tech-tile"
+            data-kata-aos="zoom-in"
             key={item.name}
             style={{ "--tech-color": item.color } as CSSProperties}
           >

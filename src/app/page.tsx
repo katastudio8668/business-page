@@ -88,10 +88,10 @@ export default async function Home() {
         <section className="intro-section section-pad" id="gioi-thieu" aria-labelledby="intro-title">
           <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="about" aria-hidden="true" />
           <div className="shell">
-            <SectionHeading id="intro-title" index="02" labelEn="ABOUT US" titleEn="We solve the problem." label="VỀ CHÚNG TÔI" title="Giải quyết bài toán." />
+            <SectionHeading aos="fade-right" id="intro-title" index="02" labelEn="ABOUT US" titleEn="We solve the problem." label="VỀ CHÚNG TÔI" title="Giải quyết bài toán." />
             <div className="intro-layout">
               <div className="intro-statement">
-                <div className="intro-flow" role="img" aria-label="Quy trình phức tạp thành hệ thống rõ ràng, sẵn sàng phát triển lâu dài">
+                <div className="intro-flow" data-kata-aos="fade-right" role="img" aria-label="Quy trình phức tạp thành hệ thống rõ ràng, sẵn sàng phát triển lâu dài">
                   <span className="intro-flow-node"><Workflow size={26} aria-hidden="true" /><b><T vi="Quy trình rối" en="Complex workflow" /></b></span>
                   <ArrowRight className="intro-flow-arrow" size={22} aria-hidden="true" />
                   <span className="intro-flow-node is-clear"><LayoutDashboard size={26} aria-hidden="true" /><b><T vi="Hệ thống rõ" en="Clear system" /></b></span>
@@ -101,10 +101,10 @@ export default async function Home() {
                 <a className="text-link" href="#quy-trinh"><T vi="Quy trình" en="How we work" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
               </div>
               <ul className="intro-stats">
-                <li><strong><span className="count" data-count="10">10</span><span>+</span></strong><span><T vi="NĂM" en="YEARS" /></span></li>
-                <li><strong><span className="count" data-count="18">18</span><span>+</span></strong><span><T vi="DỰ ÁN" en="PROJECTS" /></span></li>
-                <li><strong><span className="count" data-count="4">4</span></strong><span>KATA</span></li>
-                <li><strong>0<span>→</span>1</strong><span><T vi="Ý TƯỞNG → VẬN HÀNH" en="IDEA → PRODUCTION" /></span></li>
+                <li data-kata-aos="zoom-in"><strong><span className="count" data-count="10">10</span><span>+</span></strong><span><T vi="NĂM" en="YEARS" /></span></li>
+                <li data-kata-aos="zoom-in"><strong><span className="count" data-count="18">18</span><span>+</span></strong><span><T vi="DỰ ÁN" en="PROJECTS" /></span></li>
+                <li data-kata-aos="zoom-in"><strong><span className="count" data-count="4">4</span></strong><span>KATA</span></li>
+                <li data-kata-aos="zoom-in"><strong>0<span>→</span>1</strong><span><T vi="Ý TƯỞNG → VẬN HÀNH" en="IDEA → PRODUCTION" /></span></li>
               </ul>
             </div>
           </div>
@@ -113,9 +113,9 @@ export default async function Home() {
         <section className="capabilities-section section-pad" id="dich-vu" aria-labelledby="solutions-title">
           <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="solutions" aria-hidden="true" />
           <div className="shell">
-            <SectionHeading id="solutions-title" index="03" labelEn="SOLUTIONS" titleEn="Problem to product." label="GIẢI PHÁP" title="Bài toán → sản phẩm." />
+            <SectionHeading aos="fade-up" id="solutions-title" index="03" labelEn="SOLUTIONS" titleEn="Problem to product." label="GIẢI PHÁP" title="Bài toán → sản phẩm." />
             <div className="capabilities-list">
-              {capabilities.map((item, index) => { const Icon = capabilityIcons[index]; return <article className="capability" key={item.id}>
+              {capabilities.map((item, index) => { const Icon = capabilityIcons[index]; return <article className="capability" key={item.id} data-kata-aos={["flip-left", "flip-up", "flip-down", "flip-right"][index]}>
                 <span className="cap-number">{item.id} /</span>
                 <div><span className={`cap-ico cap-ico-${index + 1}`} aria-hidden="true"><Icon size={26} strokeWidth={1.7} /></span><SolutionVisual index={index} /><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p></div>
               </article>; })}
@@ -126,7 +126,7 @@ export default async function Home() {
         <section className="estimator-section section-pad" id="uoc-luong" aria-labelledby="estimator-title">
           <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="estimator" aria-hidden="true" />
           <div className="shell">
-            <SectionHeading id="estimator-title" index="04" labelEn="PROJECT ESTIMATOR" titleEn="How long?" label="ƯỚC LƯỢNG" title="Cần bao lâu?" />
+            <SectionHeading aos="fade-left" id="estimator-title" index="04" labelEn="PROJECT ESTIMATOR" titleEn="How long?" label="ƯỚC LƯỢNG" title="Cần bao lâu?" />
             <Estimator />
           </div>
         </section>
@@ -144,7 +144,7 @@ export default async function Home() {
             <span className="guide-robo-anchor guide-robo-anchor-contact" data-guide-anchor="contact" />
             <span className="contact-robo-ground" />
           </div>
-          <div className="shell contact-inner">
+          <div className="shell contact-inner" data-kata-aos="fade-left">
             <div className="contact-eyebrow"><span className="live-dot" /> 05 / <T vi="KẾT NỐI" en="CONNECT" /></div>
             <h2 id="contact-title"><T vi="Bạn có một" en="Have a" /><br /><span className="gradient-text"><T vi="bài toán khó?" en="hard problem?" /></span><br /><em><T vi="Cùng giải nhé." en="Let’s solve it." /></em></h2>
             <div className="contact-actions">
@@ -159,7 +159,7 @@ export default async function Home() {
 
         <section className="philosophy-section section-pad" aria-labelledby="philosophy-title">
           <div className="shell philosophy-inner">
-            <div><span className="section-index"><span className="index-dot" /> 06 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote" id="philosophy-title"><span><T vi="“Đơn giản" en="“Simple" /></span>{" "}<span><T vi="với người dùng." en="for users." /></span>{" "}<span><em><T vi="Vững chắc" en="Solid" /></em></span>{" "}<span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
+            <div data-kata-aos="fade-right"><span className="section-index"><span className="index-dot" /> 06 / <T vi="TRIẾT LÝ" en="PHILOSOPHY" /></span><h2 className="quote" id="philosophy-title"><span><T vi="“Đơn giản" en="“Simple" /></span>{" "}<span><T vi="với người dùng." en="for users." /></span>{" "}<span><em><T vi="Vững chắc" en="Solid" /></em></span>{" "}<span><T vi="từ bên trong.”" en="from within.”" /></span></h2></div>
             <div className="philosophy-aside" aria-hidden="true">
               <div className="philosophy-robo-scene">
                 <span className="guide-robo-anchor guide-robo-anchor-philosophy" data-guide-anchor="philosophy" />
@@ -170,10 +170,10 @@ export default async function Home() {
 
         <section className="journey-section section-pad" id="quy-trinh" aria-labelledby="process-title">
           <div className="shell">
-            <SectionHeading id="process-title" index="07" labelEn="HOW WE WORK" titleEn="Clear steps. Long-term partner." label="QUY TRÌNH" title="Rõ từng bước." />
+            <SectionHeading aos="fade-up" id="process-title" index="07" labelEn="HOW WE WORK" titleEn="Clear steps. Long-term partner." label="QUY TRÌNH" title="Rõ từng bước." />
             <div className="process-track" aria-hidden="true"><i /><i /><i /><i /></div>
             <div className="process-grid">
-              {process.map((item, index) => { const Icon = processIcons[index]; const companion = index === process.length - 1; return <article className={companion ? "process-card process-card-companion" : "process-card"} key={item.id}>
+              {process.map((item, index) => { const Icon = processIcons[index]; const companion = index === process.length - 1; return <article className={companion ? "process-card process-card-companion" : "process-card"} key={item.id} data-kata-aos={["fade-up", "zoom-in-up", "flip-up", "fade-up"][index]}>
                 <span>{item.id} / 04</span><span className="process-ico" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p>
                 {companion ? <span className="guide-robo-anchor guide-robo-anchor-process" data-guide-anchor="process" aria-hidden="true" /> : null}
               </article>; })}
@@ -183,7 +183,7 @@ export default async function Home() {
 
         <section className="stack-section section-pad" aria-labelledby="stack-title">
           <div className="shell stack-layout">
-            <div className="stack-intro">
+            <div className="stack-intro" data-kata-aos="fade-right">
               <span className="section-index"><span className="index-dot" /> 08 / <T vi="CÔNG NGHỆ" en="TECHNOLOGY" /></span>
               <h2 className="stack-title" id="stack-title"><span><T vi="Hiệu quả là mục tiêu." en="Impact is the goal." /></span></h2>
             </div>
@@ -212,10 +212,10 @@ export default async function Home() {
         <section className="github-section section-pad" aria-labelledby="github-title">
           <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="github" aria-hidden="true" />
           <div className="shell">
-            <SectionHeading id="github-title" index="09" labelEn="NOW BUILDING" titleEn="Recent GitHub." label="ĐANG XÂY DỰNG" title="GitHub gần đây." />
+            <SectionHeading aos="fade-right" id="github-title" index="09" labelEn="NOW BUILDING" titleEn="Recent GitHub." label="ĐANG XÂY DỰNG" title="GitHub gần đây." />
             <div className="repo-grid">
               {repos.map(repo => (
-                <a className="repo-card" key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer">
+                <a className="repo-card" key={repo.id} href={repo.html_url} target="_blank" rel="noopener noreferrer" data-kata-aos="zoom-in-up">
                   <span className="repo-name">{repo.name} <ArrowUpRight size={15} aria-hidden="true" /></span>
                   <span className="repo-desc">{repo.description ?? <T vi={({ "business-page": "Website chính thức của KATA Studio.", portfolio: "Portfolio người sáng lập.", "tts-web": "KATA TTS — chuyển văn bản thành giọng nói." } as Record<string, string>)[repo.name] ?? "Dự án trong hệ sinh thái KATA Studio."} en={({ "business-page": "Official KATA Studio website.", portfolio: "Founder portfolio.", "tts-web": "KATA TTS text-to-speech." } as Record<string, string>)[repo.name] ?? "A project in the KATA Studio ecosystem."} />}</span>
                   <span className="sr-only"><T vi="(mở GitHub trong tab mới)" en="(opens GitHub in a new tab)" /></span><span className="repo-meta">{repo.language ?? "Code"}{repo.stargazers_count > 0 ? ` · ★ ${repo.stargazers_count}` : ""} · <T vi={"Cập nhật " + new Date(repo.updated_at).toLocaleDateString("vi-VN")} en={"Updated " + new Date(repo.updated_at).toLocaleDateString("en-US")} /></span>
@@ -229,7 +229,7 @@ export default async function Home() {
         <section className="faq-section section-pad" id="hoi-dap" aria-labelledby="faq-title">
           <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="faq" aria-hidden="true" />
           <div className="shell">
-            <SectionHeading id="faq-title" index={repos.length > 0 ? "10" : "09"} labelEn="FAQ" titleEn="Clear before we start." label="HỎI ĐÁP" title="Rõ trước khi bắt đầu." />
+            <SectionHeading aos="fade-up" id="faq-title" index={repos.length > 0 ? "10" : "09"} labelEn="FAQ" titleEn="Clear before we start." label="HỎI ĐÁP" title="Rõ trước khi bắt đầu." />
             <FaqSearch faqs={faqs} />
           </div>
         </section>
@@ -238,12 +238,12 @@ export default async function Home() {
           <span className="guide-robo-anchor guide-robo-anchor-heading" data-guide-anchor="products" aria-hidden="true" />
           <div className="parallax-word" aria-hidden="true">KATA</div>
           <div className="shell">
-            <SectionHeading id="products-title" index={repos.length > 0 ? "11" : "10"} labelEn="PRODUCT ECOSYSTEM" titleEn="Real products." label="SẢN PHẨM" title="Sản phẩm thật." />
-            <div className="project-grid">{projects.map(project => <ProjectCard key={project.number} project={project} />)}</div>
+            <SectionHeading id="products-title" index={repos.length > 0 ? "11" : "10"} aos="fade-left" labelEn="PRODUCT ECOSYSTEM" titleEn="Real products." label="SẢN PHẨM" title="Sản phẩm thật." />
+            <div className="project-grid">{projects.map((project, index) => <ProjectCard key={project.number} project={project} index={index} />)}</div>
           </div>
         </section>
       </main>
-      <footer className="footer"><div className="shell footer-inner">
+      <footer className="footer" data-kata-aos="fade-up"><div className="shell footer-inner">
         <a href="#top" className="footer-logo"><span className="sr-only"><T vi="KATA Studio — lên đầu trang" en="KATA Studio — back to top" /></span>{/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/logo-horizontal.svg" alt="" aria-hidden="true" width={540} height={151} loading="lazy" /></a>
         <span className="footer-slogan">© KATA STUDIO</span>

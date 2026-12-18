@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState} from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowUpRight, BarChart3, Bot, Building2, Check, Copy, CreditCard, Gauge, Globe, KeyRound, Languages, LayoutDashboard, PlugZap, Plus, Rocket, Search, Smartphone, Workflow, Wrench, X } from "lucide-react";
 import { site } from "@/config/site";
 import { useLang } from "@/components/preferences";
@@ -160,7 +160,7 @@ export function Estimator() {
 
   return (
     <div className="estimator">
-      <div className="estimator-controls">
+      <div className="estimator-controls" data-kata-aos="fade-right">
         <fieldset className="estimator-group">
           <legend><span className="group-step">01</span>{L("Loại dự án", "Project type")}</legend>
           <Segmented className="segmented-type" ariaLabel={L("Loại dự án", "Project type")} value={typeId} onChange={setTypeId}
@@ -190,7 +190,7 @@ export function Estimator() {
             options={scales.map(item => ({ id: item.id, icon: item.icon, label: L(item.label, item.labelEn) }))} />
         </fieldset>
       </div>
-      <div className="estimator-result">
+      <div className="estimator-result" data-kata-aos="zoom-in-left">
         <p className="estimator-label">{L("ƯỚC LƯỢNG SƠ BỘ", "ROUGH ESTIMATE")}</p>
         <p className="estimator-weeks" aria-live="polite" key={`${low}-${high}`}>{`${low}–${high} `}<span>{L("tuần", "weeks")}</span></p>
         <div className="complexity">
@@ -239,7 +239,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
   const topics = lang === "en" ? ["Cost", "AI", "Handover"] : ["Chi phí", "AI", "Bàn giao"];
   return (
     <div className="faq-layout">
-      <aside className="faq-panel">
+      <aside className="faq-panel" data-kata-aos="fade-right">
         <label className="faq-search">
           <Search size={18} aria-hidden="true" />
           <input
@@ -266,7 +266,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
         {visible.map(item => {
           const index = faqs.indexOf(item);
           return (
-            <details className="faq-item" key={item.question} open={normalized.length > 0}>
+            <details className="faq-item" key={item.question} open={normalized.length > 0} data-kata-aos="fade-left" style={{ "--kata-aos-delay": `${index * 4}%` } as CSSProperties}>
               <summary>
                 <span className="faq-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="faq-question">{lang === "en" && item.questionEn ? item.questionEn : item.question}</span>
