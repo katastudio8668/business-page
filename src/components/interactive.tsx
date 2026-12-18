@@ -14,12 +14,12 @@ const projectTypes = [
   { id: "upgrade", icon: Wrench, label: "Nâng cấp hệ thống", labelEn: "Upgrade existing system", weeks: 4, stack: "Rà soát kiến trúc · Tối ưu hiệu năng", stackEn: "Architecture review · Performance tuning" },
 ] as const;
 const featureOptions = [
-  { id: "auth", icon: KeyRound, label: "Đăng nhập & phân quyền", labelEn: "Auth & roles", weeks: 1 },
-  { id: "dashboard", icon: BarChart3, label: "Dashboard & báo cáo", labelEn: "Dashboard & reports", weeks: 2 },
-  { id: "payment", icon: CreditCard, label: "Thanh toán trực tuyến", labelEn: "Online payments", weeks: 2 },
+  { id: "auth", icon: KeyRound, label: "Đăng nhập · quyền", labelEn: "Auth · roles", weeks: 1 },
+  { id: "dashboard", icon: BarChart3, label: "Dashboard · báo cáo", labelEn: "Dashboard · reports", weeks: 2 },
+  { id: "payment", icon: CreditCard, label: "Thanh toán", labelEn: "Payments", weeks: 2 },
   { id: "integration", icon: PlugZap, label: "Tích hợp API / ERP", labelEn: "API / ERP integration", weeks: 2 },
   { id: "ai", icon: Bot, label: "AI workflow", labelEn: "AI workflow", weeks: 3 },
-  { id: "mobile", icon: Smartphone, label: "Ứng dụng mobile", labelEn: "Mobile app", weeks: 4 },
+  { id: "mobile", icon: Smartphone, label: "Mobile app", labelEn: "Mobile app", weeks: 4 },
   { id: "branch", icon: Building2, label: "Đa chi nhánh", labelEn: "Multi-branch", weeks: 2 },
   { id: "i18n", icon: Languages, label: "Đa ngôn ngữ", labelEn: "Multi-language", weeks: 1 },
 ] as const;
@@ -162,12 +162,12 @@ export function Estimator() {
     <div className="estimator">
       <div className="estimator-controls">
         <fieldset className="estimator-group">
-          <legend><span className="group-step">01</span>{L("Loại dự án", "Project type")}<span className="group-hint">{L("Chọn 1", "Pick one")}</span></legend>
+          <legend><span className="group-step">01</span>{L("Loại dự án", "Project type")}</legend>
           <Segmented className="segmented-type" ariaLabel={L("Loại dự án", "Project type")} value={typeId} onChange={setTypeId}
             options={projectTypes.map(item => ({ id: item.id, icon: item.icon, label: L(item.label, item.labelEn) }))} />
         </fieldset>
         <fieldset className="estimator-group">
-          <legend><span className="group-step">02</span>{L("Tính năng cần có", "Features")}<span className="group-hint">{chosen.length}/{featureOptions.length} {L("đã chọn", "selected")}</span></legend>
+          <legend><span className="group-step">02</span>{L("Tính năng", "Features")}<span className="group-hint">{chosen.length}/{featureOptions.length}</span></legend>
           <div className="feature-grid">
             {featureOptions.map(item => {
               const Icon = item.icon;
@@ -185,7 +185,7 @@ export function Estimator() {
           </div>
         </fieldset>
         <fieldset className="estimator-group">
-          <legend><span className="group-step">03</span>{L("Quy mô", "Scale")}<span className="group-hint">{L("Chọn 1", "Pick one")}</span></legend>
+          <legend><span className="group-step">03</span>{L("Quy mô", "Scale")}</legend>
           <Segmented className="segmented-scale" ariaLabel={L("Quy mô", "Scale")} value={scaleId} onChange={setScaleId}
             options={scales.map(item => ({ id: item.id, icon: item.icon, label: L(item.label, item.labelEn) }))} />
         </fieldset>
@@ -197,8 +197,19 @@ export function Estimator() {
           <div className="complexity-head"><span>{L("Độ phức tạp", "Complexity")}</span><span>{complexity}/100</span></div>
           <div className="complexity-bar" role="progressbar" aria-label={L("Độ phức tạp", "Complexity")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={complexity}><span style={{ width: `${complexity}%` }} /></div>
         </div>
-        <p className="estimator-stack">{L("Stack đề xuất", "Suggested stack")}: <strong>{lang === "en" ? type.stackEn : type.stack}</strong></p>
-        <pre className="estimator-brief">{brief}</pre>
+        <ul className="estimator-brief-chips" aria-label={L("Tóm tắt lựa chọn", "Selection summary")}>
+          <li>{L(type.label, type.labelEn)}</li>
+          <li>{L(scale.label, scale.labelEn)}</li>
+          <li>{chosen.length} {L("tính năng", chosen.length === 1 ? "feature" : "features")}</li>
+        </ul>
+        <details className="estimator-brief-details">
+          <summary>
+            <span className="brief-show-label">{L("Xem brief đầy đủ", "View full brief")}</span>
+            <span className="brief-hide-label">{L("Ẩn brief đầy đủ", "Hide full brief")}</span>
+            <Plus size={16} aria-hidden="true" />
+          </summary>
+          <pre className="estimator-brief">{brief}</pre>
+        </details>
         <div className="estimator-actions">
           <a className="button button-primary"
             href={`mailto:${site.email}?subject=${encodeURIComponent(L("Brief dự án — ", "Project brief — ") + L(type.label, type.labelEn))}&body=${encodeURIComponent(brief + L("\n\nMô tả thêm về bài toán của chúng tôi:\n", "\n\nMore about our problem:\n"))}`}>
@@ -210,7 +221,7 @@ export function Estimator() {
           </button>
           <span className="sr-only" role="status">{copyState === "copied" ? L("Brief đã được sao chép", "Brief copied") : copyState === "failed" ? L("Không sao chép được brief", "Could not copy the brief") : ""}</span>
         </div>
-        <p className="estimator-note">{L("Theo nhịp code with AI. Bản chuẩn/mở rộng cộng thời gian review, kiểm thử và hardening.", "Timed for coding with AI. Larger builds add review, testing and hardening.")}</p>
+        <p className="estimator-note">{L("Code with AI · gồm review", "Coding with AI · review included")}</p>
       </div>
     </div>
   );
@@ -229,8 +240,6 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
   return (
     <div className="faq-layout">
       <aside className="faq-panel">
-        <span className="faq-panel-kicker">{lang === "en" ? "QUICK FIND" : "TÌM NHANH"}</span>
-        <strong>{lang === "en" ? "What do you need to know?" : "Bạn đang băn khoăn điều gì?"}</strong>
         <label className="faq-search">
           <Search size={18} aria-hidden="true" />
           <input
@@ -251,7 +260,7 @@ export function FaqSearch({ faqs }: { faqs: readonly { question: string; answer:
             <button type="button" key={topic} className={query === topic ? "is-active" : undefined} onClick={() => setQuery(query === topic ? "" : topic)}>{topic}</button>
           ))}
         </div>
-        <span className="faq-count" aria-live="polite">{visible.length}/{faqs.length} {lang === "en" ? "questions" : "câu hỏi"}</span>
+        <span className="faq-count" aria-live="polite">{visible.length}/{faqs.length}</span>
       </aside>
       <div className="faq-list">
         {visible.map(item => {

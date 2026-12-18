@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
         <p><T vi={project.description} en={project.descriptionEn} /></p>
         <div className="project-bottom">
-          {project.stack.map((tag, i) => <span className="tag" key={tag}><T vi={tag} en={project.stackEn?.[i] ?? tag} /></span>)}
+          {project.stack.slice(0, 2).map((tag, i) => <span className="tag" key={tag}><T vi={tag} en={project.stackEn?.[i] ?? tag} /></span>)}
           {project.status && <span className="status-tag"><T vi={project.status} en={project.statusEn ?? project.status} /></span>}
         </div>
       </div>

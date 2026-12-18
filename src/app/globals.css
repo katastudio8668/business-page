@@ -81,8 +81,8 @@ html { scroll-padding-top: 96px; }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 18px 4px; cursor: pointer; list-style: none; font-size: clamp(17px, 2vw, 22px); font-weight: 700; letter-spacing: -.03em; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary span { color: var(--accent); font-size: 28px; font-weight: 400; line-height: 1; transition: transform .2s; }
-.faq-item[open ] summary span { transform: rotate(45deg); }
+.faq-item summary > .faq-toggle { color: var(--accent); line-height: 1; transition: transform .2s; }
+.faq-item[open] summary > .faq-toggle { transform: rotate(45deg); }
 .faq-item summary:hover { color: var(--accent); }
 .faq-item p { color: var(--muted); font-size: 15px; line-height: 1.85; max-width: 820px; margin: 0; padding: 0 48px 28px 4px; }
 .contact-direct { display: flex; flex-wrap: wrap; gap: 22px 48px; align-items: baseline; }
@@ -334,7 +334,7 @@ html { scroll-padding-top: 84px; }
 .contact-icon { color: var(--accent); flex: none; }
 .contact-email, .contact-phone { gap: 14px; }
 .footer-inner > div a { gap: 6px; }
-.faq-item summary span { display: inline-grid; place-items: center; color: var(--accent); }
+.faq-item summary > .faq-number, .faq-item summary > .faq-toggle { display: inline-grid; place-items: center; color: var(--accent); }
 .mobile-menu nav a { justify-content: space-between; }
 @media (max-width: 700px) { .art-monogram svg { width: 92px; height: 92px; } }
 
@@ -2503,7 +2503,7 @@ main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900p
     "novel novel novel novel mcp mcp"
     "isofh isofh isofh flymore flymore flymore"
     "auvenir auvenir auvenir auvenir deloitte deloitte";
-  gap:20px;
+  gap:22px;
   align-items:stretch;
 }
 .project-card:nth-child(1){grid-area:rental}
@@ -2681,10 +2681,10 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 /* Remaining sections redesign: denser editorial rhythm, shorter copy.
    Hero and the project mosaic keep their own scale; everything after the
    marquee shares one compact heading system and tighter card geometry. */
-.marquee{padding:13px 0}
+.marquee{padding:16px 0}
 .marquee-group{gap:2.2rem;padding-right:2.2rem}
 .marquee-group span{gap:2.2rem;font-size:11px;letter-spacing:.14em}
-.section-pad{padding:clamp(46px,5.2vw,72px) 0}
+.section-pad{padding:clamp(64px,7vw,104px) 0}
 .section-heading{
   grid-template-columns:minmax(150px,.62fr) minmax(0,2fr);
   gap:clamp(24px,4vw,56px);
@@ -2698,14 +2698,14 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 /* Intro: statement + compact proof grid */
 .intro-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);padding-top:0;align-items:center}
 .intro-statement>p{font-size:clamp(27px,3vw,40px);line-height:1.28;margin:0 0 24px}
-.intro-stats{gap:14px}
+.intro-stats{gap:18px}
 .intro-stats>li{padding:18px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 72%,transparent)}
 .intro-stats strong{font-size:clamp(42px,4.6vw,62px);line-height:1}
 .intro-stats>li>span{margin-top:9px;font-size:9.5px;line-height:1.5;letter-spacing:.11em}
 
 /* Solutions: four compact columns instead of two tall rows */
-.capabilities-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.capability{display:flex;flex-direction:column;gap:0;padding:22px;border-radius:18px}
+.capabilities-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.capability{display:flex;flex-direction:column;gap:0;padding:24px;border-radius:18px}
 .capability:hover{transform:none}
 .capability:hover>div{transform:none}
 .cap-number{margin-bottom:18px}
@@ -2719,12 +2719,12 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 .cap-tags>span::before{content:none !important}
 
 /* Estimator: controls and result in one tighter panel rhythm */
-.estimator{gap:18px;margin-top:0}
-.estimator-controls{gap:18px;padding:22px;border:1px solid var(--line);border-radius:20px}
+.estimator{gap:22px;margin-top:0}
+.estimator-controls{gap:22px;padding:26px;border:1px solid var(--line);border-radius:20px}
 .estimator legend{font-size:11px;margin-bottom:10px}
 .choice-row{gap:8px}
 .choice{min-height:40px;padding:8px 14px;font-size:13.5px}
-.estimator-result{padding:22px;border-radius:20px;top:96px}
+.estimator-result{padding:26px;border-radius:20px;top:96px}
 .estimator-weeks{font-size:clamp(46px,5vw,62px);margin:6px 0 14px}
 .estimator-stack{margin-top:14px;font-size:14px;line-height:1.55}
 .estimator-brief{margin:14px 0;padding:13px;font-size:12.5px;line-height:1.55}
@@ -2738,8 +2738,8 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 .philosophy-aside{display:flex;align-items:center;gap:20px}
 .philosophy-mark{width:72px;height:72px;margin:0;flex:none}
 .philosophy-aside p{font-size:14px;line-height:1.65;max-width:30ch;margin:0}
-.process-grid{gap:14px}
-.process-card{position:relative;padding:20px;border-radius:18px}
+.process-grid{gap:18px}
+.process-card{position:relative;padding:24px;border-radius:18px}
 .process-card:hover{transform:none}
 .process-ico{top:18px;right:18px}
 .process-card h3{font-size:24px;margin:34px 0 8px}
@@ -2753,7 +2753,7 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 .stack-tags>li:hover{transform:none;border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--text)}
 
 /* GitHub + FAQ */
-.repo-grid{gap:14px;margin-top:0}
+.repo-grid{gap:18px;margin-top:0}
 .repo-card{gap:9px;padding:20px;border-radius:18px}
 .repo-card:hover{transform:none}
 .repo-name{font-size:17px}
@@ -2768,10 +2768,10 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 .faq-item p{font-size:14px;line-height:1.68;padding:0 42px 18px 4px}
 
 /* Contact + footer: decisive, not cavernous */
-.contact-section{padding-top:clamp(52px,6vw,80px)}
+.contact-section{padding-top:clamp(72px,8vw,112px)}
 .contact-inner{padding:0}
 .contact-section h2{font-size:clamp(50px,7.4vw,104px);line-height:1.02;margin:22px 0 30px}
-.contact-actions{margin-bottom:34px}
+.contact-actions{margin-bottom:42px}
 .contact-direct{gap:14px 38px}
 .contact-email,.contact-phone{font-size:clamp(16px,2vw,24px);padding-bottom:7px}
 .footer-inner{gap:18px 28px;padding:26px 0 calc(26px + env(safe-area-inset-bottom))}
@@ -2791,8 +2791,8 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
   .estimator-result{position:static}
 }
 @media(max-width:620px){
-  .section-pad{padding:44px 0}
-  .section-heading{margin-bottom:26px}
+  .section-pad{padding:56px 0}
+  .section-heading{margin-bottom:34px}
   .section-heading-main h2{font-size:38px}
   .intro-stats{grid-template-columns:1fr 1fr;gap:10px}
   .intro-stats>li{padding:15px}
@@ -2812,7 +2812,7 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 
 /* FAQ redesign: search rail + numbered answer cards.
    Replaces the plain ruled list with a clear two-column reading system. */
-.faq-layout{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.65fr);gap:18px;align-items:start}
+.faq-layout{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(0,1.65fr);gap:22px;align-items:start}
 .faq-panel{
   position:sticky;top:96px;
   display:grid;gap:14px;
@@ -2830,7 +2830,7 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
 .faq-topics button{min-height:34px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:750;cursor:pointer;transition:border-color .25s,color .25s,background .25s}
 .faq-topics button:hover,.faq-topics button.is-active{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .faq-count{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
-.faq-list{display:grid;gap:10px;max-width:none;border:0}
+.faq-list{display:grid;gap:12px;max-width:none;border:0}
 .faq-item{
   overflow:hidden;
   border:1px solid var(--line);border-radius:18px;
@@ -2849,13 +2849,13 @@ html[data-theme="light"] .project-card:hover,html[data-theme="light"] .project-l
   font-size:16.5px;line-height:1.35;letter-spacing:-.02em;
 }
 .faq-item summary:hover{padding-left:16px;color:var(--text)}
-.faq-number{
-  display:grid;place-items:center;width:38px;height:38px;
+.faq-item summary>.faq-number{
+  display:grid;place-items:center;width:38px;height:38px;min-width:0;overflow:hidden;
   border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:12px;
-  color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.08em;
+  color:var(--accent);font-size:11px;font-weight:900;line-height:1;letter-spacing:.08em;text-indent:.08em;text-align:center;white-space:nowrap;
   background:color-mix(in srgb,var(--accent) 8%,transparent);
 }
-.faq-question{min-width:0}
+.faq-item summary>.faq-question{min-width:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .faq-toggle{
   display:grid;place-items:center;width:36px;height:36px;justify-self:end;
   border:1px solid var(--line);border-radius:50%;color:var(--accent);
@@ -3125,8 +3125,8 @@ html[data-theme="light"] .feature-switch{background:#7a5a1218}
 .stack-title{font-size:clamp(30px,3.4vw,46px);line-height:1.16;font-weight:720;color:var(--text);letter-spacing:-.035em;margin:0}
 .stack-title span{display:block;color:var(--accent)}
 .tech-wall{
-  list-style:none;margin:0;padding:14px;display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  list-style:none;margin:0;padding:18px;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
   border:1px solid var(--line);border-radius:24px;
   background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 72%,transparent),transparent 72%);
   box-shadow:0 24px 60px #00000038,inset 0 1px 0 #ffffff14;
@@ -3317,7 +3317,7 @@ html[data-theme="light"] .marquee-separator{--separator-gold:#9a741f}
    transform/opacity/background only. Step 4: reduced-motion and
    mobile guards at the end of this layer. */
 .section-heading-main{grid-template-columns:minmax(0,1fr)}
-.section-heading{margin-bottom:clamp(30px,3.6vw,48px)}
+.section-heading{margin-bottom:clamp(40px,4.8vw,64px)}
 .section-index .index-dot{transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
 .section-heading:hover .index-dot{transform:rotate(225deg) scale(1.35);background:var(--accent)}
 
@@ -3572,4 +3572,43 @@ html[data-theme="light"] .contact-puzzle-slot svg{stroke:#9a741f88}
   .guide-ladder{display:none}
   .guide-robo-sprite,.guide-robo-shadow{animation:none!important}
   .guide-robo-sprite-b{opacity:0!important}
+}
+
+/* Visual-first density pass: evidence and diagrams carry meaning,
+   visible copy stays to labels and short fragments. */
+.intro-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin:0 0 26px}
+.intro-flow-node{display:grid;justify-items:center;align-content:center;gap:10px;min-height:118px;padding:16px 10px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--muted);text-align:center}
+.intro-flow-node b{color:var(--text);font-size:14px;line-height:1.25}
+.intro-flow-node.is-clear{border-color:color-mix(in srgb,var(--accent) 62%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 18%,var(--panel)),var(--panel));color:var(--accent);box-shadow:0 16px 36px #00000026}
+.intro-flow-arrow{align-self:center;color:var(--accent)}
+.cap-visual{position:relative;display:block;height:88px;margin:18px 0 20px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),color-mix(in srgb,var(--panel) 82%,transparent))}
+.cap-visual i{position:absolute;display:block;border-radius:999px;background:color-mix(in srgb,var(--accent) 72%,#fff3d6)}
+.cap-visual-1 i:nth-child(1){left:12px;right:12px;top:12px;height:10px;opacity:.9}
+.cap-visual-1 i:nth-child(2){left:12px;top:32px;width:42%;height:8px;opacity:.55}
+.cap-visual-1 i:nth-child(3){left:12px;top:50px;width:64%;height:8px;opacity:.35}
+.cap-visual-1 i:nth-child(4){right:12px;bottom:12px;width:34px;height:18px;border-radius:6px}
+.cap-visual-2 i{bottom:12px;width:16%;border-radius:7px 7px 3px 3px}
+.cap-visual-2 i:nth-child(1){left:12%;height:28px;opacity:.45}.cap-visual-2 i:nth-child(2){left:36%;height:48px;opacity:.7}
+.cap-visual-2 i:nth-child(3){left:60%;height:38px;opacity:.55}.cap-visual-2 i:nth-child(4){left:80%;height:62px}
+.cap-visual-3::before,.cap-visual-3::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:1px;background:color-mix(in srgb,var(--accent) 55%,transparent);transform:rotate(-18deg)}
+.cap-visual-3::after{transform:rotate(18deg)}
+.cap-visual-3 i{width:24px;height:24px;border:2px solid color-mix(in srgb,var(--accent) 70%,transparent);background:var(--panel);z-index:1}
+.cap-visual-3 i:nth-child(1){left:12%;top:30px}.cap-visual-3 i:nth-child(2){left:43%;top:12px;width:32px;height:32px;background:color-mix(in srgb,var(--accent) 28%,var(--panel))}
+.cap-visual-3 i:nth-child(3){right:12%;top:30px}.cap-visual-3 i:nth-child(4){left:46%;bottom:10px;width:16px;height:16px}
+.cap-visual-4 i{left:14%;right:14%;height:14px;border-radius:5px}
+.cap-visual-4 i:nth-child(1){top:12px;opacity:.95}.cap-visual-4 i:nth-child(2){top:32px;left:22%;right:22%;opacity:.65}
+.cap-visual-4 i:nth-child(3){top:52px;left:30%;right:30%;opacity:.45}.cap-visual-4 i:nth-child(4){bottom:10px;left:42%;right:42%;height:8px;opacity:.3}
+.process-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);height:18px;margin:0 8px 14px}
+.process-track::before{content:"";position:absolute;left:12.5%;right:12.5%;top:8px;height:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 25%,transparent),var(--accent),color-mix(in srgb,var(--accent) 25%,transparent))}
+.process-track i{position:relative;justify-self:center;width:14px;height:14px;border:2px solid var(--accent);border-radius:50%;background:var(--bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent)}
+.project-info{padding:20px 22px 22px}
+.project-title-row h3{margin:8px 0 6px}
+.project-info>p{margin-bottom:14px;line-height:1.5}
+.project-bottom{gap:6px}
+.faq-panel{gap:12px}
+.estimator-brief-chips{margin-top:14px}
+@media(max-width:620px){
+  .intro-flow{gap:6px}.intro-flow-node{min-height:96px;padding:12px 6px}.intro-flow-node b{font-size:12px}.intro-flow-arrow{width:16px}
+  .cap-visual{height:72px;margin:14px 0 16px}
+  .project-info{padding:18px}
 }

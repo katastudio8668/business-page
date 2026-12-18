@@ -166,8 +166,7 @@ test("TTS and MCP cards use local UI screen assets with hover scroll, never mSho
 test("intro stat counts projects participated in, not engineers led", () => {
   const page = read("src/app/page.tsx");
   assert.match(page, /data-count="18">18<\/span><span>\+<\/span>/);
-  assert.match(page, /DỰ ÁN ĐÃ THAM GIA/);
-  assert.match(page, /PROJECTS PARTICIPATED IN/);
+  assert.match(page, /vi="DỰ ÁN" en="PROJECTS"/);
   assert.doesNotMatch(page, /KỸ SƯ TỪNG DẪN DẮT|ENGINEERS LED/);
 });
 
@@ -183,7 +182,7 @@ test("dynamic interactive layer: estimator, faq search, live github, no duplicat
   assert.match(interactive, /id: "mvp"[^}]*reviewFactor: 0\.55/);
   assert.match(interactive, /id: "standard"[^}]*reviewFactor: 2,/);
   assert.match(interactive, /id: "scale"[^}]*reviewFactor: 3,/);
-  assert.match(interactive, /code with AI/);
+  assert.match(interactive, /code with AI/i);
   assert.match(interactive, /useState<string>\("saas"\)/);
   assert.match(interactive, /useState<string>\("standard"\)/);
   assert.match(interactive, /new Set\(\["auth", "dashboard"\]\)/);
@@ -369,15 +368,15 @@ test("remaining sections use compact copy and spacing", () => {
   const page = read("src/app/page.tsx");
   const data = read("src/data/portfolio.ts");
   const css = read("src/app/globals.css");
-  assert.match(css, /\.section-pad\{padding:clamp\(46px,5\.2vw,72px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(64px,7vw,104px\) 0\}/);
   assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
-  assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:14px\}/);
-  assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:10px/);
+  assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:18px\}/);
+  assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:12px/);
   assert.match(css, /\.faq-item summary\{min-height:54px;padding:13px 4px/);
   assert.doesNotMatch(page, /Hiểu đúng bài toán, thiết kế trải nghiệm/);
   assert.doesNotMatch(page, /Phạm vi rõ, tiến độ minh bạch/);
   assert.doesNotMatch(page, /Chúng tôi tập trung vào việc hiểu đúng nhu cầu kinh doanh/);
-  assert.match(data, /Dashboard, báo cáo, phân quyền — một luồng thống nhất/);
+  assert.match(data, /Dashboard · báo cáo · phân quyền/);
   assert.doesNotMatch(data, /Chuyển quy trình giấy và thao tác rời rạc/);
 });
 
@@ -419,6 +418,15 @@ test("FAQ question text never rotates diagonally", () => {
   // Must outrank the legacy `.faq-item[open] summary span` rotation.
   assert.match(css, /\.faq-item\[open\] summary>\.faq-number,\.faq-item\[open\] summary>\.faq-question\{transform:none;transition:none\}/);
   assert.match(css, /\.faq-item\[open\] summary>\.faq-toggle\{transform:rotate\(45deg\)\}/);
+});
+
+test("FAQ number stays inside its badge box", () => {
+  const css = read("src/app/globals.css");
+  // Legacy summary-span sizing (28px) must not leak into the 38px badge.
+  assert.doesNotMatch(css, /\.faq-item summary span \{[^}]*font-size: 28px/);
+  assert.doesNotMatch(css, /\.faq-item\[open ?\] summary span/);
+  assert.match(css, /\.faq-item summary>\.faq-number\{[^}]*width:38px;height:38px;min-width:0;overflow:hidden;[^}]*font-size:11px;[^}]*line-height:1;letter-spacing:\.08em;text-indent:\.08em;[^}]*white-space:nowrap;/);
+  assert.match(css, /\.faq-item summary>\.faq-question\{min-width:0;font-size:inherit/);
 });
 
 test("Hospital Command Center uses the supplied dashboard image", () => {
@@ -482,7 +490,7 @@ test("Tinh Van Cac mobile app card links to Google Play with screenshot", () => 
   const data = read("src/data/portfolio.ts");
   const css = read("src/app/globals.css");
   assert.match(data, /name: "Tinh Văn Các"/);
-  assert.match(data, /MOBILE APP · ANDROID · 2025/);
+  assert.match(data, /ANDROID · 2025/);
   assert.match(data, /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.vouucac\.tinhvancac/);
   assert.match(data, /visual: "tinhvan"/);
   assert.match(css, /\.art-tinhvan\{background-image:url\("https:\/\/thanhtai-tran\.vercel\.app\/assets\/vouucac-/);
@@ -534,7 +542,7 @@ test("Connect and Products sections swapped places with matching numbering and n
   assert.ok(at('id="lien-he"') < at('id="philosophy-title"'));
   assert.ok(at('id="hoi-dap"') < at('id="san-pham"'));
   assert.ok(at('id="san-pham"') < at("</main>"));
-  assert.match(page, /contact-eyebrow"><span className="live-dot" \/> 05 \/ <T vi="KẾT NỐI VỚI KATA STUDIO"/);
+  assert.match(page, /contact-eyebrow"><span className="live-dot" \/> 05 \/ <T vi="KẾT NỐI"/);
   assert.match(page, /<SectionHeading id="products-title" index=\{repos\.length > 0 \? "11" : "10"\}/);
   // Desktop nav lists Products last (after FAQ); Connect stays the CTA.
   const navAt = (href) => header.indexOf(`href: "${href}"`);
@@ -673,4 +681,26 @@ test("mini card robots only cycle human and egg, never fly to the logo or stick"
   // Reduced motion: static human form, no bob.
   assert.match(robot, /prefers-reduced-motion: reduce/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.card-robot-sprite \{ animation: none; \} \}/);
+});
+
+test("visual-first density pass keeps visible copy short", () => {
+  const page = read("src/app/page.tsx");
+  const data = read("src/data/portfolio.ts");
+  const interactive = read("src/components/interactive.tsx");
+  const card = read("src/components/project-card.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(page, /className="intro-flow"/);
+  assert.match(page, /cap-visual cap-visual-/);
+  assert.match(page, /className="process-track"/);
+  assert.doesNotMatch(page, /10\+ năm kinh nghiệm|Liên kết mở trong tab mới|Xem sản phẩm/);
+  assert.doesNotMatch(interactive, /estimator-stack|Bạn đang băn khoăn|What do you need to know/);
+  assert.match(card, /project\.stack\.slice\(0, 2\)/);
+  assert.match(css, /\.intro-flow\{display:grid/);
+  assert.match(css, /\.cap-visual\{position:relative/);
+  assert.match(css, /\.process-track\{position:relative/);
+  assert.match(css, /\.section-pad\{padding:clamp\(64px,7vw,104px\) 0\}/);
+  assert.match(css, /\.section-heading\{margin-bottom:clamp\(40px,4\.8vw,64px\)\}/);
+  for (const project of data.split("export const capabilities")[0].matchAll(/description: "([^"]+)"/g)) {
+    assert.ok(project[1].split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length <= 8, project[1]);
+  }
 });
