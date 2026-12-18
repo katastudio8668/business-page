@@ -788,6 +788,7 @@ test("production clone guard deters copying while AI content stays readable", ()
 
 test("solution cards use polished miniature UI scenes and icon medallions", () => {
   const page = read("src/app/page.tsx");
+  const data = read("src/data/portfolio.ts");
   const visual = read("src/components/solution-visual.tsx");
   const css = read("src/app/globals.css");
   assert.match(page, /<SolutionVisual index=\{index\} \/>/);
@@ -795,10 +796,18 @@ test("solution cards use polished miniature UI scenes and icon medallions", () =
   for (const scene of ["sv-window", "sv-dashboard", "sv-ai", "sv-arch"]) {
     assert.ok(visual.includes(scene), scene);
   }
-  for (const icon of ["Rocket", "BarChart3", "Bot", "ShieldCheck"]) {
+  for (const icon of ["Rocket", "BarChart3", "Bot", "KeyRound", "CreditCard", "Boxes", "Database"]) {
     assert.ok(visual.includes(icon), icon);
   }
+  // Architecture names modular feature blocks and the separately
+  // split Auth / Payment Center microservices.
+  assert.match(data, /Modular theo khối tính năng · microservice tách Auth, Payment Center/);
+  assert.match(data, /Modular feature blocks · microservices split Auth and Payment Center/);
+  for (const label of ["GATEWAY", "AUTH", "PAYMENT", "CORE", "DATA"]) {
+    assert.ok(visual.includes(`<em>${label}</em>`), label);
+  }
   assert.match(css, /\.capability:nth-child\(2\)\{--cap-accent:#5eead4\}/);
+  assert.match(css, /\.sv-services\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
   assert.match(css, /\.sv-shine\{/);
   assert.match(css, /kata-sv-grow/);
   // The crude bar-only placeholder markup is gone from the page.

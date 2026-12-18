@@ -1,13 +1,15 @@
 import {
   BarChart3,
   Bot,
+  Boxes,
   Check,
-  Gauge,
-  Layers,
+  CreditCard,
+  Database,
+  KeyRound,
   LockKeyhole,
+  Network,
   PlugZap,
   Rocket,
-  ShieldCheck,
   Sparkles,
   UserCheck,
 } from "lucide-react";
@@ -17,7 +19,7 @@ import {
  * Pure DOM + Lucide icons (no stock imagery, no extra requests):
  * each scene is a tiny product surface that matches its card —
  * code editor, operations dashboard, human-in-the-loop AI workflow
- * and a layered architecture stack. Decorative only; the card title
+ * and a modular microservice architecture. Decorative only; the card title
  * and description carry the meaning for assistive technology.
  */
 export function SolutionVisual({ index }: { index: number }) {
@@ -75,10 +77,13 @@ export function SolutionVisual({ index }: { index: number }) {
       ) : null}
       {index === 3 ? (
         <span className="sv-arch">
-          <span className="sv-layer sv-layer-top"><Layers size={14} /><b /><em>UI</em></span>
-          <span className="sv-layer sv-layer-mid"><Gauge size={14} /><b /><em>API</em></span>
-          <span className="sv-layer sv-layer-base"><ShieldCheck size={14} /><b /><em>DATA</em></span>
-          <span className="sv-scale"><b /><b /><b /></span>
+          <span className="sv-layer sv-layer-top"><Network size={14} /><b /><em>GATEWAY</em></span>
+          <span className="sv-services">
+            <span className="sv-service"><KeyRound size={13} /><em>AUTH</em></span>
+            <span className="sv-service sv-service-payment"><CreditCard size={13} /><em>PAYMENT</em></span>
+            <span className="sv-service"><Boxes size={13} /><em>CORE</em></span>
+          </span>
+          <span className="sv-layer sv-layer-base"><Database size={14} /><b /><em>DATA</em></span>
         </span>
       ) : null}
       <span className="sv-shine" />

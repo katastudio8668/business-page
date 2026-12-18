@@ -37,7 +37,7 @@ export const capabilities = [
   { id: "01", title: "Phần mềm riêng", description: "Đúng quy trình doanh nghiệp.", titleEn: "Custom software", descriptionEn: "Built around your process.", tags: ["Website & Web app", "Full-stack", "Tích hợp API"], tagsEn: ["Website & Web app", "Full-stack", "API integration"] },
   { id: "02", title: "Số hóa vận hành", description: "Dashboard · báo cáo · phân quyền.", titleEn: "Digitize operations", descriptionEn: "Dashboards · reports · permissions.", tags: ["Quy trình vận hành", "Dashboard", "RBAC"], tagsEn: ["Operations workflow", "Dashboard", "RBAC"] },
   { id: "03", title: "AI ứng dụng", description: "Con người vẫn kiểm soát.", titleEn: "Applied AI", descriptionEn: "Humans stay in control.", tags: ["AI workflow", "Human-in-the-loop", "MCP"], tagsEn: ["AI workflow", "Human-in-the-loop", "MCP"] },
-  { id: "04", title: "Kiến trúc công nghệ", description: "Hiệu năng · sẵn sàng mở rộng.", titleEn: "Tech architecture", descriptionEn: "Performance · ready to scale.", tags: ["Kiến trúc hệ thống", "Hiệu năng", "Code quality"], tagsEn: ["System architecture", "Performance", "Code quality"] },
+  { id: "04", title: "Kiến trúc công nghệ", description: "Modular theo khối tính năng · microservice tách Auth, Payment Center.", titleEn: "Tech architecture", descriptionEn: "Modular feature blocks · microservices split Auth and Payment Center.", tags: ["Modular", "Microservices", "Auth · Payment Center"], tagsEn: ["Modular", "Microservices", "Auth · Payment Center"] },
 ] as const;
 export const process = [
   { id: "01", title: "Tìm hiểu", description: "Mục tiêu · người dùng · quy trình.", titleEn: "Discover", descriptionEn: "Goals · users · workflow." },
