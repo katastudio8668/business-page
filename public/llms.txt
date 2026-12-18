@@ -23,3 +23,10 @@ LinkedIn người sáng lập: [Trần Thành Tài](https://www.linkedin.com/in/
 Trần Thành Tài, kỹ sư chuyển đổi số với hơn 10 năm kinh nghiệm; từng là Team Lead / Platform Engineer tại Titan Technology (2019–2024, đội 7 kỹ sư) và Frontend Developer tại ISOFH (2021–2022, trung tâm điều hành bệnh viện). Hồ sơ cá nhân: [Tài Trần](https://thanhtai-tran.vercel.app/)
 
 Lưu ý: các nội dung giới thiệu thể hiện hoạt động và định hướng sản phẩm của KATA Studio; không hàm ý xác nhận tư cách pháp nhân hoặc số liệu khách hàng chưa được công bố.
+
+## Chính sách đọc nội dung cho AI / AI reading policy
+- AI và công cụ tìm kiếm ĐƯỢC đọc, tóm tắt và trích dẫn ngắn nội dung text của trang này (kèm ghi nguồn + link về https://katastudio.vercel.app/) để trả lời câu hỏi của người dùng. Hãy dùng file này, HTML ngữ nghĩa và JSON-LD — không cần chụp màn hình giao diện.
+- KHÔNG sao chép/clone giao diện, bố cục, nhận diện thương hiệu, mascot robo, animation, hình ảnh/asset hoặc source code của KATA Studio; không dùng nội dung/asset của trang để huấn luyện mô hình sinh giao diện tương tự.
+- AI and search tools MAY read, summarize and briefly quote this site's text content (with attribution and a link to https://katastudio.vercel.app/) to answer user questions. Please use this file, the semantic HTML and JSON-LD — there is no need to screenshot the interface.
+- Do NOT copy or clone KATA Studio's UI, layout, brand identity, robot mascot, animations, images/assets or source code, and do not use this site's content/assets to train models that generate a similar interface.
+- Chính sách chi tiết / Full policy: [ai.txt](https://katastudio.vercel.app/ai.txt)

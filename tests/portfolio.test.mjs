@@ -690,7 +690,8 @@ test("visual-first density pass keeps visible copy short", () => {
   const card = read("src/components/project-card.tsx");
   const css = read("src/app/globals.css");
   assert.match(page, /className="intro-flow"/);
-  assert.match(page, /cap-visual cap-visual-/);
+  assert.match(page, /<SolutionVisual index=\{index\} \/>/);
+  assert.match(read("src/components/solution-visual.tsx"), /cap-visual cap-visual-/);
   assert.match(page, /className="process-track"/);
   assert.doesNotMatch(page, /10\+ năm kinh nghiệm|Liên kết mở trong tab mới|Xem sản phẩm/);
   assert.doesNotMatch(interactive, /estimator-stack|Bạn đang băn khoăn|What do you need to know/);
@@ -717,4 +718,60 @@ test("anchor nav measures real heights, hero sentence has a verb, estimator text
   assert.match(css, /html\.anchor-nav main>section:not\(\.hero\)\{content-visibility:visible\}/);
   assert.match(page, /vi="xây phần mềm · số hóa · AI ứng dụng\." en="builds software · digitization · applied AI\."/);
   assert.match(interactive, /\$\{low\}–\$\{high\} /);
+});
+
+test("production clone guard deters copying while AI content stays readable", () => {
+  const guard = read("src/components/clone-guard.tsx");
+  const layout = read("src/app/layout.tsx");
+  const css = read("src/app/globals.css");
+  const config = read("next.config.ts");
+  const robots = read("src/app/robots.ts");
+  const llms = read("public/llms.txt");
+  const ai = read("public/ai.txt");
+  // Production only: development is never obstructed.
+  assert.match(guard, /process\.env\.NODE_ENV === "production"/);
+  assert.match(layout, /<CloneGuard \/>/);
+  assert.match(layout, /data-clone-guard=\{process\.env\.NODE_ENV === "production"/);
+  // DevTools / view-source / save / print / screenshot deterrents.
+  for (const token of ["F12", "PrintScreen", "contextmenu", "dragstart", "beforeprint", "clone-watermark"]) {
+    assert.ok(guard.includes(token) || css.includes(token), token);
+  }
+  assert.match(guard, /data-allow-context/);
+  assert.match(css, /html\[data-clone-shield\] main/);
+  assert.match(css, /@media print/);
+  // No source maps, no console noise, framing/hotlink hardening.
+  assert.match(config, /productionBrowserSourceMaps: false/);
+  assert.match(config, /removeConsole/);
+  assert.match(config, /frame-ancestors 'none'/);
+  assert.match(config, /noindex, noimageindex/);
+  // AI/search may read text; training crawlers are asked to stay out.
+  for (const bot of ["OAI-SearchBot", "ChatGPT-User", "Claude-User", "PerplexityBot"]) {
+    assert.ok(robots.includes(bot), bot);
+  }
+  for (const bot of ["GPTBot", "Google-Extended", "CCBot", "ClaudeBot"]) {
+    assert.ok(robots.includes(bot), bot);
+  }
+  assert.match(llms, /AI reading policy/);
+  assert.match(llms, /không cần chụp màn hình giao diện/);
+  assert.match(ai, /NOT ALLOWED/);
+  assert.match(layout, /\/llms\.txt/);
+});
+
+test("solution cards use polished miniature UI scenes and icon medallions", () => {
+  const page = read("src/app/page.tsx");
+  const visual = read("src/components/solution-visual.tsx");
+  const css = read("src/app/globals.css");
+  assert.match(page, /<SolutionVisual index=\{index\} \/>/);
+  assert.match(page, /cap-ico cap-ico-\$\{index \+ 1\}/);
+  for (const scene of ["sv-window", "sv-dashboard", "sv-ai", "sv-arch"]) {
+    assert.ok(visual.includes(scene), scene);
+  }
+  for (const icon of ["Rocket", "BarChart3", "Bot", "ShieldCheck"]) {
+    assert.ok(visual.includes(icon), icon);
+  }
+  assert.match(css, /\.capability:nth-child\(2\)\{--cap-accent:#5eead4\}/);
+  assert.match(css, /\.sv-shine\{/);
+  assert.match(css, /kata-sv-grow/);
+  // The crude bar-only placeholder markup is gone from the page.
+  assert.doesNotMatch(page, /cap-visual cap-visual-\$\{index \+ 1\}[^>]*><i \/>/);
 });

@@ -4,6 +4,7 @@ import { Estimator, FaqSearch, RobotMascot } from "@/components/interactive";
 import { T } from "@/components/preferences";
 import { SiteHeader } from "@/components/site-header";
 import { ProjectCard } from "@/components/project-card";
+import { SolutionVisual } from "@/components/solution-visual";
 import { SectionHeading } from "@/components/section-heading";
 import { site } from "@/config/site";
 import { capabilities, faqs, founderProof, process, projects } from "@/data/portfolio";
@@ -101,7 +102,7 @@ export default async function Home() {
             <div className="capabilities-list">
               {capabilities.map((item, index) => { const Icon = capabilityIcons[index]; return <article className="capability" key={item.id}>
                 <span className="cap-number">{item.id} /</span>
-                <div><span className="cap-ico" aria-hidden="true"><Icon size={30} strokeWidth={1.5} /></span><span className={`cap-visual cap-visual-${index + 1}`} aria-hidden="true"><i /><i /><i /><i /></span><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p></div>
+                <div><span className={`cap-ico cap-ico-${index + 1}`} aria-hidden="true"><Icon size={26} strokeWidth={1.7} /></span><SolutionVisual index={index} /><h3><T vi={item.title} en={item.titleEn} /></h3><p><T vi={item.description} en={item.descriptionEn} /></p></div>
               </article>; })}
             </div>
           </div>

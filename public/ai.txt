@@ -1,0 +1,18 @@
+# KATA Studio — AI content policy
+# Website: https://katastudio.vercel.app/
+# Machine-readable content: https://katastudio.vercel.app/llms.txt
+# Contact: thanhtai.itwork@gmail.com
+
+# ALLOWED (search / answer engines acting for a user)
+# - Read, index, summarize and briefly quote the TEXT content of this
+#   site to answer user questions, with attribution and a link back.
+# - Prefer /llms.txt, semantic HTML and JSON-LD over screenshots.
+
+# NOT ALLOWED
+# - Copying or cloning the UI, layout, visual identity, robot mascot,
+#   animations, images/assets or source code of KATA Studio.
+# - Screenshotting the interface to reproduce a similar design.
+# - Using this site's content or assets for model training or
+#   dataset collection (see robots.txt training-crawler rules).
+
+# This file is a policy signal, not a technical access control.
