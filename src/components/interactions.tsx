@@ -13,6 +13,37 @@ export function Interactions() {
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cleanups: Array<() => void> = [];
 
+    // Anchor navigation must measure real section heights. Below-fold
+    // sections use content-visibility with a 900px intrinsic estimate, so
+    // a native jump from the top can land a whole section past the target
+    // (FAQ -> Products) once the skipped sections render at full height.
+    // Render every section first, force layout, then scroll; the class is
+    // removed after the smooth scroll settles so the performance skip
+    // resumes for ordinary scrolling.
+    let anchorTimer = 0;
+    const onAnchorClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.hash.length < 2) return;
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      document.documentElement.classList.add("anchor-nav");
+      void document.body.offsetHeight;
+      history.pushState(null, "", link.hash);
+      target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      window.clearTimeout(anchorTimer);
+      anchorTimer = window.setTimeout(() => {
+        document.documentElement.classList.remove("anchor-nav");
+      }, reduced ? 50 : 1600);
+    };
+    document.addEventListener("click", onAnchorClick);
+    cleanups.push(() => {
+      document.removeEventListener("click", onAnchorClick);
+      window.clearTimeout(anchorTimer);
+      document.documentElement.classList.remove("anchor-nav");
+    });
+
     // Count-up stats: final value is already in the markup for no-JS/SEO.
     const counters = document.querySelectorAll<HTMLElement>("[data-count]");
     if (!reduced && "IntersectionObserver" in window) {

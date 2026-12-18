@@ -51,7 +51,7 @@ export default async function Home() {
             <div className="eyebrow"><span className="live-dot" /> KATA STUDIO <span className="eyebrow-divider">/</span> <T vi="GIẢI PHÁP CÔNG NGHỆ SỐ" en="DIGITAL SOLUTIONS" /></div>
             <h1 id="hero-title"><span className="hero-line"><T vi="Công nghệ tốt." en="Good technology." /></span>{" "}<span className="hero-line gradient-text"><T vi="Giải pháp đúng." en="Right solutions." /></span>{" "}<span className="hero-line"><em><T vi="Giá trị thật." en="Real value." /></em></span></h1>
             <div className="hero-foot">
-              <p><strong>KATA Studio</strong>{" "}<T vi="phần mềm · số hóa · AI ứng dụng." en="software · digitization · applied AI." /></p>
+              <p><strong>KATA Studio</strong>{" "}<T vi="xây phần mềm · số hóa · AI ứng dụng." en="builds software · digitization · applied AI." /></p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#dich-vu"><T vi="Khám phá giải pháp" en="Explore solutions" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>
                 <a className="button button-quiet" href="#lien-he"><T vi="Trao đổi dự án" en="Discuss your project" /> <ArrowUpRight className="btn-icon" size={16} aria-hidden="true" /></a>

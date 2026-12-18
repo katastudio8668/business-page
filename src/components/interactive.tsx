@@ -192,7 +192,7 @@ export function Estimator() {
       </div>
       <div className="estimator-result">
         <p className="estimator-label">{L("ƯỚC LƯỢNG SƠ BỘ", "ROUGH ESTIMATE")}</p>
-        <p className="estimator-weeks" aria-live="polite" key={`${low}-${high}`}>{low}–{high}{" "}<span>{L("tuần", "weeks")}</span></p>
+        <p className="estimator-weeks" aria-live="polite" key={`${low}-${high}`}>{`${low}–${high} `}<span>{L("tuần", "weeks")}</span></p>
         <div className="complexity">
           <div className="complexity-head"><span>{L("Độ phức tạp", "Complexity")}</span><span>{complexity}/100</span></div>
           <div className="complexity-bar" role="progressbar" aria-label={L("Độ phức tạp", "Complexity")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={complexity}><span style={{ width: `${complexity}%` }} /></div>
@@ -200,7 +200,7 @@ export function Estimator() {
         <ul className="estimator-brief-chips" aria-label={L("Tóm tắt lựa chọn", "Selection summary")}>
           <li>{L(type.label, type.labelEn)}</li>
           <li>{L(scale.label, scale.labelEn)}</li>
-          <li>{chosen.length} {L("tính năng", chosen.length === 1 ? "feature" : "features")}</li>
+          <li>{`${chosen.length} ${L("tính năng", chosen.length === 1 ? "feature" : "features")}`}</li>
         </ul>
         <details className="estimator-brief-details">
           <summary>

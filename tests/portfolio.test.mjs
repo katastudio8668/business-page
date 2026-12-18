@@ -210,7 +210,7 @@ test("estimator brief collapses to summary chips, full brief only on open", () =
   assert.match(interactive, /estimator-brief-chips/);
   assert.match(interactive, /L\(type\.label, type\.labelEn\)/);
   assert.match(interactive, /L\(scale\.label, scale\.labelEn\)/);
-  assert.match(interactive, /\{chosen\.length\} \{L\("tính năng", chosen\.length === 1 \? "feature" : "features"\)\}/);
+  assert.match(interactive, /\$\{chosen\.length\} \$\{L\("tính năng", chosen\.length === 1 \? "feature" : "features"\)\}/);
   // Full brief lives inside a closed-by-default details, opened by its summary.
   assert.match(interactive, /<details className="estimator-brief-details">\s*<summary>[\s\S]*?Xem brief đầy đủ[\s\S]*?View full brief[\s\S]*?<\/summary>\s*<pre className="estimator-brief">\{brief\}<\/pre>\s*<\/details>/);
   assert.doesNotMatch(interactive, /estimator-brief-details" open/);
@@ -703,4 +703,18 @@ test("visual-first density pass keeps visible copy short", () => {
   for (const project of data.split("export const capabilities")[0].matchAll(/description: "([^"]+)"/g)) {
     assert.ok(project[1].split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length <= 8, project[1]);
   }
+});
+
+test("anchor nav measures real heights, hero sentence has a verb, estimator text keeps spaces", () => {
+  const page = read("src/app/page.tsx");
+  const interactive = read("src/components/interactive.tsx");
+  const interactions = read("src/components/interactions.tsx");
+  const css = read("src/app/globals.css");
+  // content-visibility estimates must not decide where a nav jump lands.
+  assert.match(interactions, /classList\.add\("anchor-nav"\)/);
+  assert.match(interactions, /void document\.body\.offsetHeight/);
+  assert.match(interactions, /target\.scrollIntoView\(\{ behavior: reduced \? "auto" : "smooth", block: "start" \}\)/);
+  assert.match(css, /html\.anchor-nav main>section:not\(\.hero\)\{content-visibility:visible\}/);
+  assert.match(page, /vi="xây phần mềm · số hóa · AI ứng dụng\." en="builds software · digitization · applied AI\."/);
+  assert.match(interactive, /\$\{low\}–\$\{high\} /);
 });

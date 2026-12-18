@@ -2482,6 +2482,7 @@ html[data-theme="light"] .button::after,html[data-theme="light"] .choice::after{
    they approach the viewport, and avoid blend/backdrop compositing over
    the moving page in fixed/sticky chrome. */
 main>section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
+html.anchor-nav main>section:not(.hero){content-visibility:visible}
 .cursor-glow{width:420px;height:420px;mix-blend-mode:normal;will-change:auto;contain:strict}
 .lang-toggle,.pref-toggle:not(.lang-toggle){backdrop-filter:none;-webkit-backdrop-filter:none}
 
