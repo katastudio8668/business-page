@@ -389,6 +389,10 @@ test("remaining sections use compact copy and spacing", () => {
   assert.match(css, /\.guide-robo-anchor-heading\{top:calc\(clamp\(144px,15vw,228px\) - 70px\)\}/);
   assert.match(css, /\.contact-robo\{bottom:calc\(clamp\(144px,15vw,228px\) - 44px\)\}/);
   assert.match(css, /@media\(max-width:700px\)\{\s*\.guide-robo-anchor-heading\{top:56px\}/);
+  // Unified section background: one var(--bg), no tone band / edge
+  // glow; philosophy gold band is the only exception.
+  assert.match(css, /html\[data-theme\] \.intro-section,html\[data-theme\] \.capabilities-section,[\s\S]*?html\[data-theme\] \.marquee,html\[data-theme\] \.footer\{\s*background:var\(--bg\);background-image:none;/);
+  assert.doesNotMatch(css, /html\[data-theme\] \.philosophy-section[^}]*background:var\(--bg\)/);
   assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
   assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:18px\}/);
   assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:12px/);

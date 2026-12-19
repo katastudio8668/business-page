@@ -3960,3 +3960,18 @@ html[data-theme] .philosophy-section .index-dot{border-color:#26331b}
 @media(max-width:700px){
   .guide-robo-anchor-heading{top:56px}
 }
+
+/* Unified section background 19/12/2026: every section sits on the
+   same var(--bg) in both themes — no alternating tone bands and no
+   ambient edge glow (top-corner radial) marking section boundaries;
+   spacing alone separates sections. Philosophy keeps its gold band
+   as the one deliberate exception. Marquee and footer join the same
+   background so no tone band remains at the page edges either. */
+html[data-theme] .intro-section,html[data-theme] .capabilities-section,
+html[data-theme] .estimator-section,html[data-theme] .contact-section,
+html[data-theme] .journey-section,html[data-theme] .stack-section,
+html[data-theme] .github-section,html[data-theme] .faq-section,
+html[data-theme] .founder-section,html[data-theme] .work-section,
+html[data-theme] .marquee,html[data-theme] .footer{
+  background:var(--bg);background-image:none;
+}
