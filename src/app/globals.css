@@ -1294,7 +1294,7 @@ html[data-theme="light"] .theme-toggle-btn{color:#8a6414;background:radial-gradi
 .hero-robot{width:min(315px,21.5vw) !important;right:12% !important;bottom:5.2% !important}
 .greeting-bubble{top:-2%;right:0}
 .desk-screen{background:#0a1424;box-shadow:inset 0 0 0 1px #7cc4ff2e,inset 0 0 24px #00000066}
-.desk-screen code{font-size:1.38cqw;line-height:1.55;font-weight:500}
+.desk-screen code{font-size:1.38cqw;line-height:1.55;font-weight:400}
 .desk-screen-code{left:14.4%;top:1.6%;width:32.6%;height:39.2%;padding:2.4% 2%}
 .desk-screen-chart{left:48.1%;top:1.6%;width:27.6%;height:39.2%;padding:2.4% 2%}
 .desk-screen-glow{left:13%;width:64%;height:46%;opacity:.7}
@@ -3855,3 +3855,29 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
 @media(max-width:900px) and (min-aspect-ratio:4/3){
   .hero-bg-img{object-position:66% 82%}
 }
+
+/* Contrast pass 19/12/2026 (Accessibility 97 both form factors, the
+   only failing audit was color-contrast). Every solid-background text
+   pair on the dark theme already passes AA by a wide margin (muted
+   #aeb8c4 on panel 9.11:1, accent #e3c078 on bg 11.32:1); the actual
+   failures are dark text whose gold background is a sibling layer
+   axe cannot see, plus one miniature-UI label:
+   - .lang-option.is-on: #171208 text sits on the sliding gold gear
+     (sibling .lang-gear), so axe measured it against the dark header
+     #0a0c11 = 1.05:1. Painting the gear hub colour (#f6e3bb, 14.76:1)
+     as the option's own radial background is pixel-identical when
+     settled; during a language switch the hub now appears at the
+     destination while the gear slides to it.
+   - .estimator .segment.is-active: #241a05 text sits on the gliding
+     .segmented-thumb (sibling), measured against the dark panel =
+     1.07:1. Giving the active segment the thumb's exact gradient
+     (9.86:1 on the mid gold) is pixel-identical when settled; the
+     thumb glide is now masked by the segment's own gold, so the
+     gold appears on the clicked segment instead of sliding.
+   - Miniature billing UI in the hero monitor: #64748b labels on
+     #f1f5f9 = 4.34:1 (and 3.90:1 on the current-plan gradient end
+     #dbeafe). Darkened to #57687d: 5.21:1 on #f1f5f9, 4.68:1 on
+     #dbeafe, 5.70:1 on white. */
+.lang-toggle .lang-option.is-on{background:radial-gradient(circle,#f6e3bb 0 48%,transparent 49%)}
+.estimator .segment.is-active{background:linear-gradient(150deg,#f6d98c,#e3c078 58%,#c9964a) !important}
+.bill-card small,.billv-plan small,.bill-row.head,.bill-card b small,.billv-plan strong small{color:#57687d}

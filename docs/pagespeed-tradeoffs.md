@@ -3,6 +3,20 @@
 Số đo gốc ngày 19/12/2026: mobile Hiệu năng **73**, Hỗ trợ tiếp cận **93**,
 Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệu năng **90**.
 
+Số đo mới nhất trên bản live, **04:49 ngày 19/12/2026**: mobile Hiệu năng
+**94**, Hỗ trợ tiếp cận **97**, Phương pháp hay nhất **100**, SEO **100**
+(LCP **3,1 giây**, FCP 1,3 giây, TBT 0, CLS 0,001, Speed Index 2,5 giây);
+desktop Hiệu năng **100**, Hỗ trợ tiếp cận **97**, Phương pháp hay nhất
+**100**, SEO **100** (LCP 0,7 giây). Audit hỗ trợ tiếp cận còn lỗi duy nhất
+là độ tương phản màu chữ/nền. Các chẩn đoán hiệu năng còn lại trên mobile:
+cache lifetime tiết kiệm khoảng **1.185 KiB**, JavaScript không dùng
+**52 KiB**, CSS không dùng **16 KiB**, JavaScript legacy **14 KiB**,
+animation không composite 6 (mobile) / 10 (desktop), tổng payload khoảng
+**5.020 KiB**. Tất cả các đòn bẩy còn lại cho Hiệu năng mobile đều nằm
+trong danh sách đánh đổi Trần không đánh dấu ở dưới (cache immutable,
+tách JS, CSS inline, đơn giản hóa animation, hạ pixel sprite/ảnh phòng)
+nên **không áp dụng**; không còn sửa hiệu năng nào ngoài danh sách đó.
+
 ## Phần đã sửa, không đánh đổi UI/UX
 
 - Sprite guide robo (khoảng **1,6 MB**, ẩn ở hero) không còn tải trong đường
@@ -10,8 +24,8 @@ Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệ
   cuộn được khôi phục, hoặc lúc trình duyệt rảnh sau khi tải trang, với mức ưu
   tiên thấp.
 - Hero mobile dùng ảnh phòng riêng **1024×768** cùng tỉ lệ
-  (`room-night-mobile.svg` khoảng **80 KB** / `room-day-mobile.svg` khoảng
-  **102 KB**) thay cho bản desktop 1600×1200 (khoảng 140/185 KB). Ảnh phòng
+  (`room-night-mobile.svg` khoảng **53 KB** sau nén / `room-day-mobile.svg` khoảng
+  **67 KB** sau nén) thay cho bản desktop 1600×1200 (khoảng 105/134 KB sau nén). Ảnh phòng
   nay là thẻ `<picture>` thật (`src/components/hero-room.tsx`):
   `<source media="(max-width: 700px)">` chọn bản mobile 1024w,
   `<source media="(min-width: 701px)">` chọn bản desktop 1600w, `srcset`/
@@ -26,7 +40,7 @@ Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệ
 - Preload sprite robo hero hạ xuống ưu tiên thấp để ảnh phòng/LCP được ưu tiên
   băng thông; logo header cũng ở ưu tiên thấp.
 - Logo header/footer giảm từ 1080px xuống 540px chiều rộng (vẫn hơn 2 lần kích
-  thước hiển thị lớn nhất): khoảng **113 KB → 42 KB** mỗi bản. Sprite chậu cây
+  thước hiển thị lớn nhất): khoảng **113 KB → 35–36 KB** mỗi bản sau nén. Sprite chậu cây
   giảm từ 632px xuống 384px chiều rộng (hơn 2 lần kích thước hiển thị).
 - `/images/*` có `Cache-Control: public, max-age=86400,
   stale-while-revalidate=604800` (cache có giới hạn vì tên file không gắn hash
@@ -35,6 +49,16 @@ Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệ
   màn hình đầu).
 - Font stack có font dự phòng chung (`system-ui, sans-serif` /
   `Georgia, serif`).
+- Nén lại WebP nhúng trong SVG bằng libwebp (Pillow, method 6,
+  alpha_quality 100), giữ nguyên tên file, kích thước pixel và kênh alpha;
+  chỉ thay khi tiết kiệm ít nhất 5%: ảnh phòng/hero chất lượng 75, sprite
+  guide 75, sprite/screenshot 80, logo/icon 85. Đã nén **36/53** file raster,
+  tổng `public/images` + icon **9.247.619 → 8.022.859 byte** (giảm
+  **1.224.760 byte, 13,2%**). Guide sprite 1.604.107 → 1.440.967 byte;
+  robo quay hero 219.317 → 159.933 byte; phòng đêm mobile 81.720 → khoảng
+  53 KB, phòng ngày mobile 104.352 → khoảng 67 KB. Các sprite đã nén chặt
+  sẵn (NovelOS/KATA/Rental/chibi-desk…) giữ nguyên vì nén lại không nhỏ hơn
+  đáng kể; không hạ kích thước pixel nên không lệch frame.
 
 ## Phần hỗ trợ tiếp cận đã sửa
 
@@ -52,18 +76,35 @@ Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệ
   placeholder FAQ tăng tương phản ở cả hai theme.
 - Vòng focus rõ cho button/input/select/textarea; nút xóa/chip chủ đề FAQ tăng
   vùng chạm lên 40px.
+- Đợt sửa tương phản 19/12 (Hỗ trợ tiếp cận 97 ở cả mobile/desktop, audit
+  lỗi duy nhất là tương phản): mọi cặp chữ/nền đặc ở theme tối vốn đã đạt
+  AA với biên rộng (muted `#aeb8c4` trên panel 9,11:1, accent `#e3c078`
+  trên nền 11,32:1). Lỗi thật là chữ tối nằm trên lớp vàng anh em mà axe
+  không nhìn thấy, cộng một nhãn UI thu nhỏ trong màn hình hero:
+  nút ngôn ngữ đang chọn (`.lang-option.is-on`, chữ `#171208` trên bánh
+  răng vàng trượt, axe đo với header tối `#0a0c11` = 1,05:1) nay tự mang
+  nền radial đúng màu tâm bánh răng `#f6e3bb` (14,76:1), khi đứng yên
+  giống hệt từng pixel; segment estimator đang chọn
+  (`.segment.is-active`, chữ `#241a05` trên thumb vàng trượt, axe đo với
+  panel tối = 1,07:1) nay tự mang đúng gradient của thumb (9,86:1 trên
+  vàng giữa), khi đứng yên giống hệt, nhưng vệt trượt của thumb bị nền
+  vàng của segment che nên vàng hiện ngay ở segment được bấm thay vì
+  trượt tới; nhãn UI hóa đơn thu nhỏ `#64748b` trên `#f1f5f9` = 4,34:1
+  (3,90:1 trên đầu gradient `#dbeafe` của gói hiện tại) đậm hơn thành
+  `#57687d` (5,21:1 / 4,68:1 / 5,70:1 trên trắng). Chưa push, chờ duyệt;
+  điểm số phải đo lại sau deploy mới kết luận được.
 
 ## Các đánh đổi — CHƯA áp dụng, cần Trần quyết
 
-1. **Nén lại hoặc hạ kích thước sprite guide/hero.** Sheet guide là 2304×3300
-   cho khung hiển thị 288×300; ô sheet quay hero là 192×240, hiển thị rộng tối
-   đa khoảng 248px. Mã hóa lại chất lượng thấp hơn hoặc kích thước 0,75 lần sẽ
-   cắt hàng trăm KB nhưng có thể làm mềm mép sprite/chi tiết alpha. Việc tải
-   muộn ở trên đã đưa sprite ra khỏi LCP; đây nay là quyết định về tổng dung
-   lượng tải và thời gian tải khi cuộn.
-2. **Chất lượng ảnh phòng hero.** Variant mobile đang ở chất lượng 85. Hạ
-   xuống 70–75 hoặc rộng 768px tiết kiệm thêm nhưng rủi ro thấy vệt màu/mềm
-   hình trong tranh phòng, nhất là trên điện thoại DPR cao.
+1. **Hạ kích thước sprite guide/hero — CHƯA áp dụng.** Phần nén lại đã làm
+   ở trên (guide chất lượng 75, robo quay hero 80, giữ nguyên pixel). Sheet
+   guide vẫn 2304×3300 cho khung hiển thị 288×300; hạ xuống 0,75 lần cắt
+   thêm dung lượng nhưng có thể làm mềm mép sprite/chi tiết alpha và phải
+   kiểm tra lại từng frame.
+2. **Hạ thêm chất lượng/kích thước ảnh phòng hero — CHƯA áp dụng.** Variant
+   mobile/desktop đã nén ở chất lượng 75, giữ 1024/1600px. Hạ xuống 70 hoặc
+   rộng 768px tiết kiệm thêm nhưng rủi ro thấy vệt màu/mềm hình trong tranh
+   phòng, nhất là trên điện thoại DPR cao.
 3. **CSS inline (`experimental.inlineCss`).** HTML khoảng **1,0 MB** thô /
    khoảng **187 KB** gzip, gồm khoảng **247 KB** CSS thô inline. CSS ngoài sẽ
    cache được giữa các lần truy cập và làm HTML nhẹ hơn, nhưng thêm một request
@@ -74,10 +115,16 @@ Phương pháp hay nhất **100**, SEO **100**, LCP **6,8 giây**; desktop Hiệ
    `next/dynamic` / hydrate lúc rảnh sẽ cắt TBT và JS không dùng, nhưng các điều
    khiển dưới màn hình đầu có thể trơ trong chốc lát khi cuộn nhanh hoặc nhảy
    anchor.
-5. **Chiến lược font.** `font-display: swap` giữ font thương hiệu; chuyển các
-   weight hero sang `optional` hoặc bỏ Playfair/weight thừa của Be Vietnam Pro
-   cải thiện LCP chữ/CLS trên mạng chậm nhưng có thể đổi diện mạo tiêu đề.
-   Preload thêm subset font thì tranh băng thông với LCP ảnh.
+5. **Chiến lược font — ĐÃ ÁP DỤNG (mục Trần đánh dấu, các mục còn lại giữ
+   nguyên).** Playfair Display (chữ nghiêng trang trí ở hero/quote/kết nối,
+   file font lớn nhất) chuyển `font-display: swap` → `optional`: mạng chậm
+   lần đầu thì giữ Georgia dự phòng đã căn metric trong lần xem đó, không
+   còn đổi font muộn gây CLS/vẽ lại tiêu đề; lần sau font đã cache thì hiện
+   bình thường. Be Vietnam Pro giữ `swap` để chữ chính/tiêu đề luôn về đúng
+   font thương hiệu. Bỏ weight 500 của Be Vietnam Pro (3 subset, khoảng
+   26 KB file): toàn trang chỉ chữ code tí hon trên bàn hero dùng 500, đã
+   chuyển về 400 nên hero không còn tải subset 500 nữa. Không preload thêm
+   font để tránh tranh băng thông với LCP ảnh. Tổng số file font 21 → 18.
 6. **Kích thước vùng chạm pill ngôn ngữ.** Lựa chọn VI/EN đang là 36×36px
    trong pill bánh răng Trần chỉ định. Tăng lên 44px làm thay đổi hình học
    header và căn chỉnh bánh răng; cần Trần duyệt.
