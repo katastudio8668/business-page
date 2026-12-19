@@ -377,6 +377,9 @@ test("remaining sections use compact copy and spacing", () => {
   const data = read("src/data/portfolio.ts");
   const css = read("src/app/globals.css");
   assert.match(css, /\.section-pad\{padding:clamp\(96px,10vw,152px\) 0\}/);
+  assert.match(css, /\.work-section\{padding-bottom:clamp\(288px,30vw,456px\)\}/);
+  assert.match(css, /\.footer-inner\{padding-bottom:calc\(78px \+ env\(safe-area-inset-bottom\)\)\}/);
+  assert.match(css, /@media\(max-width:700px\)\{\s*\.work-section\{padding-bottom:252px\}/);
   assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
   assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:18px\}/);
   assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:12px/);

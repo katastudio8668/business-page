@@ -3912,3 +3912,14 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
   .capability,.process-card{padding:24px}
   .project-info{padding:22px}
 }
+
+/* Final section + footer breathing room 19/12/2026: bottom spacing
+   tripled only. Last section (Sản phẩm) padding-bottom goes from
+   clamp(96px,10vw,152px) to 3x that; footer inner bottom padding
+   goes from 26px to 78px (safe-area inset kept on top). Top spacing
+   and every other section are untouched. */
+.work-section{padding-bottom:clamp(288px,30vw,456px)}
+.footer-inner{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+@media(max-width:700px){
+  .work-section{padding-bottom:252px}
+}
