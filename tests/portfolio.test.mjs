@@ -23,7 +23,10 @@ test("fonts are self-hosted without the Turbopack Google loader", () => {
   assert.match(fonts, /playfair-display-italic-vietnamese\.woff2/);
   assert.match(fonts, /be-vietnam-pro-900-vietnamese\.woff2/);
   assert.doesNotMatch(fonts, /U\+\?\?/);
-  assert.equal(Object.keys(encoded).length, 21);
+  assert.equal(Object.keys(encoded).length, 18);
+  assert.doesNotMatch(fonts, /be-vietnam-pro-500-/);
+  assert.equal((fonts.match(/font-display: optional;/g) || []).length, 3);
+  assert.equal((fonts.match(/font-display: swap;/g) || []).length, 15);
   assert.match(packageJson.scripts.build, /^node scripts\/prepare-fonts\.mjs && next build$/);
   assert.match(read("scripts/prepare-fonts.mjs"), /wOF2/);
 });
@@ -373,7 +376,7 @@ test("remaining sections use compact copy and spacing", () => {
   const page = read("src/app/page.tsx");
   const data = read("src/data/portfolio.ts");
   const css = read("src/app/globals.css");
-  assert.match(css, /\.section-pad\{padding:clamp\(64px,7vw,104px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(96px,10vw,152px\) 0\}/);
   assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
   assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:18px\}/);
   assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:12px/);
@@ -704,7 +707,7 @@ test("visual-first density pass keeps visible copy short", () => {
   assert.match(css, /\.intro-flow\{display:grid/);
   assert.match(css, /\.cap-visual\{position:relative/);
   assert.match(css, /\.process-track\{position:relative/);
-  assert.match(css, /\.section-pad\{padding:clamp\(64px,7vw,104px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(96px,10vw,152px\) 0\}/);
   assert.match(css, /\.section-heading\{margin-bottom:clamp\(40px,4\.8vw,64px\)\}/);
   for (const project of data.split("export const capabilities")[0].matchAll(/description: "([^"]+)"/g)) {
     assert.ok(project[1].split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length <= 8, project[1]);

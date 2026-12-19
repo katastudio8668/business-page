@@ -3881,3 +3881,34 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
 .lang-toggle .lang-option.is-on{background:radial-gradient(circle,#f6e3bb 0 48%,transparent 49%)}
 .estimator .segment.is-active{background:linear-gradient(150deg,#f6d98c,#e3c078 58%,#c9964a) !important}
 .bill-card small,.billv-plan small,.bill-row.head,.bill-card b small,.billv-plan strong small{color:#57687d}
+
+/* Section breathing pass 19/12/2026: content read as too dense.
+   Section padding 64-104px -> 96-152px, heading margin 40-64px ->
+   56-88px, grid gaps 18-22px -> 28-32px, card padding up a step.
+   Mobile: 56px -> 84px section padding, gaps 12px -> 18px. */
+.section-pad{padding:clamp(96px,10vw,152px) 0}
+.section-heading{margin-bottom:clamp(56px,6vw,88px)}
+.capabilities-list,.process-grid,.repo-grid{gap:28px}
+.project-grid{gap:32px}
+.faq-layout{gap:36px}
+.faq-list{gap:18px}
+.intro-layout{gap:clamp(48px,6vw,96px)}
+.stack-layout{gap:clamp(44px,6vw,88px)}
+.philosophy-inner{gap:clamp(48px,7vw,112px)}
+.estimator{gap:36px}
+.feature-grid{gap:14px}
+.intro-stats{gap:56px 32px}
+.capability,.process-card{padding:30px}
+.project-info{padding:26px 28px 28px}
+@media(max-width:700px){
+  .section-pad{padding:84px 0}
+  .section-heading{margin-bottom:48px}
+  .capabilities-list,.process-grid,.project-grid,.repo-grid{gap:18px}
+  .faq-layout{gap:22px}
+  .faq-list{gap:14px}
+  .intro-layout,.philosophy-inner{gap:44px}
+  .stack-layout{gap:36px}
+  .estimator{gap:24px}
+  .capability,.process-card{padding:24px}
+  .project-info{padding:22px}
+}
