@@ -866,7 +866,13 @@ test("AOS-style entrances are native CSS only, with no AOS package or script", (
   // Large product cards: no stagger and a brighter starting opacity, so
   // an on-screen card (Hospital Command Center) never reads as a dark
   // overlay while its entrance runs.
-  assert.match(aosBlock, /\.project-card\[data-kata-aos\]\{--kata-aos-delay:0ms;--kata-aos-opacity:\.52\}/);
+  assert.match(aosBlock, /\.project-card\[data-kata-aos\]\{--kata-aos-delay:0ms;--kata-aos-opacity:\.8\}/);
+  // Contrast floor: pre-entry opacity must stay AA when axe blends
+  // below-fold text by opacity (philosophy/products headings failed
+  // at .38); never drop back to a deep fade.
+  assert.match(aosBlock, /--kata-aos-opacity:\.8;/);
+  assert.match(aosBlock, /\.section-heading\[data-kata-aos\][^{]*\{--kata-aos-opacity:\.92\}/);
+  assert.doesNotMatch(aosBlock, /--kata-aos-opacity:\.(14|38|52)\b/);
   assert.doesNotMatch(aosBlock, /\.project-card\[data-kata-aos\]:nth-child/);
 });
 
@@ -910,6 +916,7 @@ test("PageSpeed pass: guide sprite deferred, mobile room, aria and contrast fixe
   assert.match(preferences, /VI — Tiếng Việt/);
   assert.match(preferences, /EN — English/);
   assert.match(css, /--muted:#aeb8c4/);
+  assert.match(css, /html\[data-theme\] \.philosophy-section \.section-index\{color:#26331b\}/);
   assert.match(css, /button:focus-visible,input:focus-visible/);
   assert.match(read("docs/pagespeed-tradeoffs.md"), /Các đánh đổi — CHƯA áp dụng/);
 });

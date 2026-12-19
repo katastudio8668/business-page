@@ -3745,9 +3745,16 @@ html[data-theme="light"] .sv-service{background:linear-gradient(150deg,color-mix
   --kata-aos-distance:44px;
   --kata-aos-flip:72deg;
   --kata-aos-delay:0ms;
-  --kata-aos-opacity:.14;
+  /* Contrast floor: axe/Lighthouse audits below-fold elements in this
+     pre-entry state and blends text colour by opacity. .14/.38 made
+     solid-background headings fail WCAG AA (philosophy index 1.79:1,
+     philosophy title 1.60:1, products index 2.51:1) even though the
+     settled colours pass. .80/.92 keeps a visible fade with the
+     translate/flip/zoom motion while every audited pair stays AA in
+     both themes (verified with axe color-contrast, mobile+desktop). */
+  --kata-aos-opacity:.8;
 }
-.section-heading[data-kata-aos],.contact-inner[data-kata-aos],.philosophy-inner>[data-kata-aos],.stack-intro[data-kata-aos]{--kata-aos-opacity:.38}
+.section-heading[data-kata-aos],.contact-inner[data-kata-aos],.philosophy-inner>[data-kata-aos],.stack-intro[data-kata-aos]{--kata-aos-opacity:.92}
 .capabilities-list,.process-grid,.project-grid{perspective:1200px}
 .intro-stats>[data-kata-aos]:nth-child(2),.capability[data-kata-aos]:nth-child(2),.process-card[data-kata-aos]:nth-child(2),.repo-card[data-kata-aos]:nth-child(2){--kata-aos-delay:70ms}
 .intro-stats>[data-kata-aos]:nth-child(3),.capability[data-kata-aos]:nth-child(3),.process-card[data-kata-aos]:nth-child(3),.repo-card[data-kata-aos]:nth-child(3){--kata-aos-delay:140ms}
@@ -3759,7 +3766,7 @@ html[data-theme="light"] .sv-service{background:linear-gradient(150deg,color-mix
    starting opacity, so a card the reader can already see (Hospital
    Command Center in the bug report) never reads as a dark overlay
    while its entrance runs. */
-.project-card[data-kata-aos]{--kata-aos-delay:0ms;--kata-aos-opacity:.52}
+.project-card[data-kata-aos]{--kata-aos-delay:0ms;--kata-aos-opacity:.8}
 /* Triggered entrances: Interactions adds html.kata-aos-init (initial
    poses, no transition), then html.kata-aos-ready and an
    IntersectionObserver adds .kata-aos-in once per element. Time-based
@@ -3881,6 +3888,11 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
 .lang-toggle .lang-option.is-on{background:radial-gradient(circle,#f6e3bb 0 48%,transparent 49%)}
 .estimator .segment.is-active{background:linear-gradient(150deg,#f6d98c,#e3c078 58%,#c9964a) !important}
 .bill-card small,.billv-plan small,.bill-row.head,.bill-card b small,.billv-plan strong small{color:#57687d}
+/* Philosophy index sits on the gold section in both themes; the light
+   .section-index accent (#7c5a12) outranked the philosophy colour and
+   failed on gold, especially blended by the AOS pre-entry opacity. */
+html[data-theme] .philosophy-section .section-index{color:#26331b}
+html[data-theme] .philosophy-section .index-dot{border-color:#26331b}
 
 /* Section breathing pass 19/12/2026: content read as too dense.
    Section padding 64-104px -> 96-152px, heading margin 40-64px ->

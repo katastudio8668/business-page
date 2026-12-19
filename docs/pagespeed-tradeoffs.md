@@ -91,8 +91,26 @@ nên **không áp dụng**; không còn sửa hiệu năng nào ngoài danh sác
   vàng của segment che nên vàng hiện ngay ở segment được bấm thay vì
   trượt tới; nhãn UI hóa đơn thu nhỏ `#64748b` trên `#f1f5f9` = 4,34:1
   (3,90:1 trên đầu gradient `#dbeafe` của gói hiện tại) đậm hơn thành
-  `#57687d` (5,21:1 / 4,68:1 / 5,70:1 trên trắng). Chưa push, chờ duyệt;
-  điểm số phải đo lại sau deploy mới kết luận được.
+  `#57687d` (5,21:1 / 4,68:1 / 5,70:1 trên trắng). Trần đã duyệt push cả
+  ba sửa này; đo lại 10:41 ngày 19/12 vẫn Hỗ trợ tiếp cận **97** ở cả
+  mobile/desktop, audit lỗi duy nhất vẫn là tương phản.
+- Phần tương phản còn lại (rà bằng axe `color-contrast` trên bản build
+  local, mobile 412px + desktop 1350px, cả theme tối và sáng, ở đúng
+  trạng thái Lighthouse nhìn thấy: phần tử dưới màn hình đầu chưa vào
+  khung nên còn ở pose AOS ban đầu): nguyên nhân là opacity ban đầu của
+  AOS quá thấp (`.14` mặc định, `.38` cho heading) — axe trộn màu chữ
+  theo opacity nên chữ trên nền đặc fail AA dù màu khi đứng yên đạt:
+  index Triết lý **1,79:1**, tiêu đề Triết lý **1,60:1**, index Sản phẩm
+  **2,51:1** ở theme tối; theme sáng thêm index Sản phẩm **4,22:1** và
+  chữ nhỏ footer mobile **4,34:1**. Đã nâng sàn opacity ban đầu lên
+  **`.80`** (heading **`.92`**, thẻ sản phẩm **`.80`**; chuyển động
+  translate/flip/zoom giữ nguyên, fade nhẹ hơn) và đậm index Triết lý
+  thành `#26331b` ở cả hai theme (rule accent sáng từng thắng màu riêng
+  của section vàng). Sau sửa, axe `color-contrast` cho **0 violation** ở
+  cả mobile/desktop × tối/sáng; các node còn lại chỉ là incomplete do
+  gradient/pseudo-element trang trí mà axe không xác định được nền
+  (không phải violation). Chưa push; điểm PageSpeed phải đo lại sau
+  deploy mới kết luận được, không hứa 100 trước.
 
 ## Các đánh đổi — CHƯA áp dụng, cần Trần quyết
 
