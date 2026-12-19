@@ -376,10 +376,19 @@ test("remaining sections use compact copy and spacing", () => {
   const page = read("src/app/page.tsx");
   const data = read("src/data/portfolio.ts");
   const css = read("src/app/globals.css");
-  assert.match(css, /\.section-pad\{padding:clamp\(288px,30vw,456px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(144px,15vw,228px\) 0\}/);
   assert.match(css, /\.work-section\{padding-bottom:clamp\(288px,30vw,456px\)\}/);
   assert.match(css, /\.footer-inner\{padding-bottom:calc\(78px \+ env\(safe-area-inset-bottom\)\)\}/);
   assert.match(css, /@media\(max-width:700px\)\{\s*\.work-section\{padding-bottom:252px\}/);
+  // 3x in total between sections, not 3x per side stacking to 6x:
+  // each side carries half of clamp(288px,30vw,456px) / 252px.
+  assert.doesNotMatch(css, /\.section-pad\{padding:clamp\(288px,30vw,456px\) 0\}/);
+  assert.doesNotMatch(css, /\.section-pad\{padding:252px 0\}/);
+  assert.match(css, /@media\(max-width:700px\)\{\s*\.section-pad\{padding:126px 0\}/);
+  // Guide robo anchors track the corrected spacing.
+  assert.match(css, /\.guide-robo-anchor-heading\{top:calc\(clamp\(144px,15vw,228px\) - 70px\)\}/);
+  assert.match(css, /\.contact-robo\{bottom:calc\(clamp\(144px,15vw,228px\) - 44px\)\}/);
+  assert.match(css, /@media\(max-width:700px\)\{\s*\.guide-robo-anchor-heading\{top:56px\}/);
   assert.match(css, /\.section-heading-main\{display:grid;grid-template-columns:minmax\(0,1\.25fr\) minmax\(240px,\.75fr\)/);
   assert.match(css, /\.capabilities-list\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:18px\}/);
   assert.match(css, /\.tech-wall\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\);gap:12px/);
@@ -710,7 +719,7 @@ test("visual-first density pass keeps visible copy short", () => {
   assert.match(css, /\.intro-flow\{display:grid/);
   assert.match(css, /\.cap-visual\{position:relative/);
   assert.match(css, /\.process-track\{position:relative/);
-  assert.match(css, /\.section-pad\{padding:clamp\(288px,30vw,456px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(144px,15vw,228px\) 0\}/);
   assert.match(css, /\.section-heading\{margin-bottom:clamp\(40px,4\.8vw,64px\)\}/);
   for (const project of data.split("export const capabilities")[0].matchAll(/description: "([^"]+)"/g)) {
     assert.ok(project[1].split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length <= 8, project[1]);

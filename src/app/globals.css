@@ -3895,10 +3895,14 @@ html[data-theme] .philosophy-section .section-index{color:#26331b}
 html[data-theme] .philosophy-section .index-dot{border-color:#26331b}
 
 /* Section breathing pass 19/12/2026: content read as too dense.
-   Section padding 64-104px -> 96-152px, heading margin 40-64px ->
-   56-88px, grid gaps 18-22px -> 28-32px, card padding up a step.
-   Mobile: 56px -> 84px section padding, gaps 12px -> 18px. */
-.section-pad{padding:clamp(288px,30vw,456px) 0}
+   Heading margin 40-64px -> 56-88px, grid gaps 18-22px -> 28-32px,
+   card padding up a step; mobile gaps 12px -> 18px.
+   Section spacing corrected to 3x in TOTAL between two sections,
+   not 3x per side (which stacked to 6x): the breathing unit was
+   clamp(96px,10vw,152px) desktop / 84px mobile, so the total gap
+   is clamp(288px,30vw,456px) / 252px, split evenly between the
+   bottom of one section and the top of the next. */
+.section-pad{padding:clamp(144px,15vw,228px) 0}
 .section-heading{margin-bottom:clamp(56px,6vw,88px)}
 .capabilities-list,.process-grid,.repo-grid{gap:28px}
 .project-grid{gap:32px}
@@ -3913,7 +3917,7 @@ html[data-theme] .philosophy-section .index-dot{border-color:#26331b}
 .capability,.process-card{padding:30px}
 .project-info{padding:26px 28px 28px}
 @media(max-width:700px){
-  .section-pad{padding:252px 0}
+  .section-pad{padding:126px 0}
   .section-heading{margin-bottom:48px}
   .capabilities-list,.process-grid,.project-grid,.repo-grid{gap:18px}
   .faq-layout{gap:22px}
@@ -3925,11 +3929,11 @@ html[data-theme] .philosophy-section .index-dot{border-color:#26331b}
   .project-info{padding:22px}
 }
 
-/* Final section + footer breathing room 19/12/2026: bottom spacing
-   tripled only. Last section (Sản phẩm) padding-bottom goes from
-   clamp(96px,10vw,152px) to 3x that; footer inner bottom padding
-   goes from 26px to 78px (safe-area inset kept on top). Top spacing
-   and every other section are untouched. */
+/* Final section + footer breathing room 19/12/2026: the last
+   section (Sản phẩm) has no following section to share the gap
+   with, so its padding-bottom alone carries the full 3x total
+   clamp(288px,30vw,456px) / 252px mobile; footer inner bottom
+   padding goes from 26px to 78px (safe-area inset kept on top). */
 .work-section{padding-bottom:clamp(288px,30vw,456px)}
 .footer-inner{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 @media(max-width:700px){
@@ -3942,3 +3946,17 @@ html[data-theme] .philosophy-section .index-dot{border-color:#26331b}
 .marquee{border-block:0}
 .footer{border-top:0}
 .section-index::after{display:none}
+
+/* Guide robo anchors follow the corrected 3x-total spacing: the
+   heading anchors are absolute against the section top, so their
+   offset tracks the new padding-top (robo beside the heading, not
+   stranded in the empty gap above it), and the Connect puzzle
+   scene tracks the new padding-bottom so the robo stays level
+   with the contact copy. Process/Technology anchors straddle
+   their card/wall border and Philosophy sits inside its scene,
+   so those move with the content and need no offset change. */
+.guide-robo-anchor-heading{top:calc(clamp(144px,15vw,228px) - 70px)}
+.contact-robo{bottom:calc(clamp(144px,15vw,228px) - 44px)}
+@media(max-width:700px){
+  .guide-robo-anchor-heading{top:56px}
+}
