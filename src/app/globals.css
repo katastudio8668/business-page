@@ -3886,7 +3886,7 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
    Section padding 64-104px -> 96-152px, heading margin 40-64px ->
    56-88px, grid gaps 18-22px -> 28-32px, card padding up a step.
    Mobile: 56px -> 84px section padding, gaps 12px -> 18px. */
-.section-pad{padding:clamp(96px,10vw,152px) 0}
+.section-pad{padding:clamp(288px,30vw,456px) 0}
 .section-heading{margin-bottom:clamp(56px,6vw,88px)}
 .capabilities-list,.process-grid,.repo-grid{gap:28px}
 .project-grid{gap:32px}
@@ -3901,7 +3901,7 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
 .capability,.process-card{padding:30px}
 .project-info{padding:26px 28px 28px}
 @media(max-width:700px){
-  .section-pad{padding:84px 0}
+  .section-pad{padding:252px 0}
   .section-heading{margin-bottom:48px}
   .capabilities-list,.process-grid,.project-grid,.repo-grid{gap:18px}
   .faq-layout{gap:22px}
@@ -3923,3 +3923,10 @@ html[data-theme="light"] .hero-bg,html[data-theme="dark"] .hero-bg,.hero-bg{disp
 @media(max-width:700px){
   .work-section{padding-bottom:252px}
 }
+
+/* Divider removal 19/12/2026: no horizontal rules between sections.
+   Marquee edge lines, footer top rule and the section-index tick line
+   are removed; spacing alone separates the 11 sections. */
+.marquee{border-block:0}
+.footer{border-top:0}
+.section-index::after{display:none}

@@ -376,7 +376,7 @@ test("remaining sections use compact copy and spacing", () => {
   const page = read("src/app/page.tsx");
   const data = read("src/data/portfolio.ts");
   const css = read("src/app/globals.css");
-  assert.match(css, /\.section-pad\{padding:clamp\(96px,10vw,152px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(288px,30vw,456px\) 0\}/);
   assert.match(css, /\.work-section\{padding-bottom:clamp\(288px,30vw,456px\)\}/);
   assert.match(css, /\.footer-inner\{padding-bottom:calc\(78px \+ env\(safe-area-inset-bottom\)\)\}/);
   assert.match(css, /@media\(max-width:700px\)\{\s*\.work-section\{padding-bottom:252px\}/);
@@ -710,7 +710,7 @@ test("visual-first density pass keeps visible copy short", () => {
   assert.match(css, /\.intro-flow\{display:grid/);
   assert.match(css, /\.cap-visual\{position:relative/);
   assert.match(css, /\.process-track\{position:relative/);
-  assert.match(css, /\.section-pad\{padding:clamp\(96px,10vw,152px\) 0\}/);
+  assert.match(css, /\.section-pad\{padding:clamp\(288px,30vw,456px\) 0\}/);
   assert.match(css, /\.section-heading\{margin-bottom:clamp\(40px,4\.8vw,64px\)\}/);
   for (const project of data.split("export const capabilities")[0].matchAll(/description: "([^"]+)"/g)) {
     assert.ok(project[1].split(/\s+/).filter(word => /[\p{L}\p{N}]/u.test(word)).length <= 8, project[1]);
