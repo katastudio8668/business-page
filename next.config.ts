@@ -11,7 +11,6 @@ const nextConfig: NextConfig = {
     removeConsole:
       process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
   },
-  experimental: { inlineCss: true },
   async headers() {
     return [
       {
@@ -22,7 +21,7 @@ const nextConfig: NextConfig = {
           {
             // Framing / embedding / form hijack hardening. A full
             // script-src CSP is intentionally not set here: Next.js
-            // inline bootstrap + inlineCss would need nonces, and a
+            // inline bootstrap would need nonces, and a
             // weak 'unsafe-inline' policy would only pretend to help.
             key: "Content-Security-Policy",
             value:

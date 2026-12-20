@@ -3,6 +3,7 @@ import { CloneGuard } from "@/components/clone-guard";
 import { site } from "@/config/site";
 import "./fonts.css";
 import "./globals.css";
+import "./mobile-header.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
