@@ -43,8 +43,9 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "X-Robots-Tag", value: "noindex, noimageindex" },
           // Filenames are stable rather than content-hashed, so use a
-          // bounded cache with stale revalidation instead of immutable.
-          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+          // bounded 30-day cache (the Lighthouse efficient-cache
+          // threshold) with stale revalidation instead of immutable.
+          { key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=604800" },
         ],
       },
       {
