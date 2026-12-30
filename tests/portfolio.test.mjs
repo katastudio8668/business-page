@@ -567,6 +567,8 @@ test("Connect and Products sections swapped places with matching numbering and n
   assert.ok(at('id="hoi-dap"') < at('id="san-pham"'));
   assert.ok(at('id="san-pham"') < at("</main>"));
   assert.match(page, /contact-eyebrow"><span className="live-dot" \/> 05 \/ <T vi="KẾT NỐI"/);
+  assert.match(page, /<em><T vi="Liên hệ mình tư vấn\." en="Request a consultation\." \/><\/em>/);
+  assert.doesNotMatch(page, /Cùng giải nhé\.|Let’s solve it\./);
   assert.match(page, /<SectionHeading id="products-title" index=\{repos\.length > 0 \? "11" : "10"\}/);
   // Desktop nav lists Products last (after FAQ); Connect stays the CTA.
   const navAt = (href) => header.indexOf(`href: "${href}"`);

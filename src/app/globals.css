@@ -3452,7 +3452,7 @@ html[data-theme="light"] .estimator-brief-details summary{color:#7c4a12}
 
 /* Connect robo: on the left, the robo slides in as the section is scrolled
    into view and slots the final gold puzzle piece into place — the visual
-   answer to "hard problem? let's solve it" on the right. A light beam then
+   answer to "hard problem? request a consultation" on the right. A light beam then
    runs from the completed puzzle toward the CTA. Final composed state is
    the no-support / reduced-motion fallback. */
 .contact-robo{position:absolute;left:max(20px,3.5vw);bottom:34px;width:min(34vw,430px);height:430px;pointer-events:none;z-index:0;color:#e3c07866}
